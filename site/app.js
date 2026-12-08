@@ -6,7 +6,7 @@
   'use strict';
 
   var SOURCES = { craigslist: 'CRAIGSLIST', ebay: 'EBAY', floridahighwaymen: 'HIGHWAYMEN EBAY LIST', chairish: 'CHAIRISH',
-    events: 'EVENTS CALENDAR',
+    events: 'EVENTS CALENDAR', dealers: 'DEALER',
     alerts: 'EMAIL ALERTS', liveauctioneers: 'LIVEAUCTIONEERS', invaluable: 'INVALUABLE', hibid: 'HIBID', auctionzip: 'AUCTIONZIP',
     proxibid: 'PROXIBID', lotart: 'LOT-ART', '1stdibs': '1STDIBS', artsy: 'ARTSY', estatesales: 'ESTATESALES.NET', bonanza: 'BONANZA' };
   var STATES = { online: '', needs_key: ': NOT SET UP', failed: ': DOWN TODAY', blocked: ': TURNED US AWAY',
@@ -151,6 +151,17 @@
     });
     return cols;
   }
+  // asking prices as a histogram: at most 12 bars, however many paintings there are
+  function priceBars(prices) {
+    var low = prices[0], high = prices[prices.length - 1], count = Math.min(12, prices.length);
+    var width = (high - low) / count || 1, bins = [], titles = [];
+    for (var b = 0; b < count; b++) bins.push(0);
+    prices.forEach(function (p) { bins[Math.min(count - 1, Math.floor((p - low) / width))]++; });
+    bins.forEach(function (n, b) {
+      titles.push(money(Math.round(low + b * width)) + '–' + money(Math.round(low + (b + 1) * width)) + ': ' + n);
+    });
+    return bars(bins, prices.length + ' asking prices from ' + money(low) + ' to ' + money(high) + ': ' + titles.join(', '), titles);
+  }
   function drawMinis(status, live) {
     var c = status.counts || {}, days = status.daily || [];
     var prices = live.filter(function (i) { return i.price && i.group === 'confirmed'; }).map(function (i) { return i.price; })
@@ -168,7 +179,7 @@
       el('div', { class: 'lab', text: 'OF ' + kept + ' KEPT' })
     ]));
     minis.appendChild(mini('ASKING PRICES', prices.length ? [
-      bars(prices, prices.length + ' asking prices from ' + money(prices[0]) + ' to ' + money(prices[prices.length - 1]), prices.map(money)),
+      priceBars(prices),
       el('div', { class: 'row' }, [el('span', { class: 'small', text: money(prices[0]) }), el('span', { class: 'small accent', text: money(prices[prices.length - 1]) })])
     ] : [el('div', { class: 'small', text: 'NO PRICES YET' })]));
     // one dot per listing read: red were kept, white were the same ad posted twice, hollow were tossed

@@ -2,7 +2,8 @@
 from .store import price_drop
 
 SOURCE_NAMES = {"craigslist": "Craigslist", "ebay": "eBay", "floridahighwaymen": "floridahighwaymenpaintings.com",
-                "chairish": "Chairish", "alerts": "Email alerts", "bonanza": "Bonanza", "events": "The Highwaymen events calendar"}
+                "chairish": "Chairish", "alerts": "Email alerts", "bonanza": "Bonanza", "events": "The Highwaymen events calendar",
+                "dealers": "The Highwaymen dealers"}
 
 
 def _money(amount):
@@ -45,7 +46,13 @@ def briefing(listings, sources, today, first_day=()):
         lines.append(f"{gone} listing{'s' if gone != 1 else ''} came down today.")
     for name in sorted(first_day):
         count = sum(1 for item in live if name in (item.get("lanes") or [item.get("source")]))
-        lines.append(f"Started reading {SOURCE_NAMES.get(name, name)}: {count} already for sale there.")
+        label = SOURCE_NAMES.get(name, name)
+        if not count:
+            lines.append(f"Started reading {label}: nothing there yet.")
+        elif name == "events":
+            lines.append(f"Started reading {label}: {count} coming up.")
+        else:
+            lines.append(f"Started reading {label}: {count} already for sale there.")
     waiting = []
     for name, info in sources.items():
         label, state = SOURCE_NAMES.get(name, name), info.get("state")

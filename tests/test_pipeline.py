@@ -266,3 +266,10 @@ def test_a_lane_without_a_town_never_wipes_the_town_another_lane_gave():
 def test_a_lane_can_say_what_of_its_text_is_published():
     kept, _ = sort_finds([_raw("alert:1", body="Highwaymen Al Black oil. Forwarded by Jo Smith, 12 Elm St", snippet="")])
     assert kept[0]["snippet"] == ""
+
+
+def test_a_lane_that_hides_its_text_keeps_it_hidden_when_merged(tmp_path, monkeypatch):
+    plain = Lane("ebay", [_raw("ebay:5", body="")])
+    private = Lane("alerts", [_raw("ebay:5", body="Highwaymen Al Black oil. Love, Mom, 12 Elm St", snippet="")], confirms=False)
+    _run(tmp_path, monkeypatch, "2026-12-08", [plain, private])
+    assert _stored(tmp_path)["ebay:5"]["snippet"] == ""

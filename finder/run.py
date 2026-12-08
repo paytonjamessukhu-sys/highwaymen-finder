@@ -12,13 +12,13 @@ from . import geo, notify
 from .briefing import briefing
 from .classify import classify
 from .fetch import Fetcher
-from .sources import Context, craigslist, ebay
+from .sources import Context, chairish, craigslist, dealers, ebay, events, floridahighwaymen
 from .store import merge
 from .value import estimate
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
 # richest first: when two lanes report the same listing, the first one's details win
-LANES = [ebay, craigslist]
+LANES = [ebay, floridahighwaymen, dealers, craigslist, chairish, events]
 PUBLIC_FIELDS = ("id", "source", "url", "title", "artist", "group", "flags", "price", "price_history", "town",
                  "region", "image_url", "snippet", "seller", "first_seen", "last_seen", "status", "gone_on",
                  "auction_ends", "current_bid", "estimate_low", "estimate_high", "state", "lat", "lon", "geo",
@@ -71,6 +71,8 @@ def read_lanes(ctx, lanes, off=()):
             for key, value in item.items():
                 if value not in (None, "", []) and first.get(key) in (None, "", []):
                     first[key] = value
+            if "snippet" in item:  # a lane that says what may be published wins: never publish less carefully
+                first["snippet"] = item["snippet"] if "snippet" not in first else min(first["snippet"], item["snippet"], key=len)
             first["lanes"] = sorted(set(first["lanes"]) | {lane.NAME})
     return by_id, sources, dupes
 

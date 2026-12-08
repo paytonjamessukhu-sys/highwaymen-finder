@@ -62,7 +62,7 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 .wave { display: flex; align-items: center; gap: 4px; min-height: 70px; }
 .wave i { flex: 1; border-radius: 3px; background: var(--ink); animation: wave .8s ease-in-out infinite alternate; }
 .wave i.hot { background: var(--accent); }
-.cols { display: flex; align-items: flex-end; gap: 9px; min-height: 90px; }
+.cols { display: flex; align-items: flex-end; gap: 9px; min-height: 90px; overflow: hidden; }
 .cols i {
   flex: 1; min-height: 9px; color: var(--ink);
   background: radial-gradient(circle, currentColor 2.4px, transparent 3px) center bottom / 9px 9px;
@@ -211,8 +211,9 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
   font: inherit; letter-spacing: inherit; text-decoration: underline; cursor: pointer; }
 #map-hint .linkish { padding: 0; min-height: 44px; margin: -12px 0; }
 @media (max-width: 640px) {
-  .filters { align-self: stretch; }
-  .filters .f { flex: 1 1 100%; justify-content: space-between; }
+  .filters { align-self: stretch; min-width: 0; max-width: 100%; }
+  .filters .f { flex: 1 1 100%; justify-content: space-between; min-width: 0; }
+  .filters select { min-width: 0; max-width: 64%; text-overflow: ellipsis; }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
