@@ -75,3 +75,10 @@ def test_a_painting_sold_by_auction_is_not_an_event():
 
 def test_vague_hit_that_is_not_a_painting_is_junk():
     assert classify("Woody Woodpecker signed animation cel;art prints;other mediums", query_kind="vague")["group"] == "junk"
+
+
+def test_a_bare_name_without_any_art_word_is_only_a_maybe():
+    got = classify("Robert Butler")
+    assert (got["group"], got["artist"]) == ("maybe", "Robert Butler")
+    assert classify("Robert Butler signed oil")["group"] == "confirmed"
+    assert classify("Isaac Knight river scene")["group"] == "confirmed"

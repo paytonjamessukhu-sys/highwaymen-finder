@@ -1,13 +1,29 @@
 """Merge today's finds into what we already know: first seen, last seen, price history, gone."""
+import datetime
 
-KEEP_FROM_OLD = ("image_url", "snippet", "seller", "first_seen", "price_history")
+KEEP_FROM_OLD = ("image_url", "snippet", "seller", "first_seen", "price_history", "photos", "posted")
+STALE_DAYS = 30  # a listing nothing has reported for this long is taken as gone
 
 
-def merge(old, found, today, ok_sources):
+def _lanes(listing):
+    return set(listing.get("lanes") or [listing.get("source")])
+
+
+def _days(since, today):
+    try:
+        return (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(since)).days
+    except (TypeError, ValueError):
+        return 0
+
+
+def merge(old, found, today, ok_lanes):
     """old: {id: listing}. found: today's classified listings. today: 'YYYY-MM-DD'.
 
-    ok_sources: names of sources that were read successfully today. A listing that is missing today
-    is marked gone only if its source is in ok_sources, so a failed source never wipes its listings.
+    Each found item lists in "lanes" the lanes that reported it today (default: its source).
+    ok_lanes: lanes that were read normally today and can tell when a listing has come down.
+    A listing missing today is marked gone only if every lane that has ever reported it is in
+    ok_lanes, so a failed lane never wipes its listings, or if nothing has reported it for
+    STALE_DAYS (listings heard of once, from an alert email, end that way).
     Returns the new {id: listing}.
     """
     merged = {key: dict(value) for key, value in old.items()}
@@ -15,8 +31,9 @@ def merge(old, found, today, ok_sources):
     for item in found:
         seen.add(item["id"])
         before = merged.get(item["id"])
+        lanes = sorted(_lanes(item))
         if before is None:
-            listing = dict(item, first_seen=today, last_seen=today, status="live",
+            listing = dict(item, lanes=lanes, first_seen=today, last_seen=today, status="live",
                            price_history=[{"date": today, "price": item["price"]}] if item.get("price") else [])
         else:
             listing = dict(before)
@@ -36,10 +53,12 @@ def merge(old, found, today, ok_sources):
             if not price:
                 listing["price"] = before.get("price")
             listing.update(price_history=history, last_seen=today, status="live",
-                           first_seen=before.get("first_seen", today))
+                           first_seen=before.get("first_seen", today), lanes=sorted(_lanes(before) | set(lanes)))
         merged[item["id"]] = listing
     for key, listing in merged.items():
-        if key not in seen and listing.get("status") == "live" and listing.get("source") in ok_sources:
+        if key in seen or listing.get("status") != "live":
+            continue
+        if _lanes(listing) <= set(ok_lanes) or _days(listing.get("last_seen"), today) > STALE_DAYS:
             listing["status"] = "gone"
             listing["gone_on"] = today
     return merged

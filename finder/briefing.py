@@ -1,7 +1,8 @@
 """The morning briefing: plain sentences built from the data. No model, so nothing can be invented."""
 from .store import price_drop
 
-SOURCE_NAMES = {"craigslist": "Craigslist", "ebay": "eBay"}
+SOURCE_NAMES = {"craigslist": "Craigslist", "ebay": "eBay", "floridahighwaymen": "floridahighwaymenpaintings.com",
+                "chairish": "Chairish", "alerts": "Email alerts", "bonanza": "Bonanza"}
 
 
 def _money(amount):
@@ -17,10 +18,15 @@ def _what(listing):
     return f"{name}{town}"
 
 
-def briefing(listings, sources, today):
-    """listings: all stored listings. sources: {name: {"state": ...}}. Returns a list of sentences."""
+def _join(names):
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+
+
+def briefing(listings, sources, today, first_day=()):
+    """listings: all stored listings. sources: {name: {"state": ...}}. first_day: lanes read for the
+    first time today. Returns a list of sentences."""
     live = [item for item in listings if item.get("status") == "live" and item.get("group") == "confirmed"]
-    new = [item for item in live if item.get("first_seen") == today]
+    new = [item for item in live if item.get("first_seen") == today and "backlog" not in (item.get("flags") or [])]
     lines = []
     if new:
         new.sort(key=lambda item: (item.get("artist") is None, -(item.get("price") or 0)))
@@ -37,10 +43,22 @@ def briefing(listings, sources, today):
     gone = sum(1 for item in listings if item.get("gone_on") == today and item.get("group") == "confirmed")
     if gone:
         lines.append(f"{gone} listing{'s' if gone != 1 else ''} came down today.")
+    for name in sorted(first_day):
+        count = sum(1 for item in live if name in (item.get("lanes") or [item.get("source")]))
+        lines.append(f"Started reading {SOURCE_NAMES.get(name, name)}: {count} already for sale there.")
+    waiting = []
     for name, info in sources.items():
-        label = SOURCE_NAMES.get(name, name)
-        if info.get("state") == "needs_key":
-            lines.append(f"{label} is waiting for its key.")
-        elif info.get("state") == "failed":
+        label, state = SOURCE_NAMES.get(name, name), info.get("state")
+        if state == "needs_key":
+            waiting.append(label)
+        elif state == "failed":
             lines.append(f"{label} could not be reached today.")
+        elif state == "blocked":
+            lines.append(f"{label} turned the finder away today.")
+        elif state == "layout_changed":
+            lines.append(f"{label} has changed how its pages look; the finder needs a fix to read it.")
+        elif state == "quiet":
+            lines.append(f"{label} found nothing today, which is unusual.")
+    if waiting:
+        lines.append(f"{_join(waiting)} {'is' if len(waiting) == 1 else 'are'} waiting to be set up.")
     return lines

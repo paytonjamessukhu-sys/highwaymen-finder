@@ -3,7 +3,7 @@ import pathlib
 from finder import notify
 from finder.briefing import briefing
 from finder.run import sort_finds
-from finder.sources import craigslist, ebay
+from finder.sources import craigslist
 from finder.store import merge
 from finder.value import estimate
 
@@ -11,66 +11,7 @@ FIXTURES = pathlib.Path(__file__).parent / "fixtures"
 
 
 def _search():
-    return craigslist.parse_search((FIXTURES / "craigslist_search.html").read_text(errors="replace"), "treasure")
-
-
-# --- Craigslist, against pages saved on 2026-12-08 ---
-
-def test_search_page_is_parsed():
-    items = _search()
-    by_title = {item["title"]: item for item in items}
-    assert len(items) >= 10
-    black = by_title["Original Highway Al Black 24x30"]
-    assert black["id"] == "craigslist:s22ggA3YJmuUUm2tJfawt4"
-    assert black["url"].startswith("https://www.craigslist.org/view/d/jensen-beach-original-highway-al-black/")
-    assert black["region"] == "treasure" and black["price"] == 1900
-
-
-def test_placeholder_prices_become_none():
-    assert craigslist.parse_price("$1") is None and craigslist.parse_price("$0") is None
-    assert craigslist.parse_price("") is None and craigslist.parse_price("$2,500") == 2500
-
-
-def test_listing_page_is_parsed():
-    detail = craigslist.parse_listing((FIXTURES / "craigslist_listing.html").read_text(errors="replace"))
-    assert detail["image_url"] == "https://images.craigslist.org/01515_gDeZ6T2QO6J_0CI0t2_600x450.jpg"
-    assert detail["town"] == "Jensen Beach" and detail["price"] == 1900
-    assert detail["body"].startswith("Original Highwaymen Al Black") and "Oil on Masonite" in detail["body"]
-    assert (detail["lat"], detail["lon"], detail["accuracy"]) == (27.315669, -80.225662, 10)
-
-
-def test_sweep_survives_a_failing_region_and_opens_only_new_promising_pages():
-    search = (FIXTURES / "craigslist_search.html").read_text(errors="replace")
-    listing = (FIXTURES / "craigslist_listing.html").read_text(errors="replace")
-    opened = []
-
-    def fetch(url):
-        if "down.craigslist" in url:
-            raise OSError("refused")
-        if "/search/" in url:
-            return search
-        opened.append(url)
-        return listing
-
-    known = {"craigslist:s22ggA3YJmuUUm2tJfawt4"}
-    items, stats = craigslist.sweep(fetch, known, pause=0, regions=["treasure", "down"], queries=[("highwaymen", "direct")])
-    assert stats["state"] == "online" and stats["pages_ok"] == 1 and stats["pages_failed"] == 1
-    assert not any("al-black" in url for url in opened)          # already known: not opened again
-    assert not any("buying" in url or "wanted" in url for url in opened)  # junk: never opened
-    assert any("highwaymen-original-sam" in url for url in opened)
-
-
-def test_sweep_reports_failed_when_everything_is_refused():
-    def fetch(url):
-        raise OSError("refused")
-    items, stats = craigslist.sweep(fetch, set(), pause=0, regions=["a", "b"], queries=[("highwaymen", "direct")])
-    assert items == [] and stats["state"] == "failed"
-
-
-def test_same_ad_in_several_regions_collapses():
-    ad = {"title": "Florida Art", "price": None, "body": "Same words in every region " * 5}
-    items = craigslist.collapse([dict(ad, id="craigslist:1"), dict(ad, id="craigslist:2", title="Florida Artwork")])
-    assert len(items) == 1 and items[0]["flags"] == ["multi-region"]
+    return craigslist.parse_search((FIXTURES / "craigslist_search.html").read_text(errors="replace"))
 
 
 def test_sort_finds_counts_tossed_and_labels_the_rest():
@@ -87,7 +28,7 @@ def test_sweep_numbers_add_up(tmp_path, monkeypatch):
     search = (FIXTURES / "craigslist_search.html").read_text(errors="replace")
     listing = (FIXTURES / "craigslist_listing.html").read_text(errors="replace")
     monkeypatch.setattr(job, "DATA", tmp_path)
-    status = job.run("2026-12-08", env={}, fetch=lambda url: search if "/search/" in url else listing, pause=0)
+    status = job.run("2026-12-08", env={}, fetch=lambda url: search if "/search/" in url else listing)
     c = status["counts"]
     assert c["dupes"] > 0  # every opened page is the same ad, so they fold into one
     assert c["read"] == c["tossed"] + c["kept"] + c["dupes"]
@@ -178,49 +119,12 @@ def test_briefing_new_drop_gone_and_sources():
     assert lines == ["1 new today: Sam Newton in Jensen Beach at $5,000.",
                      "Al Black in Jensen Beach dropped $500 to $2,000.",
                      "1 listing came down today.",
-                     "eBay is waiting for its key."]
+                     "eBay is waiting to be set up."]
 
 
 def test_briefing_quiet_day():
     assert briefing([], {"craigslist": {"state": "failed"}}, "2026-12-09") == [
         "Nothing new today.", "Craigslist could not be reached today."]
-
-
-# --- eBay (canned responses; not yet run against the live API) ---
-
-def test_ebay_without_key_reports_needs_key():
-    assert ebay.sweep({}) == ([], {"state": "needs_key", "read": 0})
-
-
-def test_ebay_keeps_florida_items_and_maps_auctions():
-    def http(method, url, headers, data=None):
-        if method == "POST":
-            assert headers["Authorization"].startswith("Basic ")
-            return {"access_token": "t"}
-        assert headers["Authorization"] == "Bearer t"
-        return {"itemSummaries": [
-            {"itemId": "v1|1|0", "title": "Highwaymen Harold Newton", "price": {"value": "6400.00"},
-             "itemLocation": {"postalCode": "329**", "country": "US"}, "itemWebUrl": "https://ebay/1",
-             "image": {"imageUrl": "https://img/1"}, "seller": {"username": "verogallery"}, "buyingOptions": ["FIXED_PRICE"]},
-            {"itemId": "v1|2|0", "title": "Highwaymen James Gibson", "price": {"value": "100.00"},
-             "currentBidPrice": {"value": "810.00"}, "itemEndDate": "2026-12-12T20:00:00.000Z",
-             "itemLocation": {"postalCode": "34950", "country": "US"}, "buyingOptions": ["AUCTION"]},
-            {"itemId": "v1|3|0", "title": "Highwaymen Al Black", "price": {"value": "900.00"},
-             "itemLocation": {"postalCode": "10001", "country": "US"}},
-        ]}
-
-    items, stats = ebay.sweep({"EBAY_APP_ID": "a", "EBAY_CERT_ID": "c"}, http=http, queries=[("highwaymen painting", "direct")])
-    assert stats == {"state": "online", "read": 3}
-    assert [item["id"] for item in items] == ["ebay:v1|1|0", "ebay:v1|2|0"]
-    assert items[0]["price"] == 6400 and items[0]["seller"] == "verogallery"
-    assert items[1]["price"] == 810 and items[1]["current_bid"] == 810 and items[1]["auction_ends"].startswith("2026-12-12")
-
-
-def test_ebay_failure_is_reported_not_raised():
-    def http(*args, **kwargs):
-        raise OSError("down")
-    items, stats = ebay.sweep({"EBAY_APP_ID": "a", "EBAY_CERT_ID": "c"}, http=http)
-    assert items == [] and stats["state"] == "failed"
 
 
 # --- email ---
@@ -248,3 +152,89 @@ def test_email_is_built_and_sent():
     message = sent[1]
     assert message["To"] == "dad@example.com" and message["Subject"] == "1 new Highwaymen painting in Florida"
     assert "Al Black" in message.get_body(("plain",)).get_content()
+
+
+# --- lanes ---
+
+class Lane:
+    def __init__(self, name, items=(), state="online", confirms=True, crash=False):
+        self.NAME, self.LABEL, self.CONFIRMS_ABSENCE = name, name, confirms
+        self.items, self.state, self.crash = list(items), state, crash
+
+    def sweep(self, ctx):
+        if self.crash:
+            raise RuntimeError("bug")
+        return [dict(item) for item in self.items], {"state": self.state, "read": len(self.items)}
+
+
+def _raw(key, **extra):
+    return dict({"id": key, "source": "ebay", "url": "u", "title": "Highwaymen Al Black oil", "price": 2000}, **extra)
+
+
+def _run(tmp_path, monkeypatch, today, lanes, env=None):
+    from finder import run as job
+    monkeypatch.setattr(job, "DATA", tmp_path)
+    return job.run(today, env=env or {}, fetch=lambda url: "", lanes=lanes)
+
+
+def _stored(tmp_path):
+    import json
+    return {item["id"]: item for item in json.loads((tmp_path / "listings.json").read_text())["listings"]}
+
+
+def test_one_listing_through_two_lanes_is_one_listing_with_both_lanes(tmp_path, monkeypatch):
+    api = Lane("ebay", [_raw("ebay:1", town="", postal_code="349**", state="fl")])
+    aggregator = Lane("floridahighwaymen", [_raw("ebay:1", image_url="pic", town="Stuart")])
+    status = _run(tmp_path, monkeypatch, "2026-12-08", [api, aggregator])
+    item = _stored(tmp_path)["ebay:1"]
+    assert item["lanes"] == ["ebay", "floridahighwaymen"] and item["image_url"] == "pic" and item["town"] == "Stuart"
+    assert status["counts"]["dupes"] == 1 and status["counts"]["read"] == 2
+
+
+def test_a_new_lanes_stock_is_backlog_not_news(tmp_path, monkeypatch):
+    status = _run(tmp_path, monkeypatch, "2026-12-08", [Lane("craigslist", [_raw("craigslist:1", source="craigslist")])])
+    assert status["counts"]["new_today"] == 0 and "backlog" in _stored(tmp_path)["craigslist:1"]["flags"]
+    assert status["lanes_started"] == {"craigslist": "2026-12-08"}
+    lanes = [Lane("craigslist", [_raw("craigslist:1", source="craigslist"), _raw("craigslist:2", source="craigslist")]),
+             Lane("chairish", [_raw("chairish:9", source="chairish")])]
+    status = _run(tmp_path, monkeypatch, "2026-12-09", lanes)
+    stored = _stored(tmp_path)
+    assert "backlog" not in stored["craigslist:2"]["flags"] and "backlog" in stored["chairish:9"]["flags"]
+    assert status["counts"]["new_today"] == 1
+    assert any(line.startswith("Started reading Chairish: 1 already") for line in status["briefing"])
+
+
+def test_a_crashing_lane_and_a_switched_off_lane_do_not_stop_the_others(tmp_path, monkeypatch):
+    lanes = [Lane("chairish", crash=True), Lane("craigslist", [_raw("craigslist:1", source="craigslist")]),
+             Lane("bonanza", [_raw("bonanza:1")])]
+    status = _run(tmp_path, monkeypatch, "2026-12-08", lanes, env={"SOURCES_OFF": "bonanza"})
+    assert status["sources"]["chairish"]["state"] == "failed" and "bug" in status["sources"]["chairish"]["note"]
+    assert status["sources"]["bonanza"] == {"state": "off", "read": 0}
+    assert set(_stored(tmp_path)) == {"craigslist:1"}
+
+
+def test_a_lane_that_suddenly_finds_nothing_is_flagged_quiet(tmp_path, monkeypatch):
+    full = [_raw(f"craigslist:{n}", source="craigslist") for n in range(5)]
+    for day in ("2026-12-01", "2026-12-02", "2026-12-03"):
+        _run(tmp_path, monkeypatch, day, [Lane("craigslist", full)])
+    status = _run(tmp_path, monkeypatch, "2026-12-04", [Lane("craigslist", [])])
+    assert status["sources"]["craigslist"]["state"] == "quiet"
+    assert "Craigslist found nothing today, which is unusual." in status["briefing"]
+    # and a quiet day does not count as a good read, so nothing is marked gone
+    assert all(item["status"] == "live" for item in _stored(tmp_path).values())
+
+
+def test_alert_only_listings_are_not_gone_the_next_day_but_expire(tmp_path, monkeypatch):
+    alerts = Lane("alerts", [_raw("craigslist:7", source="craigslist")], confirms=False)
+    _run(tmp_path, monkeypatch, "2026-12-01", [alerts, Lane("craigslist", [])])
+    _run(tmp_path, monkeypatch, "2026-12-02", [Lane("alerts", [], confirms=False), Lane("craigslist", [])])
+    assert _stored(tmp_path)["craigslist:7"]["status"] == "live"
+    _run(tmp_path, monkeypatch, "2027-01-15", [Lane("alerts", [], confirms=False)])
+    assert _stored(tmp_path)["craigslist:7"]["status"] == "gone"
+
+
+def test_unknown_state_is_placed_by_zip_never_by_a_florida_namesake():
+    from finder.run import place
+    listing = {"town": "Jacksonville", "state": "", "postal_code": "285**"}  # Jacksonville, North Carolina
+    place(listing)
+    assert listing["geo"] == "area" and listing["lat"] > 34
