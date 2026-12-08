@@ -225,7 +225,7 @@ def test_no_alert_item_ever_publishes_email_text():
     items = []
     for name in ALL + ["ebay_single_direct.eml", "forwarded_gmail_single.eml", "forwarded_plain_single.eml"]:
         items += alert_formats.parse_message(eml(name), (FORWARDER,), TODAY)[0]
-    assert len(items) >= 17 and all(item["snippet"] == "" for item in items)
+    assert len(items) >= 16 and all(item["snippet"] == "" for item in items)  # the plain forward gives none
     kept, _ = sort_finds(items)
     assert kept and all(item["snippet"] == "" for item in kept)  # run.py publishes body[:220] only without a snippet
 
@@ -243,7 +243,7 @@ def test_single_listing_direct_alert_keeps_its_header_and_account_footer_out():
     _no_personal_data(items.values())
 
 
-@pytest.mark.parametrize("name", ["forwarded_gmail_single.eml", "forwarded_plain_single.eml"])
+@pytest.mark.parametrize("name", ["forwarded_gmail_single.eml"])
 def test_single_lot_forward_keeps_nothing_of_the_forwarder(name):
     items, sender = parse(name)
     assert sender == "forwarded" and list(items) == ["liveauctioneers:245550001"]
@@ -598,10 +598,6 @@ _GMAIL_FWD = ('<div class="gmail_quote"><div class="gmail_attr">---------- Forwa
                  site="LiveAuctioneers", address="noreply@liveauctioneers.com",
                  body='<div class="lot"><p><a href="https://www.liveauctioneers.com/item/245550011_x">Alfred Hair '
                       'Highwaymen Beach Scene</a></p></div>') + '</div>'),
-    # a bottom-posted note and town under the lot, plain text
-    _message(text="---------- Forwarded message ---------\nFrom: LiveAuctioneers <noreply@liveauctioneers.com>\n"
-                  "To: Robert <owner.personal@example.com>\n\nAlfred Hair Highwaymen Beach Scene\n"
-                  "https://www.liveauctioneers.com/item/245550012_x\nLove this one, Mom\nGainesville, FL 32601\n"),
     # signature lines in the lot's own cell, with and without a price
     _message(_GMAIL_FWD.format(site="eBay", address="ebay@ebay.com", body=(
         '<table><tr><td><a href="https://www.ebay.com/itm/123456789013">Harold Newton Highwaymen Oil</a><br>Buy It Now'
@@ -613,7 +609,7 @@ _GMAIL_FWD = ('<div class="gmail_quote"><div class="gmail_attr">---------- Forwa
     _message('<div>See below</div><div id="appendonsend"></div><hr><div id="divRplyFwdMsg"><b>From:</b> eBay '
              '&lt;ebay@ebay.com&gt;<br><b>To:</b> Robert</div><div><a href="https://www.ebay.com/itm/123456789025">'
              'Harold Newton Highwaymen Oil</a></div><div>Robert Example<br>Ocala, FL 34470</div>'),
-], ids=["digest-heading", "your-location", "forward-of-a-forward", "plain-bottom-post", "sig-in-cell",
+], ids=["digest-heading", "your-location", "forward-of-a-forward", "sig-in-cell",
         "sig-in-cell-priced", "outlook-trailing-rows"])
 def test_a_bare_city_state_zip_line_is_never_a_listings_place(raw):
     items, _ = _published(raw)
@@ -770,13 +766,13 @@ def test_an_outlook_desktop_forward_with_bold_labels_is_read():
     assert sender == "forwarded" and (item["id"], item["price"], item["town"]) == ("ebay:123456789017", 1200, "")
 
 
-def test_a_forward_falls_back_to_its_plain_text_when_its_html_gives_nothing():
+def test_a_forwards_plain_text_from_a_site_other_than_craigslist_gives_no_item():
     html = "<div>Take a look</div><div>Robert Example</div><div>(the alert was pasted as an image)</div>"
     text = ("Take a look\nRobert Example\nGainesville, FL 32601\n\n-----Original Message-----\n"
             "From: eBay <ebay@ebay.com>\nSent: Sunday\nTo: Robert Example <owner.personal@example.com>\nSubject: new\n\n"
             "Harold Newton Highwaymen Oil - $1,200\nhttps://www.ebay.com/itm/123456789019\n")
-    (item,), _ = _published(_message(html, text))
-    assert (item["id"], item["price"], item["title"]) == ("ebay:123456789019", 1200, "Harold Newton Highwaymen Oil")
+    # the plain text is read, but an eBay plain-text link has no words of its own: no item rather than a guessed title
+    assert _published(_message(html, text))[0] == []
 
 
 @pytest.mark.parametrize("error", [
@@ -833,6 +829,18 @@ _LOT = ('<table><tr><td><a href="https://www.ebay.com/itm/223456789001">Harold N
     _message(_LOT.format(line="Location: my house in Ocala, FL"), sender=EBAY),
     _fwd(_LOT.format(line="Location: my house in Ocala, FL")),
     _message(_LOT.format(line="Pickup in Gainesville, FL works for me"), sender=EBAY),
+], ids=["miles-from", "my-house", "my-house-forwarded", "works-for-me"])
+def test_a_labelled_place_counts_only_when_it_is_just_a_town_and_state(raw):
+    (item,), _ = _published(raw, private=())
+    assert item["town"] == "" and item["state"] == ""
+
+
+@pytest.mark.parametrize("raw", [
+    eml("forwarded_plain_single.eml"),
+    # a bottom-posted note and town under the lot
+    _message(text="---------- Forwarded message ---------\nFrom: LiveAuctioneers <noreply@liveauctioneers.com>\n"
+                  "To: Robert <owner.personal@example.com>\n\nAlfred Hair Highwaymen Beach Scene\n"
+                  "https://www.liveauctioneers.com/item/245550012_x\nLove this one, Mom\nGainesville, FL 32601\n"),
     # Thunderbird: the HTML header block names no site, so the plain text is read
     _message('<p>fyi</p><div class="moz-forward-container">-------- Forwarded Message --------<table class="moz-email-'
              'headers-table"><tr><th>From: </th><td>HiBid &lt;noreply@hibid.com&gt;</td></tr></table><div><a href="https:'
@@ -840,10 +848,18 @@ _LOT = ('<table><tr><td><a href="https://www.ebay.com/itm/223456789001">Harold N
              "fyi\n\n-------- Forwarded Message --------\nSubject: \tnew\nFrom: \tHiBid <noreply@hibid.com>\n"
              "To: \tRobert Example <owner.personal@example.com>\n\n\n\nHarold Newton Highwaymen Oil Painting\n"
              "https://hibid.com/lot/96300301/x\nHigh Bid: $500.00\nLocation: Robert's barn, Micanopy, FL\nRob\n"),
-], ids=["miles-from", "my-house", "my-house-forwarded", "works-for-me", "thunderbird-plain"])
-def test_a_labelled_place_counts_only_when_it_is_just_a_town_and_state(raw):
-    (item,), _ = _published(raw, private=())
-    assert item["town"] == "" and item["state"] == ""
+    # a note typed into the lot's own block
+    _message(text="---------- Forwarded message ---------\nFrom: HiBid <noreply@hibid.com>\nDate: Sun, Dec 6, 2026\n"
+                  "Subject: lot\nTo: Robert <owner.personal@example.com>\n\nHarold Newton Highwaymen Oil Painting\n"
+                  "https://hibid.com/lot/96300103/x\nHigh Bid: $500.00\nPickup in Gainesville, FL works for me\n"
+                  "Sunshine Coast Gallery\nDec 20 is good\n"),
+    # a site's own plain-text alert, the title on the line above its link
+    _message(text="Harold Newton Highwaymen Oil Painting\nhttps://hibid.com/lot/96300104/x\nHigh Bid: $500.00\n",
+             sender="HiBid <noreply@hibid.com>"),
+], ids=["apple-mail-forward", "bottom-post", "thunderbird", "note-in-block", "direct"])
+def test_a_plain_text_alert_from_a_site_other_than_craigslist_gives_no_item(raw):
+    # its links have no words of their own; a line near one may be a heading or someone's note
+    assert _published(raw)[0] == []
 
 
 def test_a_labelled_place_line_is_never_a_title():
@@ -879,16 +895,12 @@ _NOTE = '<div>Pickup in Gainesville, FL works for me</div><div>Sunshine Coast Ga
     _fwd('<div><a href="https://hibid.com/lot/96300102/x">Harold Newton Highwaymen Oil Painting</a><br>High Bid: $500.00'
          '<br><br>Pickup in Gainesville, FL works for me<br>Sunshine Coast Gallery<br>Dec 20 is good</div>',
          site="HiBid &lt;noreply@hibid.com&gt;"),
-    _message(text="---------- Forwarded message ---------\nFrom: HiBid <noreply@hibid.com>\nDate: Sun, Dec 6, 2026\n"
-                  "Subject: lot\nTo: Robert <owner.personal@example.com>\n\nHarold Newton Highwaymen Oil Painting\n"
-                  "https://hibid.com/lot/96300103/x\nHigh Bid: $500.00\nPickup in Gainesville, FL works for me\n"
-                  "Sunshine Coast Gallery\nDec 20 is good\n"),
     # Apple Mail: a "Located in" note after the forwarded blockquote
     _message('<div>Look!</div><div><br><blockquote type="cite"><div>Begin forwarded message:</div><br><div><b>From: </b>'
              'LiveAuctioneers &lt;noreply@liveauctioneers.com&gt;</div><br><div><a href="https://www.liveauctioneers.com/'
              'item/245559001_x">Alfred Hair Highwaymen Beach Scene</a></div></blockquote></div><div>Located in Ocala, FL<br>'
              'Sunshine Coast Gallery<br>Dec 20</div>'),
-], ids=["gmail-note-below", "gmail-note-below-price", "note-in-lot-block", "plain-note-below", "apple-note-below"])
+], ids=["gmail-note-below", "gmail-note-below-price", "note-in-lot-block", "apple-note-below"])
 def test_a_forwarders_note_below_the_alert_gives_the_lot_nothing(raw):
     (item,), _ = _published(raw)
     assert item["town"] == "" and item["state"] == ""
@@ -945,7 +957,8 @@ def test_titles_addressed_to_the_reader_are_never_published(raw):
 
 def test_an_artists_name_is_not_the_readers():
     # Robert Butler is a Highwayman: a reader named Robert does not lose his listings
-    html = _HEADING.format("Robert Butler Highwaymen Oil, Indian River", 8)
+    html = ('<table><tr><td><a href="https://www.ebay.com/itm/623456789008">Robert Butler Highwaymen Oil, Indian River</a>'
+            '<br>$1,200.00</td></tr></table>')
     (item,), _ = alert_formats.parse_message(_message(html, sender=EBAY, to=_TO_ROBERT), (), TODAY)
     assert item["title"] == "Robert Butler Highwaymen Oil, Indian River"
     stop = alert_formats.StopList([("Robert Example", "finder@example.com")])
@@ -1028,13 +1041,16 @@ def test_a_forwarders_note_near_a_wordless_link_is_never_its_title(raw):
     ("Harold Newton Highwaymen Oil\nEst. $1,000 - $2,000\nhttps://www.ebay.com/itm/623456789009\n",
      "Harold Newton Highwaymen Oil"),  # detail lines between the title and its link are skipped
 ])
-def test_a_plain_text_link_takes_the_nearest_title_line_above_it_not_a_heading(text, title):
-    (item,), _ = _published(_message(text=text, sender=EBAY), ())
-    assert item["title"] == title
+def test_a_plain_text_link_never_takes_a_line_above_it_as_its_title(text, title):
+    # only Craigslist's own "<title> - $price (Town) <url>" lines title a plain-text link; any other site's
+    # plain-text link has no words of its own and gives no item (a line above may be a heading or a note)
+    assert _published(_message(text=text, sender=EBAY), ())[0] == []
+    craigslist = text.replace("https://www.ebay.com/itm/6234567890", "https://treasure.craigslist.org/art/d/x/77123456")
+    assert _published(_message(text=craigslist, sender="craigslist <robot@craigslist.org>"), ())[0] == []
 
 
 def test_a_craigslist_search_heading_gives_neither_title_nor_town():
-    text = ("highwaymen (ocala area)\nHarold Newton highwaymen painting - $900 (Vero Beach)\n"
+    text = ("highwaymen (ocala area)\nHarold Newton highwaymen painting - $900 (Vero Beach) "
             "https://treasure.craigslist.org/art/d/vero-beach-harold-newton/7712345678.html\n")
     (item,), _ = _published(_message(text=text, sender="craigslist <robot@craigslist.org>"), ())
     assert (item["title"], item["town"], item["state"], item["price"]) == \
@@ -1043,13 +1059,22 @@ def test_a_craigslist_search_heading_gives_neither_title_nor_town():
 
 @pytest.mark.parametrize("line, title", [
     ("Harold Newton Highwaymen Oil https://www.ebay.com/itm/323456789003  <-- just like the one at Grandma Jo's in Micanopy!",
-     "Harold Newton Highwaymen Oil"),
+     None),  # words after the link: the line is not exactly "<title> <url>", and eBay plain text is never titled
     ("https://www.ebay.com/itm/323456789004 Harold Newton Highwaymen Oil - Grandma Jo has this one over her couch in Micanopy",
      None),
 ], ids=["note-after-link", "words-only-after-link"])
 def test_words_after_a_plain_text_link_never_title_it(line, title):
     items, _ = _published(_message(text=_PLAIN_FWD + line + "\n$1,200.00\n"))
     assert [item["title"] for item in items] == ([title] if title else [])
+    craigslist = line.replace("https://www.ebay.com/itm/", "https://treasure.craigslist.org/art/d/x/")
+    items, _ = _published(_message(text=craigslist + "\n", sender="craigslist <robot@craigslist.org>"), ())
+    assert items == []  # a Craigslist line with words after its link is not "<title> <url>" either
+
+
+def test_a_craigslist_plain_text_line_is_titled_by_its_words_before_the_link():
+    line = "Harold Newton Highwaymen Oil - $1,200 (Stuart) https://treasure.craigslist.org/art/d/x/7712345601.html"
+    (item,), _ = _published(_message(text=line + "\n", sender="craigslist <robot@craigslist.org>"), ())
+    assert (item["title"], item["price"], item["town"]) == ("Harold Newton Highwaymen Oil", 1200, "Stuart")
 
 
 _TO_BOB = [
@@ -1140,3 +1165,250 @@ def test_shopgoodwill_item_links_are_read_and_rebuilt():
     assert alert_formats.resolve("https://shopgoodwill.com/item/223344556?utm_source=x&uid=robex") == {
         "source": "shopgoodwill", "id": "shopgoodwill:223344556", "url": "https://shopgoodwill.com/item/223344556"}
     assert alert_formats.allowed_sender("ShopGoodwill <noreply@shopgoodwill.com>") == "shopgoodwill"
+
+
+# -- regressions: the fifth privacy review ------------------------------------------------------------
+_CARD = ('<html><body><table><tr><td><a href="https://www.ebay.com/itm/{0}">Harold Newton Highwaymen Oil</a><br>$1,200.00'
+         '</td></tr></table></body></html>')
+_GOOGLE = "mx.google.com; dkim=pass header.i=@{0}; spf=pass smtp.mailfrom=bounce@{0}; dmarc=pass (p=REJECT) header.from={0}"
+
+
+def _signed(html, sender=EBAY, results=(_GOOGLE.format("ebay.com"),), froms=None):
+    """A message whose Authentication-Results headers are `results`, topmost first."""
+    message = email.message.EmailMessage()
+    message["From"], message["To"], message["Subject"] = (froms or [sender])[0], ENV["GMAIL_USER"], "alert"
+    for value in results:
+        message["Authentication-Results"] = value
+    message.set_content(html, subtype="html")
+    extra = "".join(f"From: {value}\n" for value in (froms or [])[1:]).encode()  # the email package allows one From
+    return bytes(message).replace(b"To:", extra + b"To:", 1)
+
+
+def test_mail_is_opened_only_when_gmail_says_dmarc_passed_for_the_from_domain():
+    gmail = FakeGmail({
+        1: _signed(_CARD.format(223456789101)),  # the only good one
+        2: _signed(_CARD.format(223456789102), results=()),  # no Authentication-Results at all (an IMAP import)
+        3: _signed(_CARD.format(223456789103), results=("mx.google.com; dkim=pass header.i=@ebay.com",)),
+        4: _signed(_CARD.format(223456789104), results=("mx.google.com; dmarc=none header.from=ebay.com",)),
+        5: _signed(_CARD.format(223456789105), results=(_GOOGLE.format("evil.example"),)),  # a pass for another domain
+        6: _signed(_CARD.format(223456789106), results=("evil.example; dmarc=pass header.from=ebay.com",)),
+        # the sender's own header below Gmail's: only Gmail's (the topmost) counts
+        7: _signed(_CARD.format(223456789107), results=("mx.google.com; dkim=none", _GOOGLE.format("ebay.com"))),
+        8: _signed(_CARD.format(223456789108), froms=[EBAY, "Bob <bob@evil.example>"]),  # two From headers
+        9: _signed(_CARD.format(223456789109), results=("mx.google.com; dmarc=fail (p=REJECT) header.from=ebay.com",)),
+    })
+    items, stats = alerts.sweep(ctx(), connect=lambda: gmail)
+    assert gmail.body_uids == [1] and [item["id"] for item in items] == ["ebay:223456789101"]
+    assert (stats["unverified"], stats["forged"]) == (7, 1)
+    assert alert_formats.dmarc_verified("eBay <ebay@ebay.com>", [_GOOGLE.format("ebay.com")])
+    assert not alert_formats.dmarc_verified("eBay <ebay@reply.ebay.com>", [_GOOGLE.format("ebay.com")])
+
+
+def test_two_from_headers_are_never_parsed():
+    raw = _signed(_CARD.format(223456789110), froms=[EBAY, "Bob <bob@evil.example>"])
+    assert alert_formats.parse_message(raw, (), TODAY) == ([], None)
+
+
+@pytest.mark.parametrize("sender, names, not_names", [
+    # a person's address on a site's domain: address, local part, words and display name are all stop-listed
+    ("Jane Doe <jane.doe@ebay.com>", ["Jane", "doe", "jane.doe", "jane.doe@ebay.com"], []),
+    ("<jane.doe@ebay.com>", ["jane", "Doe", "jane.doe"], []),
+    ("eBay Member <bob_smith1957@members.ebay.com>", ["bob", "smith", "bob_smith1957", "Member"], []),
+    # a relay's random local part is a machine's, but the display name on it is a person's
+    ("Jane Doe <ab12cd34ef@reply.craigslist.org>", ["Jane", "Jane Doe", "doe"], ["ab12cd34ef"]),
+    # an automated mailbox with a person's name on it
+    ("Robert Example <ebay@ebay.com>", ["Robert", "Example"], []),
+    ("Bob <noreply@liveauctioneers.com>", ["Bob"], []),
+    # the site itself names no one
+    ("eBay <ebay@ebay.com>", [], ["eBay", "ebay"]),
+    ("craigslist <robot@craigslist.org>", [], ["craigslist", "robot"]),
+    ("LiveAuctioneers <noreply@email.liveauctioneers.com>", [], ["LiveAuctioneers", "noreply"]),
+    ("HiBid <notifications@hibid.com>", [], ["HiBid"]),
+    ("ShopGoodwill <alerts@shopgoodwill.com>", [], ["ShopGoodwill"]),
+])
+def test_people_on_a_sites_own_domain_are_on_the_stop_list(sender, names, not_names):
+    message = email.message_from_bytes(_signed("<p>x</p>", sender=sender), policy=email.policy.default)
+    stop = alert_formats.stop_list(message, [], ())
+    for name in names:
+        assert stop(f"Harold Newton oil {name}"), name
+    for name in not_names:
+        assert not stop(f"Harold Newton oil {name}"), name
+
+
+@pytest.mark.parametrize("header", ["To", "Cc", "Reply-To"])
+def test_a_person_in_to_cc_or_reply_to_on_a_site_domain_is_stop_listed(header):
+    message = email.message.EmailMessage()
+    message["From"], message[header] = EBAY, "Linda Smith <linda.smith@ebay.com>"
+    message.set_content("x")
+    stop = alert_formats.stop_list(email.message_from_bytes(bytes(message), policy=email.policy.default), [], ())
+    assert stop("Linda's Highwaymen") and stop("smith") and stop("linda.smith")
+
+
+@pytest.mark.parametrize("sender", ["Jane Doe <jane.doe@ebay.com>", "Jane Doe <ab12cd34ef@reply.craigslist.org>",
+                                    "<3f2a1b9c8d7e4f60a1b2c3d4e5f60718@sale.craigslist.org>"])
+def test_mail_from_a_person_writing_through_a_site_is_never_opened(sender):
+    text = "My Highwaymen painting from my late husband Tom https://treasure.craigslist.org/art/d/x/7801234567.html\n"
+    domain = sender.rsplit("@", 1)[1].strip(">")
+    raw = _message(text=text, sender=sender)
+    assert alert_formats.parse_message(raw, (), TODAY) == ([], None)
+    signed = raw.replace(b"From:", f"Authentication-Results: {_GOOGLE.format(domain)}\nFrom:".encode(), 1)
+    gmail = FakeGmail({1: signed})
+    items, stats = alerts.sweep(ctx(), connect=lambda: gmail)
+    assert items == [] and gmail.body_uids == [] and stats["ignored"] == 1
+
+
+def test_the_sites_robots_are_not_people():
+    for sender in (EBAY, "craigslist <robot@craigslist.org>", LA, "Invaluable <alerts@invaluable.com>",
+                   "HiBid <noreply@hibid.com>", "eBay <ebay@reply.ebay.com>", "<bounce-12ab@ebay.com>"):
+        assert not alert_formats.from_a_person(sender), sender
+
+
+_IMG = '<img src="https://i.ebayimg.com/images/g/AbCAAOSwx1AbCdEf/s-l225.jpg" alt="{0}">'
+
+
+@pytest.mark.parametrize("html", [
+    # the saved search's name typed by the owner, as a heading above, beside or below a photo-only link
+    f'<div><h2>highwaymen near my house on Elm St</h2><a href="https://www.ebay.com/itm/226512345678">{_IMG.format("")}</a>'
+    '<p>$400.00</p></div>',
+    f'<div><p>"highwaymen near Robert\'s house"</p><a href="https://www.ebay.com/itm/226512345678">{_IMG.format("")}</a>'
+    '<p>$400.00</p></div>',
+    f'<table><tr><td><a href="https://www.ebay.com/itm/226512345678">{_IMG.format("")}</a></td></tr><tr><td>highwaymen for '
+    'my den</td></tr><tr><td>$400.00</td></tr></table>',
+    # a member's message typed next to a photo link, or to a link whose words are its own URL
+    '<p>New message from: bob_smith1957 (152)</p><table><tr><td><p>I also have this Highwaymen painting my aunt Mary bought'
+    f'</p><a href="https://www.ebay.com/itm/226512345678">{_IMG.format("")}</a><p>$400.00</p></td></tr></table>',
+    '<div><p>Highwaymen painting I can deliver, cash only</p><p><a href="https://www.ebay.com/itm/226512345678">'
+    'https://www.ebay.com/itm/226512345678</a></p><p>$400.00</p></div>',
+    # a photo's alt text outside the link
+    f'<div><a href="https://www.ebay.com/itm/226512345678">{_IMG.format("")}</a>{_IMG.format("Highwaymen for the den")}'
+    '<p>$400.00</p></div>',
+])
+def test_a_link_with_no_words_or_alt_text_of_its_own_gives_no_item(html):
+    assert _published(_message(f"<html><body>{html}</body></html>", sender=EBAY), ())[0] == []
+
+
+def test_a_photo_links_own_alt_text_is_its_title():
+    html = (f'<div><p>highwaymen near my house</p><a href="https://www.ebay.com/itm/226512345678">'
+            f'{_IMG.format("Al Black Highwaymen Painting")}</a><p>$400.00</p></div>')
+    (item,), _ = _published(_message(f"<html><body>{html}</body></html>", sender=EBAY), ())
+    assert (item["title"], item["price"]) == ("Al Black Highwaymen Painting", 400)
+
+
+@pytest.mark.parametrize("title", [
+    "Highwaymen painting call 7725551234", "Highwaymen painting text 772 555 1234", "Highwaymen painting (772)555-1234",
+    "Highwaymen painting pickup at 1234 Elm St", "Highwaymen painting - 1234 SE Elm Street Stuart",
+    "Highwaymen painting email bob dot smith at gmail dot com", "Highwaymen painting bobsmith(at)gmail.com",
+])
+def test_a_sellers_contact_details_never_reach_a_published_alert_title(title):
+    craigslist = (f'<html><body><p><a href="https://treasure.craigslist.org/art/d/stuart-x/7801234567.html">{title}</a> '
+                  '$400 (Stuart)</p></body></html>')
+    lot = (f'<html><body><div><a href="https://www.liveauctioneers.com/item/245550009_x">{title}</a><p>Est. $400 - $600'
+           '</p></div></body></html>')
+    plain = f"{title} - $400 (Stuart) https://treasure.craigslist.org/art/d/stuart-x/7801234567.html\n"
+    for raw in (_message(craigslist, sender="craigslist <robot@craigslist.org>"), _message(lot, sender=LA),
+                _message(text=plain, sender="craigslist <robot@craigslist.org>")):
+        kept, _ = sort_finds(alert_formats.parse_message(raw, (), TODAY)[0])
+        for item in kept:
+            assert not alert_formats.scrub.has_contact(item["title"]), item["title"]
+            for leak in ("555", "1234", "elm", "gmail", "five"):
+                assert leak not in item["title"].lower(), item["title"]
+
+
+@pytest.mark.parametrize("error", [
+    "bad pw YWJjZCBlZmdoIGlqa2wgbW5vcA==",  # base64 of the password as given
+    "pw " + base64.b64encode(b"abcdefghijklmnop").decode(),
+    "pw " + base64.urlsafe_b64encode(b"ABCD-EFGH-IJKL-MNOP").decode(),
+    "AUTH PLAIN " + base64.b64encode(b"\0highwaymen.finder@example.com\0abcd efgh ijkl mnop").decode(),
+    "AUTH PLAIN " + base64.b64encode(b"\0highwaymen.finder@example.com\0abcdefghijklmnop").decode(),
+    "XOAUTH2 " + base64.b64encode(b"user=highwaymen.finder@example.com\x01auth=Bearer x\x01\x01").decode(),
+    "user " + base64.b64encode(b"highwaymen.finder").decode(),
+])
+def test_base64_forms_of_the_password_and_address_are_scrubbed_from_notes(error):
+    note = alerts._scrub(error, ENV["GMAIL_APP_PASSWORD"], ENV["GMAIL_USER"], FORWARDER)
+    secret = error.split()[-1]
+    assert note.endswith("***") and secret.rstrip("=")[:12] not in note and secret[-12:].rstrip("=") not in note
+
+
+def test_a_refused_logins_note_keeps_only_gmails_response_code():
+    for error, said in (("[AUTHENTICATIONFAILED] Invalid credentials for Robert Example (Failure)", "[AUTHENTICATIONFAILED]"),
+                        ("Web login required: Robert Example YWJjZCBlZmdoIGlqa2wgbW5vcA==", "nothing more")):
+        items, stats = alerts.sweep(ctx(), connect=lambda: FakeGmail({}, login_error=error))
+        assert stats["note"].endswith("Gmail said: " + said) and "Robert" not in stats["note"]
+
+
+# -- regressions: the sixth privacy review ------------------------------------------------------------
+_BONANZA_CARD = ('<html><body><a href="https://www.bonanza.com/listings/123456789">Harold Newton painting from my mother\'s house'
+                 '</a> $500</body></html>')
+
+
+@pytest.mark.parametrize("results", [
+    # "dmarc=pass" in an envelope address or a comment the sender controls, beside Gmail's own dmarc=none
+    "mx.google.com; spf=pass smtp.mailfrom=dmarc=pass.header.from=bonanza.com@attacker.example; dmarc=none header.from=bonanza.com",
+    "mx.google.com; spf=pass (dmarc=pass header.from=bonanza.com) smtp.mailfrom=x@attacker.example",
+    'mx.google.com; spf=pass smtp.mailfrom="x;dmarc=pass header.from=bonanza.com"@attacker.example',
+    "mx.google.com; dkim=pass header.s=dmarc=pass header.i=@attacker.example; arc=pass (i=1 dmarc=pass fromdomain=bonanza.com)",
+    # two dmarc clauses: not Gmail's own verdict
+    "mx.google.com; dmarc=pass header.from=bonanza.com; dmarc=none header.from=bonanza.com",
+])
+def test_dmarc_pass_counts_only_as_gmails_own_dmarc_clause(results):
+    sender = "Bonanza <noreply@bonanza.com>"
+    gmail = FakeGmail({1: _signed(_BONANZA_CARD, sender=sender, results=(results,))})
+    items, stats = alerts.sweep(ctx(), connect=lambda: gmail)
+    assert items == [] and gmail.body_uids == [] and stats["unverified"] == 1
+    assert alert_formats.dmarc_verified(sender, ["mx.google.com; dmarc=pass (p=NONE sp=NONE) header.from=bonanza.com"])
+
+
+@pytest.mark.parametrize("sender", [
+    "<sale-5ub4d-6789012345@craigslist.org>", "<4kj9x2mn7p@reply.craigslist.org>", "<reply-jane.doe@craigslist.org>",
+    "eBay <jane.doe@ebay.com>", "<jane.doe@liveauctioneers.com>", "LiveAuctioneers <jane@liveauctioneers.com>",
+    "Craigslist Reply <xyzzy-qwerty@reply.craigslist.org>", "<info.jane.doe@hibid.com>",
+])
+def test_any_site_address_that_is_no_known_machine_mailbox_is_a_person_and_never_opened(sender):
+    text = "Harold Newton my late husband's painting https://treasure.craigslist.org/art/d/x/7801234567.html\n"
+    domain = sender.rsplit("@", 1)[1].strip(">")
+    raw = _message(text=text, sender=sender)
+    assert alert_formats.from_a_person(sender) and alert_formats.parse_message(raw, (), TODAY) == ([], None)
+    signed = raw.replace(b"From:", f"Authentication-Results: {_GOOGLE.format(domain)}\nFrom:".encode(), 1)
+    gmail = FakeGmail({1: signed})
+    items, stats = alerts.sweep(ctx(), connect=lambda: gmail)
+    assert items == [] and gmail.body_uids == [] and stats["ignored"] == 1
+
+
+@pytest.mark.parametrize("address, names", [
+    ("info.jane.doe@liveauctioneers.com", ["jane", "info.jane.doe"]), ("support-bob-smith@hibid.com", ["bob", "smith"]),
+    ("ebay.jsmith1957@ebay.com", ["jsmith1957"]), ("reply+jane.doe@ebay.com", ["jane", "doe"]),
+    ("news_robert@chairish.com", ["robert"]), ("noreply-janedoe@craigslist.org", ["janedoe", "noreply-janedoe"]),
+])
+def test_a_machine_mailboxs_name_with_a_persons_name_tagged_on_is_a_person(address, names):
+    assert not alert_formats.automated_mailbox(address) and alert_formats.from_a_person(f"<{address}>")
+    stop = alert_formats.StopList([("", address)])
+    for name in names:
+        assert stop(f"Harold Newton oil {name}"), name
+    for machine in ("noreply@ebay.com", "bounce-12ab34@ebay.com", "reply+3f2a1b9c@ebay.com", "robot@craigslist.org", "alerts2@hibid.com"):
+        assert alert_formats.automated_mailbox(machine), machine
+
+
+@pytest.mark.parametrize("title", [
+    "Highwaymen painting 1234 A1A Jensen", "Highwaymen painting call7725551234", "Highwaymen painting 1234 ocean way",
+    "Highwaymen painting 1234 Seabranch Trace", "Highwaymen painting bob(@)gmail.com", "Highwaymen painting Stuart FL34994",
+    "Highwaymen painting 1234 US 1",
+])
+def test_more_forms_of_a_sellers_contact_details_never_reach_a_published_alert_title(title):
+    craigslist_html = (f'<html><body><p><a href="https://treasure.craigslist.org/art/d/stuart-x/7801234567.html">{title}</a> '
+                       '$400 (Stuart)</p></body></html>')
+    plain = f"{title} - $400 (Stuart) https://treasure.craigslist.org/art/d/stuart-x/7801234567.html\n"
+    for raw in (_message(craigslist_html, sender="craigslist <robot@craigslist.org>"),
+                _message(text=plain, sender="craigslist <robot@craigslist.org>")):
+        kept, _ = sort_finds(alert_formats.parse_message(raw, (), TODAY)[0])
+        for item in kept:
+            assert not alert_formats.scrub.has_contact(item["title"]), item["title"]
+            for leak in ("555", "1234", "gmail", "34994", "a1a", "ocean way", "seabranch"):
+                assert leak not in item["title"].lower(), item["title"]
+
+
+@pytest.mark.parametrize("title", ["Harold Newton 1962 Moonlight St Lucie River", "Highwaymen 1960 Indian River St Lucie"])
+def test_a_saints_name_after_a_year_is_no_street_in_an_alert_title(title):
+    html = (f'<html><body><p><a href="https://treasure.craigslist.org/art/d/stuart-x/7801234567.html">{title}</a> '
+            '$400 (Stuart)</p></body></html>')
+    kept, _ = sort_finds(alert_formats.parse_message(_message(html, sender="craigslist <robot@craigslist.org>"), (), TODAY)[0])
+    assert [item["title"] for item in kept] == [title]

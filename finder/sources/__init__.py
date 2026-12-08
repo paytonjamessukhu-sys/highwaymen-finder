@@ -21,7 +21,8 @@ daily job saves in status.json and hands back the next day. Keep it small and pr
 status.json is published with the site: never keep anything private there.
 
 An item may carry "snippet" to say what of it may be published; otherwise the first 220 characters
-of its body are published. Lanes reading private text (email) must set it.
+of its body, scrubbed of contact details (finder/scrub.py), are published. Lanes reading private text
+(email) must set it. Every published field also passes through scrub.scrub_listing.
 """
 from dataclasses import dataclass, field
 

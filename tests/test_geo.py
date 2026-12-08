@@ -16,7 +16,7 @@ def test_free_text_towns():
 
 def test_sellers_own_map_spot_wins_and_is_rounded():
     spot = geo.locate({"lat": 27.315669, "lon": -80.225662, "town": "Jensen Beach"})
-    assert spot == {"lat": 27.316, "lon": -80.226, "geo": "pin"}
+    assert spot == {"lat": 27.32, "lon": -80.23, "geo": "pin"}  # about a kilometre: never the seller's own house
 
 
 def test_town_then_zip_then_area_then_region():

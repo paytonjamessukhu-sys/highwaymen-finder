@@ -87,6 +87,17 @@ scheduled times, so each find is pushed about once.
 Photo matching (spotting the same painting relisted with a new title) was tried and dropped: on 12 realistic
 look-alike pairs it called 5 different paintings the same one.
 
+## What the page never shows
+
+The page is public, so before anything is published (`finder/scrub.py`):
+
+- phone numbers, email addresses, street addresses and ZIP codes are taken out of titles, snippets and sellers
+  (the standard ways of writing them; event venues' and galleries' own street addresses stay);
+- a seller is shown only as a business, gallery, shop or venue name, never a bare personal name;
+- a map pin from a seller's own location is rounded to about a kilometre;
+- the alerts lane reads only machine-sent alerts straight from a site that pass Gmail's DMARC check: never a
+  forward, a reply, or a person writing from a site's domain.
+
 ## Health checks
 
 Each lane reports its state every morning: online, failed, blocked, `layout_changed` (the page came back but no longer looks the way the reader expects), quiet (found nothing on a day it usually finds things), needs setup, or off. The briefing and the ticker on the page say when a lane needs attention; `site/data/status.json` keeps two weeks of history per lane and how many requests went to each site.

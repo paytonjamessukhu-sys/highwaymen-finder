@@ -101,6 +101,16 @@ def find_town(town, state="fl"):
     return None
 
 
+def is_place(name, state=None):
+    """Is this one name, as candidates() gives it ("port saint lucie"), a Census place in the state (in any
+    state when state is None)?"""
+    if state:
+        return f"{state.lower()}|{name}" in _load("places")
+    if "names" not in _cache:
+        _cache["names"] = {key.split("|", 1)[1] for key in _load("places")}
+    return name in _cache["names"]
+
+
 def nearest_town(lat, lon, state="fl", within_km=25):
     """The name of the Census place nearest a point in the given state, or None if none is close."""
     best, best_d = None, within_km
@@ -122,7 +132,8 @@ def locate(item, state="fl", home=None):
     """
     lat, lon = item.get("lat"), item.get("lon")
     if isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and (lat or lon):
-        return {"lat": round(lat, 3), "lon": round(lon, 3), "geo": "pin"}
+        # 2 decimals is about a kilometre: near enough to plan a drive, never a seller's own house
+        return {"lat": round(lat, 2), "lon": round(lon, 2), "geo": "pin"}
     state = (item.get("state") or state or "").lower()
     state = STATES.get(state, state)
     spot = find_town(item.get("town"), state)

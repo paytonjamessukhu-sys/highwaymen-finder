@@ -15,14 +15,18 @@ this parser does not rely on any one site's layout. It is table-driven and gener
   email's stop-list (every display name, any word of one, address, local part and word of a local part
   ("bob.smith1957" -> "bob", "smith") in its From/To/Cc/Reply-To headers and in forwarded header blocks, plus
   the finder's own address and the forwarders). Price, estimate, bid, sale date and seller come from that card.
-- A title is the link's own words (in plain text, only the words BEFORE the URL on its line), else a photo's
-  alt text. A link with no words: in plain text, the nearest line above it that is not a price/bid/date line;
-  in a site's own HTML email, the first such line after it in its card (or the nearest above, if none
-  follows). Never a line further away (a search heading such as "highwaymen (ocala area)"). In a forward no
-  title is guessed for a photo-only link (a note may sit next to it), and in plain text the block above the
-  link must hold only its title and detail lines. Titles are never lines to or about a person ("Robert, we
-  found ...", "Bob, a ...", "Psst, Bob: ...", "Bobby's ...", "... picked out for Bob", "Bob Smith in Ocala:
-  ..."), and in a forward never a line that reads like a note ("Grandma has this same one").
+- A title is ONLY the link's own words (the text of an anchor whose href resolves to the listing) or the alt
+  text of a photo inside that anchor. Never a nearby line, a heading, the line above or the words around it.
+  In plain text, only a Craigslist alert's line that is exactly "<title> <url>" or "<title> - $price (Town)
+  <url>" gives its words; any other site's plain-text link has no words of its own. A link with no usable
+  words or alt text gives no item. Titles are never lines to or about a person ("Robert, we found ...",
+  "Bob, a ...", "Psst, Bob: ...", "Bobby's ...", "... picked out for Bob", "Bob Smith in Ocala: ..."), nor
+  lines holding a phone number, street address or email address, and in a forward never a line that reads
+  like a note ("Grandma has this same one"). run.py scrubs every published title again (finder/scrub.py).
+- The stop-list's people: every sender, To, Cc and Reply-To, even on a site's own domain, unless its local part
+  is a site's automated mailbox (noreply@, alerts@, robot@, a relay's random local part); a display name that is
+  not the site's own name ("eBay", "craigslist") is always on it. Mail from a person writing through a site
+  (a relay address, or "Jane Doe <jane.doe@ebay.com>") is not read at all.
 - Published fields are kept to the listing's own: the url is CANONICAL, rebuilt from the listing id
   (no slug, parameter or fragment of the email's link survives); a photo only from a listing-image
   host whose photo path shape is known (IMAGE_HOSTS) without its query string or fragment; a town/state only
@@ -57,7 +61,7 @@ from email.utils import getaddresses, parseaddr
 from html.parser import HTMLParser
 from urllib.parse import parse_qsl, unquote, urlsplit
 
-from . import artists, ebay_shared, geo
+from . import artists, ebay_shared, geo, scrub
 
 SHOP, AUCTION = "shop", "auction"  # auction kinds keep price None unless a buy-now price is shown
 CARD_MAX = 1200      # characters of text a listing's card may hold
@@ -161,6 +165,68 @@ def site_for_address(address):
     return None
 
 
+# the mailboxes a site's own machines send from. Any other address on a site's domain is a person's (a member,
+# an employee, a buyer writing through the site): it and its display name go on the email's stop-list.
+_AUTOMATED = ("noreply", "no-reply", "donotreply", "alerts", "alert", "notifications", "notify", "robot", "bounce",
+              "mailer", "news", "newsletter", "info", "support", "ebay", "members", "reply")
+_AUTOMATED_LOCAL = re.compile(r"(?:" + "|".join(re.escape(word) for word in _AUTOMATED) + r")\d{0,3}")
+# a bounce or reply mailbox's machine tag: "bounce-12ab", "reply+3f2a1b9c" (hex, with a digit; never a name)
+_TAGGED_LOCAL = re.compile(r"(?:bounce|bounces|reply|mailer)[+_.-](?=[0-9a-f]*\d)[0-9a-f]{4,}")
+# a relay's random local part ("ab12cd34ef", "sale-3f2a1b9c8d7e"; on Craigslist also "4kj9x2mn7p",
+# "sale-5ub4d-6789012345"): a machine's address, but the mail through it is a person's
+_RELAY_LOCAL = re.compile(r"(?:[a-z]{2,6}-)?(?=[0-9a-f]*\d[0-9a-f]*\d)(?=[0-9a-f]*[a-f][0-9a-f]*[a-f])[0-9a-f]{8,}")
+_CRAIGSLIST_RELAY = re.compile(r"(?=(?:[^0-9]*[0-9]){2})[a-z0-9]{4,}(?:-[a-z0-9]{4,}){0,3}")
+_SITE_NAMES = {re.sub(r"[^a-z0-9]", "", name) for name in
+               [site["source"] for site in SITES] + list(SENDER_DOMAINS) + [d.split(".")[0] for d in SENDER_DOMAINS]}
+
+
+def _local(address):
+    return (address or "").split("@", 1)[0].strip().lower()
+
+
+def known_mailbox(address):
+    """Is this one of a site's own machine mailboxes (noreply@, alerts@, robot@, bounce-12ab@)? Only these
+    exact names: "info.jane.doe@", "reply+jane.doe@" or "news_robert@" are a person's."""
+    local = _local(address)
+    return bool(_AUTOMATED_LOCAL.fullmatch(local) or _TAGGED_LOCAL.fullmatch(local))
+
+
+def relay_mailbox(address):
+    """Is this a relay's random address, standing in for a person's?"""
+    local = _local(address)
+    if _RELAY_LOCAL.fullmatch(local):
+        return True
+    return site_for_address(address) == "craigslist" and bool(_CRAIGSLIST_RELAY.fullmatch(local))
+
+
+def automated_mailbox(address):
+    """Is this a site's machine mailbox or a relay's random local part (an address that names no one)?"""
+    return known_mailbox(address) or relay_mailbox(address)
+
+
+def site_name(name):
+    """Is this display name just a site's own name ("eBay", "craigslist", "LiveAuctioneers")?"""
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower()) in _SITE_NAMES
+
+
+def from_a_person(from_header):
+    """Is a site-domain sender a person writing through the site rather than the site's alert robot? Any
+    address that is not one of the site's known machine mailboxes is a person's: a relay ("<4kj9x2mn7p@reply.
+    craigslist.org>"), a member or an employee ("eBay <jane.doe@ebay.com>"), with or without a display name.
+    So is a machine mailbox under a display name that is neither the site's own nor "<name> via <site>".
+    Their mail is text a person typed and is never read."""
+    name, address = parseaddr(from_header or "")
+    if not known_mailbox(address):
+        return True
+    return bool(name.strip()) and not site_name(name) and not _via_site(name)
+
+
+def _via_site(name):
+    """"Robert Smith via HiBid": a site's own alert about a person, whose name goes on the stop-list."""
+    m = re.fullmatch(r".+\s+via\s+(.+)", name.strip(), re.I)
+    return bool(m) and site_name(m.group(1))
+
+
 def forwarders_from(text, own_address=""):
     """ALERT_FORWARDERS ('a@x.com, b@y.org') -> lower-case addresses. The finder's own address is left
     out so its morning email is never read back in as alerts."""
@@ -183,9 +249,44 @@ def allowed_sender(from_header, forwarders=()):
     return site_for_address(address)
 
 
+def _clauses(header):
+    """An Authentication-Results value as its ";"-separated clauses, with quoted strings and (comments)
+    taken out first, so nothing a sender wrote (an envelope address, a selector) can pose as a clause."""
+    text = re.sub(r'"(?:[^"\\]|\\.)*"', '""', re.sub(r"\s+", " ", str(header or "")))
+    while True:
+        bare = re.sub(r"\([^()]*\)", " ", text)
+        if bare == text:
+            break
+        text = bare
+    return [clause.strip() for clause in text.split(";")]
+
+
+def _dmarc(header):
+    """(result, header.from) of Gmail's one dmarc clause, or None when there is not exactly one."""
+    clauses = _clauses(header)
+    if clauses[0].lower() != "mx.google.com":
+        return None
+    found = [clause for clause in clauses[1:] if re.match(r"dmarc\s*=", clause, re.I)]
+    if len(found) != 1:
+        return None
+    result = re.match(r"dmarc\s*=\s*(\w+)", found[0], re.I).group(1).lower()
+    properties = dict((key.lower(), value) for key, value in re.findall(r"([\w.-]+)\s*=\s*(\S+)", found[0])[1:])
+    return result, properties.get("header.from", "").lower().rstrip(".")
+
+
 def spoofed(authentication_results):
     """True when Gmail's own check says the From domain was forged (DMARC failed)."""
     return bool(re.search(r"\bdmarc=fail\b", authentication_results or "", re.I))
+
+
+def dmarc_verified(from_header, results):
+    """True only when Gmail's own Authentication-Results header (the topmost one, from mx.google.com) has one
+    dmarc clause, and it says pass for the From address's own domain. results: the message's
+    Authentication-Results values in order. Any other header (none, a sender's own, dmarc=none, a pass for
+    another domain, "dmarc=pass" inside an envelope address or a comment) is unverified."""
+    domain = _domain_of(parseaddr(from_header or "")[1])
+    verdict = _dmarc(results[0]) if results else None
+    return bool(domain) and verdict == ("pass", domain)
 
 
 # -- links ----------------------------------------------------------------------------------------
@@ -485,13 +586,16 @@ def _text_tree(text):
             node = _Node("line", {}, chunk)
             chunk.children.append(node)
             last, has_listing = 0, False
-            for m in _URL_IN_TEXT.finditer(line):
+            links = list(_URL_IN_TEXT.finditer(line))
+            for m in links:
                 url = m.group(0).rstrip(".,;:!?")
                 if line[last:m.start()]:
                     node.children.append(line[last:m.start()])
-                # the link's words are only those BEFORE it on its line ("Title - $395 https://..."): words after
-                # a link are where a forwarder types ("https://... <-- like Grandma's"), so they never title it
-                words = line[last:m.start()].strip(" -:|·<>")
+                # a link's words only when its line is exactly "<words> <url>" ("Title - $395 (Town) https://..."):
+                # nothing after the link and no other link on the line. Only Craigslist's own alerts may use them
+                # (see _words)
+                whole = len(links) == 1 and not line[m.start() + len(url):].strip()
+                words = line[last:m.start()].strip(" -:|·<>") if whole else ""
                 anchor = _Node("a", {"href": url, _TEXT_ATTR: words}, node)
                 node.children.append(anchor)
                 last = m.start() + len(url)
@@ -996,13 +1100,17 @@ class StopList:
             address = (address or "").strip(" <>\"'").lower()
             if "@" not in address:  # "From: eBay" or "To: Robert": a display name only
                 name, address = (name or address), ""
-            if address and site_for_address(address):
-                continue  # the site itself, not a person
+            if address and site_for_address(address) and automated_mailbox(address):
+                address = ""  # a site's machine: its address names no one, but a person's display name on it does
+                if not name or site_name(name):
+                    continue
             if address:
                 phrases.add(address)
                 local = address.split("@", 1)[0]
                 if len(local) >= 4:
                     phrases.add(local)
+                # and its pieces as written ("ebay.jsmith1957" -> "jsmith1957")
+                phrases.update(piece for piece in re.split(r"[._+-]+", local) if len(piece) >= 4 and re.search(r"\d", piece))
                 # the words of a local part ("bob.smith1957" -> "bob", "smith"), unless they are about the art
                 for piece in re.findall(r"[a-z]{3,}", local):
                     if piece not in self._GENERIC and not _about([piece], surnames=False):
@@ -1071,11 +1179,10 @@ def stop_list(message, texts=(), private=()):
     return StopList(entries)
 
 
-# a signature's start, phone numbers, street addresses
+# a signature's start; phone numbers, street addresses and email addresses (also spelled out) anywhere in a
+# line, as the publish-time scrubber finds them (finder/scrub.py)
 _SIGNATURE = re.compile(r"^(?:--\s*|__+|sent from my\b.*|get outlook for\b.*)$", re.I)
-_PHONE = re.compile(r"(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}(?!\d)")
-_STREET = re.compile(r"^\d{1,6}\s+(?:[NSEW]\.?\s+)?[A-Z][A-Za-z.' ]{1,40}\s(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|"
-                     r"Way|Blvd|Boulevard|Ct|Court|Cir|Circle|Pl|Place|Ter|Terrace|Hwy|Highway|Pkwy|Parkway|Trl|Trail)\b\.?")
+_PHONE, _STREET, _EMAIL = scrub.PHONE, scrub.STREET, scrub.EMAIL
 
 
 def _outside(line, stop=None):
@@ -1083,7 +1190,8 @@ def _outside(line, stop=None):
     account line, signature, words to the reader, or a line naming someone on the email's stop-list."""
     line = line.strip()
     return bool(_PERSONAL.match(line) or _WROTE.search(line) or _FOOTER.search(line) or _READER.search(line)
-                or _SIGNATURE.match(line) or _STREET.match(line) or _PHONE.search(line) or "@" in line or (stop is not None and stop(line)))
+                or _SIGNATURE.match(line) or _STREET.search(line) or _PHONE.search(line) or "@" in line
+                or _EMAIL.search(line) or (stop is not None and stop(line)))
 
 
 def _impersonal(text, stop=None):
@@ -1294,88 +1402,32 @@ def _craigslist_town(card, title):
     return None
 
 
-def _around(node, anchor):
-    """The lines of node before and after the anchor (in document order)."""
-    before, after = [], []
-
-    def walk(parent, out):
-        for child in parent.children:
-            if child is anchor:
-                out = after
-                continue
-            if isinstance(child, str):
-                out.append(child)
-                continue
-            if child.tag in _BLOCK:
-                out.append("\n")
-            out = walk(child, out)
-            if child.tag in _BLOCK:
-                out.append("\n")
-        return out
-
-    if node is not anchor:
-        walk(node, before)
-    return ([line for line in _lines("".join(before)).split("\n") if line],
-            [line for line in _lines("".join(after)).split("\n") if line])
-
-
-def _line_title(line, stop, forwarded):
-    title = _clean_title(line or "")
-    return title if line and _title_ok(title, stop, forwarded) else ""
-
-
-def _plain_title(anchor, cache, stop, forwarded):
-    """A plain-text link with no words before it on its line: the nearest line above it in its block that is
-    not a price/bid/date/place line ("Title\n$1,200\nhttps://..."), never one further up (a heading such as
-    "highwaymen (ocala area)" or a note). In a forward, the block above the link must hold no other line
-    than that title and detail lines: a line typed there may be a note, and which one is the title cannot be told."""
-    line_node = anchor.parent
-    chunk = line_node.parent if line_node is not None else None
-    if chunk is None or line_node.tag != "line":
-        return ""
-    index = next(i for i, child in enumerate(chunk.children) if child is line_node)
-    above = [_text(line, cache) for line in chunk.children[:index]]
-    others = [line for line in above if line and not _detail_line(line)]
-    if not others:
-        return ""
-    if forwarded and any(not _outside(line, stop) for line in others[:-1]):
-        return ""
-    return _line_title(others[-1], stop, forwarded)
-
-
-def _html_title(node, anchor, stop):
-    """A link with no words of its own (a photo link) in a site's own (not forwarded) email: the first line
-    after it in its card that is not a price/bid/date/place line, or with none, the nearest such line above
-    it. Never a line further away (a heading above the listing's own title)."""
-    before, after = _around(node, anchor)
-    line = next((line for line in after if not _detail_line(line)), None)
-    if line is None:
-        line = next((line for line in reversed(before) if not _detail_line(line)), None)
-    return _line_title(line, stop, False)
+def _words(anchor, cache, stop, plain_ok):
+    """A link's own words: an HTML link's text, or a plain-text link's line before it ("<title> - $price
+    (Town) <url>") only when plain_ok (Craigslist's own alert linking to Craigslist). Nothing else: never a
+    nearby line, a heading or the line above."""
+    if _TEXT_ATTR in anchor.attrs:
+        return anchor.attrs[_TEXT_ATTR] if plain_ok else ""
+    return _anchor_text(anchor, cache, stop)
 
 
 def _item(key, group, sender_source, today, cache, stop=None, forwarded=False):
     found = group["found"]
-    worded = [(a, _clean_title(_anchor_text(a, cache, stop))) for a in group["anchors"]]
+    plain_ok = sender_source == "craigslist" and found is not None and found["source"] == "craigslist"
+    worded = [(a, _clean_title(_words(a, cache, stop, plain_ok))) for a in group["anchors"]]
     titled = [(a, t) for a, t in worded if _title_ok(t, stop, forwarded)]
     primary = max(titled, key=lambda pair: len(pair[1]))[0] if titled else group["anchors"][0]
     title = max((t for _, t in titled), key=len, default="")
     node, card = _card(primary, key, title, cache, stop)
-    images = [pair for a in group["anchors"] for pair in _images(a, stop)] + list(
-        _images(_tile(node, key, cache, stop=stop), stop))
+    linked = [pair for a in group["anchors"] for pair in _images(a, stop)]  # photos inside the links
+    images = linked + list(_images(_tile(node, key, cache, stop=stop), stop))
     # a link whose own words read like a title but are not one ("Bob, a Harold Newton ...") is written to
-    # someone: no other line of its card is guessed to be its title
+    # someone: its photo's alt text is not taken instead
     addressed = not title and any(_title_like(t) for _, t in worded)
-    if not title and not addressed:
-        title = next((_clean_title(alt) for _, alt in images if _title_ok(_clean_title(alt), stop, forwarded)), "")
-    if not title and not addressed:
-        plain = [a for a in group["anchors"] if _TEXT_ATTR in a.attrs]
-        if plain:
-            title = _plain_title(plain[0], cache, stop, forwarded)
-        elif not forwarded:  # in a forward, a line near a photo link may be the forwarder's: no title is guessed
-            title = _html_title(node, primary, stop)
+    if not title and not addressed:  # a photo link: the alt text of a photo inside the link, nothing else
+        title = next((_clean_title(alt) for _, alt in linked if _title_ok(_clean_title(alt), stop, forwarded)), "")
     if not title:
-        return None
+        return None  # a link with no words or alt text of its own gives no item
     if forwarded:  # a forwarder may type anywhere in what they forward: keep only the listing's own lines
         lines = card.split("\n")
         card = "\n".join(_listing_lines(lines, next((i for i, line in enumerate(lines) if title in line), None)))
@@ -1419,7 +1471,7 @@ def _item(key, group, sender_source, today, cache, stop=None, forwarded=False):
         item["town"] = place[0]
         if place[1]:
             item["state"] = place[1]
-    body = re.sub(r"[\w.+-]+@[\w.-]+\.[a-z]{2,}", " ", _URL_IN_TEXT.sub(" ", card), flags=re.I)
+    body = _EMAIL.sub(" ", _URL_IN_TEXT.sub(" ", card))
     body = _PHONE.sub(" ", body)
     item["body"] = re.sub(r"\s+", " ", body).strip()[:BODY_MAX]
     return item
@@ -1578,8 +1630,10 @@ def parse_message(raw, forwarders=(), today=None, private=()):
     forward marker (or the alert attached); an ordinary reply quoting someone is not read. The HTML
     part is read first; the plain-text part only when the HTML part gives no listing."""
     message = email.message_from_bytes(raw, policy=email.policy.default)
+    if len(message.get_all("From") or []) != 1:
+        return [], None  # no sender, or two: which one Gmail checked cannot be told
     sender = allowed_sender(str(message.get("From", "")), forwarders)
-    if sender is None:
+    if sender is None or (sender != "forwarded" and from_a_person(str(message.get("From", "")))):
         return [], None
     today = as_date(today)
     html_parts, text_parts = _parts(message)

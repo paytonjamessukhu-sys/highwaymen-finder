@@ -8,7 +8,7 @@ import json
 import os
 import pathlib
 
-from . import geo, notify
+from . import geo, notify, scrub
 from .briefing import briefing
 from .classify import classify
 from .fetch import Fetcher
@@ -45,7 +45,9 @@ def _load(name, default):
 
 
 def sort_finds(items, muted_sellers=()):
-    """Classify raw items. Returns (kept listings, number tossed)."""
+    """Classify raw items. Returns (kept listings, number tossed). Each kept listing's published fields
+    (title, snippet, seller, town, postal code, link) are scrubbed (finder/scrub.py) before anything can
+    publish them."""
     kept, tossed = [], 0
     for item in items:
         verdict = classify(item["title"], item.get("body", ""), item.get("query_kind", "direct"))
@@ -54,9 +56,10 @@ def sort_finds(items, muted_sellers=()):
             continue
         flags = sorted(set(item.get("flags", [])) | set(verdict["flags"]))
         listing = {key: value for key, value in item.items() if key not in ("body", "query_kind")}
-        snippet = item["snippet"] if "snippet" in item else (item.get("body") or "")[:220]
+        # the body is scrubbed before it is cut short: a number cut in half is no longer found
+        snippet = item["snippet"] if "snippet" in item else scrub.snippet_of(item.get("body"))
         listing.update(group=verdict["group"], artist=verdict["artist"], flags=flags, snippet=snippet)
-        kept.append(listing)
+        kept.append(scrub.scrub_listing(listing))
     return kept, tossed
 
 
@@ -110,7 +113,9 @@ def place(listing):
     home = craigslist.REGION_HOME.get(listing.get("region") or "")
     # no default state: a listing from an unknown state is placed by its zip, never by a same-named
     # Florida town
-    spot = geo.locate(listing, state=listing.get("state") or "??", home=home)
+    # a postal code that is not published (scrub.scrub_listing keeps it as _postal_code) still places it
+    where = dict(listing, postal_code=listing.get("postal_code") or listing.get("_postal_code"))
+    spot = geo.locate(where, state=listing.get("state") or "??", home=home)
     for key in ("lat", "lon", "geo"):
         listing.pop(key, None)
     if spot:
@@ -229,6 +234,7 @@ def run(today=None, env=os.environ, fetch=None, lanes=None, now=None):
             item["flags"] = sorted(set(item["flags"]) | {"backlog"})
     merged = merge(old, kept, today, confirming)
     for key, listing in merged.items():
+        scrub.scrub_listing(listing)  # stored listings too: one kept from before the scrubber must not slip out
         place(listing)
         # a lane that reports markdowns (it says how the item is sold) and no longer reports one: the
         # seller took the markdown off, so yesterday's original price must not linger

@@ -13,15 +13,22 @@ How it reads, and what it never does:
   opened, at most CAP messages a run. Forwarded mail is never read, even from ALERT_FORWARDERS: a
   forward mixes a family member's own typed notes (where they live, when they can pick up, names) with
   the alert, and no parser can reliably tell the two apart. Alerts go straight to the finder's inbox. Every other message's body is never fetched:
-  the sender is checked on the From header first. Mail whose From domain Gmail says is forged
-  (DMARC failed) is skipped too.
+  the sender is checked on the From header first. A body is fetched only when Gmail's own
+  Authentication-Results header (the topmost, from mx.google.com) has one dmarc clause, and it says pass
+  for the From address's domain, and never for a person writing through a site (any site address that is
+  not one of its known machine mailboxes: a relay, a member, "<jane.doe@ebay.com>": see
+  alert_formats.from_a_person). Mail that fails DMARC is counted as "forged"; mail with no such pass (no
+  header, a header the sender wrote, dmarc=none, "dmarc=pass" inside an address or a comment, a pass for
+  another domain, two From headers) as "unverified".
 - From each email only the listing fields are kept. Bodies are never logged or stored.
 - No link, page, tracker or picture in an email is ever requested. This lane makes no web requests.
 - Email text is private. Every item carries snippet "" (nothing of an email is published), a card
   never takes in text from outside its listing, a forward is read only below its forward marker,
   and a link a tracker hides is published only as the site's front page (see alert_formats.py).
-- Error notes (public in status.json) are scrubbed of GMAIL_USER, the app password (any spacing or
-  case), the forwarders' addresses and every other email address, and capped. Nothing is printed.
+- Error notes (public in status.json) are scrubbed of GMAIL_USER, the app password (any spacing, case or
+  base64 form), the forwarders' addresses and every other email address, and capped. A refused login's
+  note keeps only Gmail's response code ("[AUTHENTICATIONFAILED]"), never the rest of its words (they
+  may echo the account or its holder's name). Nothing is printed.
 - GMAIL_USER is handed to the parser as private: a line naming it is never read from any email.
 - The lane's notes (ctx.notes, public in status.json) hold only site names and dates: the last day
   each sender's alerts held listings. A sender's emails coming back with no listings is called a
@@ -31,13 +38,15 @@ How it reads, and what it never does:
 NOT YET RUN AGAINST REAL GMAIL, and no real alert email has been seen yet (see alert_formats.py).
 Gmail's X-GM-RAW search is used when offered; a plain IMAP SINCE + FROM search is the fallback.
 """
+import base64
+import binascii
 import datetime
 import imaplib
 import re
 from email.parser import BytesHeaderParser
 from urllib.parse import unquote
 
-from .. import alert_formats
+from .. import alert_formats, scrub
 
 NAME = "alerts"
 LABEL = "Email alerts"
@@ -86,14 +95,67 @@ def _decoded(text):
     return re.sub(r"\\x([0-9A-Fa-f]{2})", lambda m: chr(int(m.group(1), 16)), text)
 
 
+_B64_TOKEN = re.compile(r"[A-Za-z0-9+/_-]{6,}={0,2}")
+
+
+def _b64_forms(secret):
+    """How a secret looks inside base64 text at each of the three byte alignments (standard and url-safe):
+    only the characters that come from the secret's bytes alone."""
+    raw, forms = secret.encode("utf-8", "replace"), set()
+    for shift in range(3):
+        coded = base64.b64encode(b"\0" * shift + raw).decode("ascii").rstrip("=")
+        piece = coded[-(-4 * shift // 3):(4 * (shift + len(raw))) // 3]
+        if len(piece) >= 6:
+            forms |= {piece, piece.replace("+", "-").replace("/", "_")}
+    return forms
+
+
+def _decodes_to(token, needles):
+    """Does this base64 token decode to text holding any of the needles (letters and digits only, lower case)?"""
+    token = token.replace("-", "+").replace("_", "/").rstrip("=")
+    try:
+        decoded = base64.b64decode(token + "=" * (-len(token) % 4)).decode("utf-8", "ignore")
+    except (binascii.Error, ValueError):
+        return False
+    return any(needle in _flat(decoded) for needle in needles)
+
+
+def _flat(text):
+    return re.sub(r"[\W_]+", "", text).lower()
+
+
+def _scrub_base64(text, secrets):
+    """Base64 forms of the secrets removed: any token that decodes to one (a whole secret, an address's local
+    part, a 4-letter group of a password), and a secret's encoding inside a longer token (SASL's
+    base64("\0user\0password"))."""
+    needles, forms = set(), set()
+    for secret in (str(secret or "") for secret in secrets):
+        if len(_flat(secret)) < 3:
+            continue
+        pieces = [secret, re.sub(r"\s+", "", secret), secret.lower(), secret.upper()]
+        if "@" in secret:  # an address: its local part too
+            pieces.append(secret.split("@", 1)[0])
+            needles |= {_flat(secret), _flat(secret.split("@", 1)[0])}
+        else:  # a password: each group of four too
+            needles |= {_flat(secret)} | {_flat(secret)[i:i + 4] for i in range(0, len(_flat(secret)) - 3, 4)}
+        for piece in pieces:
+            forms |= _b64_forms(piece)
+    needles.discard("")
+    text = _B64_TOKEN.sub(lambda m: "***" if _decodes_to(m.group(0), needles) else m.group(0), text)
+    for form in sorted(forms, key=len, reverse=True):
+        text = text.replace(form, "***")
+    return text
+
+
 def _scrub(text, *secrets):
     """Server words fit for the public notes: every secret removed whatever its case, spacing,
     punctuation or escaping ("ABCD-EFGH-IJKL-MNOP", "abcd%20efgh", "Highwaymen.Finder%40example.com"), an
     address's local part too, each 4-letter group of a password even when split apart ("b'abcdefgh'
-    b'ijklmnop'"), every email address and every "@domain" left over, then capped. secrets: GMAIL_USER,
+    b'ijklmnop'"), their base64 forms ("YWJjZCBlZmdo..."), every email address and every "@domain" left over,
+    then capped. secrets: GMAIL_USER,
     GMAIL_APP_PASSWORD, the forwarders."""
     text = text.decode("utf-8", "replace") if isinstance(text, bytes) else str(text)
-    text = _decoded(text)
+    text = _scrub_base64(_decoded(text), secrets)
     for secret in secrets:
         secret = re.sub(r"\s+", "", str(secret or ""))
         if len(secret) < 3:
@@ -106,7 +168,7 @@ def _scrub(text, *secrets):
         for piece in pieces:  # any case, with any spacing or punctuation between (or for) its characters
             chars = [ch for ch in piece if ch.isalnum()] or list(piece)
             text = re.sub(r"[\W_]*".join(re.escape(ch) for ch in chars), "***", text, flags=re.I)
-    text = _ADDRESS.sub("***", text)
+    text = scrub.EMAIL.sub("***", _ADDRESS.sub("***", text))  # spelled-out ones too ("bob at gmail dot com")
     text = re.sub(r"@[\w-]+(?:\.[\w-]+)+", "***", text)
     return re.sub(r"\s+", " ", text).strip()[:NOTE_MAX]
 
@@ -164,7 +226,7 @@ def _search(imap, senders, today):
 
 
 def _headers(imap, uids):
-    """{uid: (size, From, Authentication-Results)} without opening any body."""
+    """{uid: (size, [From values], [Authentication-Results values, topmost first])} without opening any body."""
     found = {}
     parser = BytesHeaderParser()
     for start in range(0, len(uids), HEADER_BATCH):
@@ -180,8 +242,9 @@ def _headers(imap, uids):
             if not uid:
                 continue
             header = parser.parsebytes(entry[1] or b"")
-            found[int(uid.group(1))] = (int(size.group(1)) if size else 0, str(header.get("From", "")),
-                                        " ".join(str(v) for v in header.get_all("Authentication-Results", [])))
+            found[int(uid.group(1))] = (int(size.group(1)) if size else 0,
+                                        [str(v) for v in header.get_all("From", [])],
+                                        [str(v) for v in header.get_all("Authentication-Results", [])])
     return found
 
 
@@ -199,8 +262,9 @@ def _read(imap, user, password, forwarders, today):
     try:
         imap.login(user, password)
     except Exception as error:
+        codes = " ".join(re.findall(r"\[[A-Z-]{3,30}\]", _scrub(error, password, user, *forwarders))) or "nothing more"
         raise _Stop("failed", "Gmail refused the login: check GMAIL_USER and GMAIL_APP_PASSWORD (a Google app "
-                              f"password, with IMAP on). Gmail said: {_scrub(error, password, user, *forwarders)}")
+                              f"password, with IMAP on). Gmail said: {codes}")
     mailbox = _mailbox(imap)
     typ, _ = imap.select(mailbox, readonly=True)
     if typ != "OK" and mailbox != "INBOX":
@@ -213,19 +277,24 @@ def _read(imap, user, password, forwarders, today):
     capped = len(uids) > CAP
     uids = uids[-CAP:][::-1]  # the newest CAP, newest first
     stats = {"mailbox": mailbox.strip('"'), "search": how, "found": len(uids), "capped": capped, "messages": 0,
-             "ignored": 0, "forged": 0, "too_big": 0, "unreadable": 0, "without_listings": 0, "by_sender": {},
+             "ignored": 0, "forged": 0, "unverified": 0, "too_big": 0, "unreadable": 0, "without_listings": 0, "by_sender": {},
              "empty_by_sender": {}}
     by_id = {}
     headers = _headers(imap, uids)
     for uid in uids:
         if uid not in headers:
             continue
-        size, sender_header, auth = headers[uid]
-        if alert_formats.allowed_sender(sender_header, forwarders) is None:
-            stats["ignored"] += 1  # not an alert sender: its body is never fetched
+        size, froms, auth = headers[uid]
+        sender_header = froms[0] if froms else ""
+        site = alert_formats.allowed_sender(sender_header, forwarders)
+        if site is None or (site != "forwarded" and alert_formats.from_a_person(sender_header)):
+            stats["ignored"] += 1  # not an alert sender (or a person writing through one): its body is never fetched
             continue
-        if alert_formats.spoofed(auth):
+        if alert_formats.spoofed(" ".join(auth)):
             stats["forged"] += 1
+            continue
+        if len(froms) != 1 or not alert_formats.dmarc_verified(sender_header, auth):
+            stats["unverified"] += 1  # Gmail did not vouch for the sender: its body is never fetched
             continue
         if size > MAX_BYTES:
             stats["too_big"] += 1

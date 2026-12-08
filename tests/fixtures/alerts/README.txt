@@ -10,7 +10,8 @@ addresses are placeholders.
   craigslist_alert.eml              Craigslist saved-search alert (HTML + plain text). The James Gibson
                                     link is the real listing id from ../craigslist_statewide.html, so
                                     the test can check both lanes give one painting one id.
-  craigslist_alert_plain.eml        the same alert as plain text only (tests the text fallback)
+  craigslist_alert_plain.eml        the same alert as plain text only, one "<title> - $price (Town) <url>" line
+                                    per listing (tests the text fallback)
   ebay_saved_search.eml             eBay saved search: a rover link (mpre=), a direct /itm/ link, a
                                     base64 click link, and a tracker that hides its target
   liveauctioneers_saved_search.eml  LiveAuctioneers saved search: estimates, sale dates, house names,
