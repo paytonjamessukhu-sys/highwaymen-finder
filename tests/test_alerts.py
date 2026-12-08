@@ -1412,3 +1412,11 @@ def test_a_saints_name_after_a_year_is_no_street_in_an_alert_title(title):
             '$400 (Stuart)</p></body></html>')
     kept, _ = sort_finds(alert_formats.parse_message(_message(html, sender="craigslist <robot@craigslist.org>"), (), TODAY)[0])
     assert [item["title"] for item in kept] == [title]
+
+
+def test_mail_from_an_unknown_mailbox_at_a_site_is_skipped_and_named_by_site_only():
+    raw = eml("craigslist_alert.eml").replace(b"robot@craigslist.org", b"jane.doe@craigslist.org")
+    gmail = FakeGmail({1: raw})
+    items, stats = alerts.sweep(ctx(), connect=lambda: gmail)
+    assert items == [] and gmail.body_uids == [] and stats["skipped_by_site"] == {"craigslist": 1}
+    assert "craigslist" in stats["note"] and "jane" not in repr(stats)

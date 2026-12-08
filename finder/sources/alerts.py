@@ -278,7 +278,7 @@ def _read(imap, user, password, forwarders, today):
     uids = uids[-CAP:][::-1]  # the newest CAP, newest first
     stats = {"mailbox": mailbox.strip('"'), "search": how, "found": len(uids), "capped": capped, "messages": 0,
              "ignored": 0, "forged": 0, "unverified": 0, "too_big": 0, "unreadable": 0, "without_listings": 0, "by_sender": {},
-             "empty_by_sender": {}}
+             "empty_by_sender": {}, "skipped_by_site": {}}
     by_id = {}
     headers = _headers(imap, uids)
     for uid in uids:
@@ -289,6 +289,8 @@ def _read(imap, user, password, forwarders, today):
         site = alert_formats.allowed_sender(sender_header, forwarders)
         if site is None or (site != "forwarded" and alert_formats.from_a_person(sender_header)):
             stats["ignored"] += 1  # not an alert sender (or a person writing through one): its body is never fetched
+            if site not in (None, "forwarded"):  # the site's name only: the mailbox may be a person's
+                stats["skipped_by_site"][site] = stats["skipped_by_site"].get(site, 0) + 1
             continue
         if alert_formats.spoofed(" ".join(auth)):
             stats["forged"] += 1
@@ -367,6 +369,10 @@ def sweep(ctx, connect=connect):
         elif stats["without_listings"]:
             stats["note"] = f"{stats['without_listings']} email(s) from alert senders held no listings (confirmations, " \
                             "newsletters or a new format)"
+        elif stats["skipped_by_site"] and not stats["messages"]:
+            stats["note"] = (f"mail from {', '.join(sorted(stats['skipped_by_site']))} was skipped: it came from a "
+                             "mailbox not known to send alerts (a person, or an alert mailbox to add to "
+                             "alert_formats._AUTOMATED)")
     del stats["empty_by_sender"]
     return items, stats
 
