@@ -238,3 +238,31 @@ def test_unknown_state_is_placed_by_zip_never_by_a_florida_namesake():
     listing = {"town": "Jacksonville", "state": "", "postal_code": "285**"}  # Jacksonville, North Carolina
     place(listing)
     assert listing["geo"] == "area" and listing["lat"] > 34
+
+
+class Remembering(Lane):
+    def sweep(self, ctx):
+        notes = ctx.notes(self.NAME)
+        self.seen = dict(notes)
+        notes["opened"] = sorted(set(notes.get("opened", [])) | {ctx.today})
+        return super().sweep(ctx)
+
+
+def test_a_lanes_notes_come_back_the_next_day(tmp_path, monkeypatch):
+    lane = Remembering("chairish")
+    _run(tmp_path, monkeypatch, "2026-12-08", [lane])
+    assert lane.seen == {}
+    _run(tmp_path, monkeypatch, "2026-12-09", [lane])
+    assert lane.seen == {"opened": ["2026-12-08"]}
+
+
+def test_a_lane_without_a_town_never_wipes_the_town_another_lane_gave():
+    old = merge({}, [_raw("ebay:1", town="Ocala", state="fl", postal_code="344**")], "2026-12-08", set())
+    item = _raw("ebay:1", town="", state="", postal_code="")
+    stored = merge(old, [item], "2026-12-09", {"floridahighwaymen"})["ebay:1"]
+    assert (stored["town"], stored["state"], stored["postal_code"]) == ("Ocala", "fl", "344**")
+
+
+def test_a_lane_can_say_what_of_its_text_is_published():
+    kept, _ = sort_finds([_raw("alert:1", body="Highwaymen Al Black oil. Forwarded by Jo Smith, 12 Elm St", snippet="")])
+    assert kept[0]["snippet"] == ""

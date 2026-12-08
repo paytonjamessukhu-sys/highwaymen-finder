@@ -21,7 +21,8 @@ DATA = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
 LANES = [ebay, craigslist]
 PUBLIC_FIELDS = ("id", "source", "url", "title", "artist", "group", "flags", "price", "price_history", "town",
                  "region", "image_url", "snippet", "seller", "first_seen", "last_seen", "status", "gone_on",
-                 "auction_ends", "current_bid", "state", "lat", "lon", "geo", "posted", "updated", "event_date",
+                 "auction_ends", "current_bid", "estimate_low", "estimate_high", "state", "lat", "lon", "geo",
+                 "posted", "updated", "event_date",
                  "lanes", "photos", "postal_code", "pin_accuracy")
 HISTORY_DAYS = 14
 QUIET_AFTER = 3  # a lane that usually finds this many items and finds none today is "quiet"
@@ -42,8 +43,8 @@ def sort_finds(items, muted_sellers=()):
             continue
         flags = sorted(set(item.get("flags", [])) | set(verdict["flags"]))
         listing = {key: value for key, value in item.items() if key not in ("body", "query_kind")}
-        listing.update(group=verdict["group"], artist=verdict["artist"], flags=flags,
-                       snippet=(item.get("body") or "")[:220])
+        snippet = item["snippet"] if "snippet" in item else (item.get("body") or "")[:220]
+        listing.update(group=verdict["group"], artist=verdict["artist"], flags=flags, snippet=snippet)
         kept.append(listing)
     return kept, tossed
 
@@ -126,7 +127,8 @@ def run(today=None, env=os.environ, fetch=None, lanes=None):
     lanes = LANES if lanes is None else lanes
     off = {name.strip() for name in (env.get("SOURCES_OFF") or "").split(",") if name.strip()}
 
-    raw, sources, dupes = read_lanes(Context(fetch=fetch, env=env, today=today, old=old), lanes, off)
+    memory = json.loads(json.dumps(old_status.get("lane_memory") or {}))
+    raw, sources, dupes = read_lanes(Context(fetch=fetch, env=env, today=today, old=old, memory=memory), lanes, off)
     history = check_health(sources, old_status.get("history") or {}, today)
     started = started_on(old, old_status)
     first_day = {name for name, info in sources.items() if info["state"] == "online" and name not in started}
@@ -142,8 +144,11 @@ def run(today=None, env=os.environ, fetch=None, lanes=None):
     merged = merge(old, kept, today, confirming)
     for listing in merged.values():
         place(listing)
-    listings = sorted(merged.values(), key=lambda item: (item["status"] != "live", item.get("group") != "confirmed",
-                                                         item.get("first_seen", "") != today, -(item.get("price") or 0)))
+    # live first, confirmed first, today's news first, Florida first, then dearest first
+    listings = sorted(merged.values(), key=lambda item: (
+        item["status"] != "live", item.get("group") != "confirmed",
+        item.get("first_seen", "") != today or "backlog" in item.get("flags", []),
+        item.get("state") != "fl", -(item.get("price") or item.get("estimate_low") or 0)))
     values = {}
     for artist in {item.get("artist") for item in listings if item.get("artist")}:
         value = estimate(artist, listings)
@@ -159,6 +164,7 @@ def run(today=None, env=os.environ, fetch=None, lanes=None):
     status = {
         "swept_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
         "today": today, "sources": sources, "history": history, "lanes_started": started, "hosts": report,
+        "lane_memory": memory,
         # read = tossed + kept + dupes, for this sweep alone
         "counts": {"read": sum(info.get("read", 0) for info in sources.values()), "tossed": tossed,
                    "kept": len(kept), "dupes": dupes,

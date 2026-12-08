@@ -14,6 +14,14 @@ stats["state"] is one of:
     needs_key       waiting for an API key or password
     off             switched off with SOURCES_OFF
 and stats["read"] counts the items returned. "note" may explain.
+
+A lane that must remember something between days that is not a listing (ids it opened and turned
+down, a page's last-modified stamp) keeps it in ctx.memory[NAME], a small JSON-able dict that the
+daily job saves in status.json and hands back the next day. Keep it small and prune old entries.
+status.json is published with the site: never keep anything private there.
+
+An item may carry "snippet" to say what of it may be published; otherwise the first 220 characters
+of its body are published. Lanes reading private text (email) must set it.
 """
 from dataclasses import dataclass, field
 
@@ -24,6 +32,11 @@ class Context:
     env: dict
     today: str = ""
     old: dict = field(default_factory=dict)  # stored listings by id
+    memory: dict = field(default_factory=dict)  # lane name -> that lane's own notes between days
+
+    def notes(self, lane):
+        """This lane's notes from earlier days; change the returned dict in place to keep notes."""
+        return self.memory.setdefault(lane, {})
 
     @property
     def known(self):

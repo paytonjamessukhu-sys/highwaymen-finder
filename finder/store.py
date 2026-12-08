@@ -1,7 +1,9 @@
 """Merge today's finds into what we already know: first seen, last seen, price history, gone."""
 import datetime
 
-KEEP_FROM_OLD = ("image_url", "snippet", "seller", "first_seen", "price_history", "photos", "posted")
+# an empty value from a lane that does not know these never wipes what another lane told us
+KEEP_FROM_OLD = ("image_url", "snippet", "seller", "first_seen", "price_history", "photos", "posted",
+                 "town", "state", "postal_code", "region")
 STALE_DAYS = 30  # a listing nothing has reported for this long is taken as gone
 
 

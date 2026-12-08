@@ -2,7 +2,7 @@
 from .store import price_drop
 
 SOURCE_NAMES = {"craigslist": "Craigslist", "ebay": "eBay", "floridahighwaymen": "floridahighwaymenpaintings.com",
-                "chairish": "Chairish", "alerts": "Email alerts", "bonanza": "Bonanza"}
+                "chairish": "Chairish", "alerts": "Email alerts", "bonanza": "Bonanza", "events": "The Highwaymen events calendar"}
 
 
 def _money(amount):
