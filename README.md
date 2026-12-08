@@ -1,8 +1,9 @@
 # Highwaymen Finder
 
-Finds Florida Highwaymen paintings for sale in Florida every morning and shows them on one page.
+Every morning it looks for Florida Highwaymen paintings for sale, Florida first, and shows them on one page:
+a live map with a pin for each painting, upcoming auctions and shows, and the listings below.
 
-- `finder/` reads the sources, tosses junk, remembers prices, and writes `site/data/`.
+- `finder/` reads the sources ("lanes"), tosses junk, remembers prices, and writes `site/data/`.
 - `site/` is the page itself (plain HTML, CSS and JavaScript). Serve that folder as a static site.
 - `.github/workflows/sweep.yml` runs the sweep every morning and commits the new data.
 
@@ -10,28 +11,80 @@ Finds Florida Highwaymen paintings for sale in Florida every morning and shows t
 
 ```
 python -m pytest -q        # tests
-python -m finder.run       # one sweep (about 3 minutes; it pauses between pages)
+python -m finder.run       # one sweep (a few minutes; it waits between requests to each site)
 python -m http.server -d site 8000   # then open http://localhost:8000
 ```
 
-Run the sweep at most once a day. It never re-opens a listing page it has already read.
+Run the sweep at most once a day.
 
-## Setup still needed (repository Settings > Secrets and variables > Actions)
+## What it reads
+
+| Lane | How | Requests a day | Needs |
+|---|---|---|---|
+| `craigslist` | one statewide search per query (all 20 Florida sites), then each new promising ad's page once, ever | 4 + new ads | nothing (see the note below) |
+| `ebay` | eBay's official Browse API: auctions too, every US listing kept and labelled | about 6 API calls | `EBAY_APP_ID`, `EBAY_CERT_ID` |
+| `floridahighwaymen` | floridahighwaymenpaintings.com's list of current eBay Highwaymen listings (about 166) | 1 | nothing |
+| `chairish` | Chairish's newest product sitemaps, then each new Highwaymen product page once | 4 + new matches (at most 10) | nothing (see the note below) |
+| `events` | the Highwaymen events calendar (auctions, shows, sales) and the Fort Pierce Heritage Trail festival page | 1, plus 1 on Mondays | nothing |
+| `alerts` | alert emails in the finder's own Gmail: the honest way into sites that forbid or block automated reading | IMAP only | `GMAIL_USER`, `GMAIL_APP_PASSWORD` |
+
+Switch any lane off with the repository variable `SOURCES_OFF` (comma-separated lane names, e.g. `craigslist,chairish`).
+
+The map uses OpenFreeMap's vector tiles (OpenStreetMap data, free, no key) drawn by MapLibre (vendored in `site/vendor/`).
+Places come from the US Census town and zip lists bundled in `finder/data/`, so placing a listing makes no requests.
+
+### How the finder behaves on other people's sites (`finder/fetch.py`)
+
+- It says who it is on every request: `highwaymen-finder/1.0 (personal art search, one visit a day)`.
+- It reads robots.txt first and never asks for a path it disallows. It honours Crawl-delay and waits at least 2.5 s between requests to one site.
+- The moment a site answers 401, 403 or 429, or shows a bot check, it stops asking that site for the day. It never retries around a block, never changes its name, and never uses a headless browser or proxy.
+- Sites whose terms or robots.txt forbid automated reading, or that wall honest clients (Facebook, Nextdoor, OfferUp, Mercari, 1stDibs, Artsy, LiveAuctioneers, Invaluable, HiBid, AuctionZip, Proxibid, EstateSales.NET), are only ever read through their own alert emails.
+
+**Craigslist note.** Craigslist's robots.txt allows these pages, but its terms of use forbid automated reading. The lane is gentle (4 searches a day), but if you would rather stay strictly inside the terms, set `SOURCES_OFF=craigslist` and use Craigslist's saved-search alerts instead. Craigslist alert emails carry the same ids, so nothing is lost but the exact map pin.
+
+**Chairish note.** Chairish's terms could not be read from a script (its help site is behind a bot check). Skim them once; switch the lane off if they forbid it.
+
+## Health checks
+
+Each lane reports its state every morning: online, failed, blocked, `layout_changed` (the page came back but no longer looks the way the reader expects), quiet (found nothing on a day it usually finds things), needs setup, or off. The briefing and the ticker on the page say when a lane needs attention; `site/data/status.json` keeps two weeks of history per lane and how many requests went to each site.
+
+A listing seen by two lanes (an eBay painting on the aggregator site and in the eBay API) is one listing. A lane's first day is marked as backlog, not news, so turning on a new lane does not flood the morning email.
+
+## Setup
+
+Repository Settings > Secrets and variables > Actions.
 
 | Secret | For |
 |---|---|
-| `EBAY_APP_ID`, `EBAY_CERT_ID` | the eBay lane (free key from developer.ebay.com, Production keyset) |
-| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `DAD_EMAIL` | the morning email |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD` | the finder's own Gmail: sends the morning email and reads the alert emails. Use a new Gmail account made for the finder, not a personal one. Turn on 2-step verification, then make an app password. |
+| `DAD_EMAIL` | where the morning email goes |
+| `ALERT_FORWARDERS` | optional: addresses allowed to forward alert emails to the finder (comma-separated) |
+| `EBAY_APP_ID`, `EBAY_CERT_ID` | eBay lane: free Production keyset from developer.ebay.com. The keyset stays disabled until the Marketplace Account Deletion step is done (subscribe an endpoint or apply for the exemption). The finder stores no eBay user names. |
 
-Variable `SITE_URL`: the site's address, used in the email.
+Variables: `SITE_URL` (the site's address, used in the email), `SOURCES_OFF` (optional).
+
+### Alerts to sign up for (all free, all sent to the finder's Gmail)
+
+| Site | What to save |
+|---|---|
+| LiveAuctioneers | saved search `highwaymen`; follow Manor Auctions (Vero Beach), Florida Highwaymen Auctions (Davie), Auction Wallstreet, A-1 Auction, Burchard Galleries, Andrew Auctions |
+| Invaluable | keyword alert `highwaymen`; artist alerts for Harold Newton, Alfred Hair, Al Black, Mary Ann Carroll, James Gibson, Sam Newton |
+| HiBid, Proxibid, AuctionZip, Lot-Art | saved search `highwaymen`, daily email |
+| EstateSales.NET | Treasure Tracker / saved search `highwaymen` |
+| eBay | saved search `highwaymen painting`, email on |
+| Craigslist | saved search `highwaymen|highwayman|"highway men"` with alerts ticked (only if the Craigslist lane is off) |
+| Chairish, 1stDibs, Artsy | saved search `highwaymen` / follow the artist pages, email notifications on |
+
+The alert formats have not been seen yet: forward one of each kind to the finder's address from an `ALERT_FORWARDERS` address, and the parsers in `finder/alert_formats.py` can be pinned to the real thing.
 
 Hosting: point any static host (Cloudflare Pages or similar) at the `site` folder, no build step.
 
 ## Not yet proven
 
 - The eBay lane has only been tested with canned responses, never against the live API.
+- The alert parsers have only been tested with made-up emails shaped like the real ones.
 - The email has never been sent for real.
-- The scheduled job has never run on GitHub. Craigslist answered a cloud machine during development; whether it answers GitHub's machines is unknown.
+- The scheduled job has never run on GitHub. The other lanes answered a cloud machine during development; whether they answer GitHub's machines is unknown.
 
 ## Marking sellers
 

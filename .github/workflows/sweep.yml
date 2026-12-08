@@ -22,7 +22,9 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DAD_EMAIL: ${{ secrets.DAD_EMAIL }}
+          ALERT_FORWARDERS: ${{ secrets.ALERT_FORWARDERS }}
           SITE_URL: ${{ vars.SITE_URL }}
+          SOURCES_OFF: ${{ vars.SOURCES_OFF }}
         run: python -m finder.run
       - name: Save today's data
         run: |

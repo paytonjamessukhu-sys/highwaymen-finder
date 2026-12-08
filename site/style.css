@@ -1,3 +1,5 @@
+/* Orbitron (SIL Open Font License, vendor/LICENSE-orbitron.txt), served from this site */
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(vendor/orbitron.woff2) format('woff2'); }
 /* Direction E: warm backdrop, dark matte tiles, dot-matrix type, white dots, one red accent. */
 :root {
   --tile: #1b1a1c; --ink: #efe9e2; --muted: #b3aca6; --accent: #ff5a36; --dark: #1b1210; --dim: #6b645f;
@@ -7,7 +9,7 @@
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html, body { margin: 0; background: #120d0c; }
-body { color: var(--ink); font-family: 'Doto', ui-monospace, 'Courier New', monospace; font-weight: 700; }
+body { color: var(--ink); font-family: 'Orbitron', ui-monospace, 'Courier New', monospace; font-weight: 700; }
 .page {
   min-height: 100vh; padding: 44px clamp(16px, 4vw, 56px) 40px; display: flex; flex-direction: column; gap: 28px;
   background: linear-gradient(165deg, #dba67e 0, #a87152 260px, #3a251d 600px, #120d0c 940px);
@@ -145,7 +147,7 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 }
 .pin-dot {
   width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; background: var(--accent);
-  border: 2px solid #120d0c; font: 900 15px 'Doto', ui-monospace, monospace; line-height: 1;
+  border: 2px solid #120d0c; font: 900 15px 'Orbitron', ui-monospace, monospace; line-height: 1;
   box-shadow: 0 0 18px rgba(255, 90, 54, .55); animation: pin-drop .55s cubic-bezier(.2, 1.5, .4, 1) both;
 }
 .pin.fresh::after {
@@ -165,7 +167,7 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
   background: rgba(12, 10, 10, .78); color: var(--muted); font: 12px/1.4 ui-sans-serif, system-ui, sans-serif; border-radius: 8px 0 0 0;
 }
 .maplibregl-ctrl-attrib a { color: var(--muted); }
-.maplibregl-cooperative-gesture-screen { background: rgba(12, 10, 10, .8); color: var(--ink); font: 900 18px 'Doto', ui-monospace, monospace; letter-spacing: .06em; }
+.maplibregl-cooperative-gesture-screen { background: rgba(12, 10, 10, .8); color: var(--ink); font: 900 18px 'Orbitron', ui-monospace, monospace; letter-spacing: .06em; }
 /* fallback drawing, when the browser can't draw the real map */
 .map-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .map-svg path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 10; }
@@ -173,7 +175,7 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 .map-svg .spot circle.hit { fill: transparent; pointer-events: all; }
 .map-svg .spot circle.core { fill: var(--accent); stroke: #120d0c; stroke-width: 2; }
 .map-svg .spot.on circle.core { fill: var(--ink); }
-.map-svg .spot text { fill: #120d0c; font: 900 16px 'Doto', ui-monospace, monospace; pointer-events: none; }
+.map-svg .spot text { fill: #120d0c; font: 900 16px 'Orbitron', ui-monospace, monospace; pointer-events: none; }
 .map-svg .spot circle.halo { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center;
   animation: halo 2s ease-out infinite; pointer-events: none; }
 .side { flex: 2 1 300px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -223,3 +225,10 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 @keyframes sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes beam { from { top: 0; } to { top: calc(100% - 2px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* sale days coming up, above the listings */
+.saledays { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 20px; }
+.saledays .lab { flex-basis: 100%; }
+.saledays .town { flex: 0 1 auto; }
+.find .via { font-size: 12px; }
+.more { grid-column: 1 / -1; justify-self: center; min-width: 240px; }

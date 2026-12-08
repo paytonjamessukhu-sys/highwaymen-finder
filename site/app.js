@@ -5,8 +5,13 @@
 (function () {
   'use strict';
 
-  var SOURCES = { craigslist: 'CRAIGSLIST', ebay: 'EBAY' };
-  var STATES = { online: '', needs_key: ': NEEDS KEY', failed: ': DOWN TODAY' };
+  var SOURCES = { craigslist: 'CRAIGSLIST', ebay: 'EBAY', floridahighwaymen: 'HIGHWAYMEN EBAY LIST', chairish: 'CHAIRISH',
+    events: 'EVENTS CALENDAR',
+    alerts: 'EMAIL ALERTS', liveauctioneers: 'LIVEAUCTIONEERS', invaluable: 'INVALUABLE', hibid: 'HIBID', auctionzip: 'AUCTIONZIP',
+    proxibid: 'PROXIBID', lotart: 'LOT-ART', '1stdibs': '1STDIBS', artsy: 'ARTSY', estatesales: 'ESTATESALES.NET', bonanza: 'BONANZA' };
+  var STATES = { online: '', needs_key: ': NOT SET UP', failed: ': DOWN TODAY', blocked: ': TURNED US AWAY',
+    layout_changed: ': PAGE CHANGED', quiet: ': UNUSUALLY QUIET', off: ': OFF' };
+  var PAGE = 24;      // paintings drawn at a time; SHOW MORE adds another batch
   var STALE_HOURS = 30; // the sweep runs every morning, so older than this means it missed a day
   var ALL = '*';      // the key of the ALL OF FLORIDA button
 
@@ -25,11 +30,38 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function norm(text) { return (text || '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function isEvent(item) { return (item.flags || []).indexOf('event') >= 0; }
+  function has(item, flag) { return (item.flags || []).indexOf(flag) >= 0; }
+  // new = first seen in today's sweep; a lane's first day ("backlog") was already for sale before we looked
+  function isNew(item) { return item.status === 'live' && item.first_seen === state.status.today && !has(item, 'backlog'); }
+  function inFlorida(item) { return item.state === 'fl'; }
+  function sourceName(item) { return SOURCES[item.source] || String(item.source || '').toUpperCase(); }
+  function day(iso) {
+    var d = new Date(String(iso || '').slice(0, 10) + 'T12:00:00');
+    return isNaN(d) ? '' : d.toLocaleDateString([], { month: 'short', day: 'numeric' }).toUpperCase();
+  }
+  function ago(iso) {
+    var d = new Date(String(iso || '').slice(0, 10) + 'T12:00:00');
+    if (isNaN(d)) return '';
+    var days = Math.round((Date.now() - d.getTime()) / 864e5);
+    return days < 1 ? 'TODAY' : days < 14 ? days + ' DAY' + (days === 1 ? '' : 'S') + ' AGO' : days < 60 ? Math.round(days / 7) + ' WKS AGO' : day(iso);
+  }
   function byKey(selector, key) { return document.querySelector(selector + '="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]'); }
 
-  /* The town a listing is in, as a key for grouping ('' when it names none), and as words to show. */
-  function townOf(item) { return norm(item.town); }
-  function placeName(key) { return key ? key.toUpperCase() : 'TOWN NOT GIVEN'; }
+  /* The town a listing is in, as a key for grouping, and as words to show. Florida towns are listed one by
+     one; everywhere else is one group, and so is every listing that says nothing about where it is. */
+  var OUTSIDE = '~outside', UNKNOWN = '~unknown';
+  function townOf(item) {
+    if (item.state && item.state !== 'fl') return OUTSIDE;
+    return norm(item.town) || (hasSpot(item) ? '' : UNKNOWN);
+  }
+  function placeName(key) {
+    return key === OUTSIDE ? 'OUTSIDE FLORIDA' : key === UNKNOWN ? 'PLACE NOT GIVEN' : key ? key.toUpperCase() : 'TOWN NOT GIVEN';
+  }
+  function whereWords(item) {
+    var town = (item.town || '').toUpperCase(), st = (item.state || '').toUpperCase();
+    if (st && st !== 'FL') return town ? town + ', ' + st : 'OUTSIDE FLORIDA';
+    return town || (hasSpot(item) ? 'TOWN NOT GIVEN' : 'PLACE NOT GIVEN');
+  }
   function hasSpot(item) { return typeof item.lat === 'number' && typeof item.lon === 'number'; }
 
   var saved = {};
@@ -37,7 +69,7 @@
   function keep() { try { localStorage.setItem('dads-list', JSON.stringify(saved)); } catch (e) { /* private browsing */ } }
 
   // pick: the paintings chosen on the map or in the town list, {ids, label}, or null for all of them
-  var state = { status: null, listings: [], pick: null, age: null, wired: false, map: null };
+  var state = { status: null, listings: [], pick: null, age: null, wired: false, map: null, limit: PAGE };
   var count = 0;
 
   /* How old the sweep is, so a missed morning never passes for today's news. */
@@ -58,14 +90,14 @@
   /* ---------- ticker across the top of the map ---------- */
   function drawTicker(status, listings) {
     var c = status.counts || {}, sources = status.sources || {}, age = state.age;
-    var regions = (sources.craigslist || {}).regions || 0;
+    var reading = Object.keys(sources).filter(function (name) { return sources[name].state === 'online'; }).length;
     var first = age.stale ? { text: '● LAST SWEEP ' + age.short + ' · ' + age.days + ' DAY' + (age.days === 1 ? '' : 'S') + ' AGO', hot: true }
       : { text: '● SWEEP COMPLETE' + (age.when ? ' ' + age.when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toUpperCase() : '') };
     var items = [first, { text: (c.new_today || 0) + ' ' + newWord(), hot: true }, { text: (c.named || 0) + ' NAMED ARTISTS' },
       { text: (c.read || 0) + ' LISTINGS READ' }, { text: (c.tossed || 0) + ' TOSSED AS JUNK' }];
     if (c.dupes) items.push({ text: c.dupes + ' REPEAT POSTS FOLDED' });
-    items.push({ text: regions + ' REGIONS SWEPT' });
-    listings.filter(function (i) { return i.status === 'live' && i.group === 'confirmed' && i.first_seen === status.today; })
+    items.push({ text: reading + ' SOURCE' + (reading === 1 ? '' : 'S') + ' READ' });
+    listings.filter(function (i) { return i.group === 'confirmed' && isNew(i); })
       .sort(function (a, b) { return (b.price || 0) - (a.price || 0); })
       .forEach(function (i) {
         var what = isEvent(i) ? 'AUCTION OR SALE' : (i.artist || 'UNNAMED ARTIST').toUpperCase();
@@ -81,7 +113,7 @@
     });
     Object.keys(sources).forEach(function (name) {
       var st = sources[name].state;
-      if (st !== 'online') items.push({ text: (SOURCES[name] || name.toUpperCase()) + (STATES[st] || ': ' + String(st).toUpperCase()), hot: true });
+      if (st !== 'online' && st !== 'off') items.push({ text: (SOURCES[name] || name.toUpperCase()) + (STATES[st] || ': ' + String(st).toUpperCase()), hot: true });
     });
     document.getElementById('ticker-text').textContent = items.map(function (i) { return i.text.replace(/^● /, ''); }).join('. ') + '.';
     var run = document.getElementById('ticker-run');
@@ -99,6 +131,7 @@
     lanes.textContent = '';
     Object.keys(sources).forEach(function (name) {
       var st = sources[name].state;
+      if (st === 'off') return;
       lanes.appendChild(el('span', { class: 'lane' + (st === 'online' ? '' : ' off') }, [
         el('span', { 'aria-hidden': 'true', text: '● ' }), (SOURCES[name] || name.toUpperCase()) + (STATES[st] || '')]));
     });
@@ -172,10 +205,9 @@
     return button;
   }
   function drawMap(pool) {
-    var today = state.status.today;
     state.map.draw(pool.filter(hasSpot).map(function (item) {
       return { id: item.id, lat: item.lat, lon: item.lon, town: item.town ? item.town.toUpperCase() : '',
-        fresh: item.first_seen === today && item.status === 'live', approx: item.geo === 'region' || item.geo === 'area' };
+        fresh: isNew(item), approx: item.geo === 'region' || item.geo === 'area' };
     }), picked());
 
     var byTown = {};
@@ -183,13 +215,15 @@
       var key = townOf(item);
       byTown[key] = byTown[key] || { key: key, items: [], fresh: false };
       byTown[key].items.push(item);
-      if (item.first_seen === today && item.status === 'live') byTown[key].fresh = true;
+      if (isNew(item)) byTown[key].fresh = true;
     });
+    // Florida towns first, biggest first; then everywhere else, then the listings that give no place
+    var rank = function (key) { return key === UNKNOWN ? 2 : key === OUTSIDE ? 1 : 0; };
     var towns = Object.keys(byTown).map(function (key) { return byTown[key]; })
-      .sort(function (a, b) { return b.items.length - a.items.length || (a.key < b.key ? -1 : 1); });
+      .sort(function (a, b) { return rank(a.key) - rank(b.key) || b.items.length - a.items.length || (a.key < b.key ? -1 : 1); });
     var list = document.getElementById('towns');
     list.textContent = '';
-    list.appendChild(townButton(ALL, 'ALL OF FLORIDA', pool, false));
+    list.appendChild(townButton(ALL, pool.every(inFlorida) ? 'ALL OF FLORIDA' : 'EVERYWHERE', pool, false));
     towns.forEach(function (town) { list.appendChild(townButton(town.key, placeName(town.key), town.items, town.fresh)); });
   }
 
@@ -197,7 +231,7 @@
   function findTile(item) {
     count += 1;
     var id = String(count);
-    var isNew = item.first_seen === state.status.today, gone = item.status !== 'live', event = isEvent(item);
+    var fresh = isNew(item), gone = item.status !== 'live', event = isEvent(item);
     var url = safeUrl(item.url), image = safeUrl(item.image_url);
     var photo = el('div', { class: 'photo' + (image ? '' : ' none') });
     if (image) {
@@ -207,7 +241,7 @@
     }
     var tags = [];
     if (gone) tags.push('GONE');
-    else if (isNew) tags.push(state.age.stale ? 'NEW ' + state.age.short : 'NEW');
+    else if (fresh) tags.push(state.age.stale ? 'NEW ' + state.age.short : 'NEW');
     if (event) tags.push('AUCTION OR SALE DAY');
     if ((item.flags || []).indexOf('print') >= 0) tags.push('PRINT');
     if ((item.flags || []).indexOf('relisted') >= 0) tags.push('RELISTED');
@@ -221,13 +255,21 @@
     });
 
     var value = item.artist && state.status.values && state.status.values[item.artist];
+    // what it costs: a price, or an auction's current bid or estimate
+    var cost = item.price ? money(item.price) : item.current_bid ? 'BID ' + money(item.current_bid)
+      : item.estimate_low ? 'EST ' + money(item.estimate_low) + (item.estimate_high ? '–' + money(item.estimate_high).slice(1) : '')
+      : event ? 'SEE AD' : money(null);
+    // where it came from and how old it is, or when the sale is
+    var when = item.event_date ? 'SALE ' + day(item.event_date) : item.auction_ends ? 'ENDS ' + day(item.auction_ends)
+      : item.posted ? 'POSTED ' + ago(item.posted) : '';
     var open = el(url ? 'a' : 'div', url ? { class: 'open', href: url, target: '_blank', rel: 'noopener noreferrer' } : { class: 'open' }, [
       photo, el('div', { class: 'title', id: 't' + id, text: item.title }),
       el('div', { class: 'row' }, [
-        el('div', {}, [el('div', { class: 'mid', text: event && !item.price ? 'SEE AD' : money(item.price) }),
+        el('div', {}, [el('div', { class: 'mid', text: cost }),
           value ? el('div', { class: 'lab', text: 'TYPICAL ' + money(value.value) + ' · ' + value.n + ' SEEN' }) : null]),
-        el('div', { class: 'lab', text: item.town ? item.town.toUpperCase() : 'TOWN NOT GIVEN' })
-      ])
+        el('div', { class: 'lab', text: whereWords(item) })
+      ]),
+      el('div', { class: 'lab via', text: sourceName(item) + (item.seller ? ' · ' + item.seller.toUpperCase() : '') + (when ? ' · ' + when : '') })
     ]);
 
     // the button is named by its own words plus the painting's title, so each one says which painting it saves
@@ -256,6 +298,33 @@
     return node;
   }
 
+  /* ---------- sale days coming up: auctions and estate sales with a date ---------- */
+  function drawSaleDays(pool) {
+    var box = document.getElementById('saledays');
+    box.textContent = '';
+    var today = state.status.today, groups = {};
+    pool.forEach(function (item) {
+      var date = String(item.event_date || '').slice(0, 10);
+      if (!date || date < today) return;
+      var key = date + '|' + (item.seller || item.town || '');
+      groups[key] = groups[key] || { date: date, who: item.seller || '', where: whereWords(item), items: [] };
+      groups[key].items.push(item);
+    });
+    var rows = Object.keys(groups).sort().slice(0, 6).map(function (key) { return groups[key]; });
+    box.hidden = !rows.length;
+    if (!rows.length) return;
+    box.appendChild(el('div', { class: 'lab', text: 'COMING UP · AUCTIONS, SALES AND SHOWS' }));
+    rows.forEach(function (g) {
+      var label = day(g.date) + ' · ' + (g.who ? g.who.toUpperCase() + ' · ' : '') + g.where;
+      var ids = g.items.map(function (i) { return i.id; });
+      var b = el('button', { class: 'town', type: 'button', 'data-key': 'sale:' + g.date + g.who,
+        'aria-pressed': ids.some(function (id) { return picked().indexOf(id) >= 0; }) ? 'true' : 'false' },
+        [el('span', { text: label }), el('b', { text: String(g.items.length) })]);
+      b.addEventListener('click', function () { pick(ids, label); });
+      box.appendChild(b);
+    });
+  }
+
   /* ---------- one pass over everything that depends on the filters ---------- */
   function draw() {
     // the buttons are rebuilt below, so remember which one had focus and give it back after
@@ -263,16 +332,19 @@
     var focusTown = focused.getAttribute && focused.getAttribute('data-key');
     var focusSave = focused.getAttribute && focused.getAttribute('data-save');
     var fromClear = focused.className === 'linkish';
+    var fromMore = focused.getAttribute && focused.getAttribute('data-more');
+    var before = fromMore ? document.querySelectorAll('#grid .find').length : 0;
 
     var status = state.status;
     var artist = document.getElementById('f-artist').value, max = Number(document.getElementById('f-price').value) || 0;
-    var show = document.getElementById('f-show').value;
+    var show = document.getElementById('f-show').value, where = document.getElementById('f-where').value;
     var live = state.listings.filter(function (i) { return i.status === 'live'; });
     var base = show === 'saved' ? state.listings.filter(function (i) { return saved[i.id]; }) : live;
     var pool = base.filter(function (item) {
       if (artist && item.artist !== artist) return false;
       if (max && !(item.price && item.price < max)) return false;
-      if (show === 'new' && item.first_seen !== status.today) return false;
+      if (show === 'new' && !isNew(item)) return false;
+      if (where === 'fl' && !inFlorida(item)) return false;
       if (show === 'originals' && (item.flags || []).indexOf('print') >= 0) return false;
       return true;
     });
@@ -293,7 +365,7 @@
     note.appendChild(document.createTextNode(shown.length + ' SHOWING' +
       (state.pick ? ' · IN ' + state.pick.label + ' ' : '')));
     if (state.pick) {
-      var clear = el('button', { class: 'linkish', type: 'button', text: 'SHOW ALL FLORIDA' });
+      var clear = el('button', { class: 'linkish', type: 'button', text: where === 'fl' ? 'SHOW ALL FLORIDA' : 'SHOW EVERYWHERE' });
       clear.addEventListener('click', showAll);
       note.appendChild(clear);
     }
@@ -303,7 +375,17 @@
     grid.textContent = '';
     var confirmed = shown.filter(function (i) { return i.group === 'confirmed'; });
     var maybe = shown.filter(function (i) { return i.group !== 'confirmed'; });
-    confirmed.forEach(function (item) { grid.appendChild(findTile(item)); });
+    drawSaleDays(pool);
+    // a town or pin pick shows all of its paintings; otherwise draw a batch at a time
+    var limit = state.pick ? Infinity : state.limit;
+    confirmed.slice(0, limit).forEach(function (item) { grid.appendChild(findTile(item)); });
+    if (confirmed.length > limit) {
+      var left = confirmed.length - limit;
+      var more = el('button', { class: 'save more', type: 'button', 'data-more': '1',
+        text: 'SHOW ' + Math.min(PAGE, left) + ' MORE · ' + left + ' LEFT' });
+      more.addEventListener('click', function () { state.limit += PAGE; draw(); });
+      grid.appendChild(more);
+    }
     if (!shown.length) {
       var nSaved = Object.keys(saved).length, text;
       if (show === 'saved' && !nSaved) text = 'NOTHING SAVED YET. TAP "SAVE FOR DAD" ON A PAINTING.';
@@ -312,7 +394,7 @@
       else text = 'NO PAINTINGS MATCH. TRY A WIDER FILTER.';
       grid.appendChild(tile(show === 'saved' ? 'DAD\'S LIST' : 'NOTHING HERE', [el('div', { class: 'mid fill', text: text })]));
     }
-    if (maybe.length) {
+    if (maybe.length && confirmed.length <= limit) {
       grid.appendChild(el('div', { class: 'section', text: 'MAYBE · LOOSE MATCHES, NOT CONFIRMED' }));
       maybe.forEach(function (item) { grid.appendChild(findTile(item)); });
     }
@@ -321,6 +403,7 @@
     if (fromClear) back = byKey('#towns [data-key', ALL);
     else if (focusTown != null) back = byKey('#towns [data-key', focusTown) || byKey('#towns [data-key', ALL);
     else if (focusSave) back = byKey('#grid [data-save', focusSave) || document.getElementById('list-title');
+    else if (fromMore) back = document.querySelectorAll('#grid .find .open')[before] || byKey('#grid [data-more', '1');
     if (back) back.focus();
   }
 
@@ -346,7 +429,7 @@
     Object.keys(artists).sort().forEach(function (name) { select.appendChild(el('option', { value: name, text: name.toUpperCase() })); });
     if (!state.wired) {
       state.wired = true;
-      document.getElementById('filters').addEventListener('change', draw);
+      document.getElementById('filters').addEventListener('change', function () { state.limit = PAGE; draw(); });
       document.getElementById('filters').addEventListener('submit', function (event) { event.preventDefault(); });
     }
     // the tiles rise in once, on the first paint; later redraws (filters, towns) swap them without replaying it
