@@ -1,5 +1,5 @@
 /* The map: real OpenStreetMap data (vector tiles from OpenFreeMap, free and keyless), drawn in the page's
-   own dark, dotted style, with a pin for every painting. Pins arrive as {id, lat, lon, town, fresh, approx}.
+   own dark, dotted style, with a pin for every painting. Pins arrive as {id, lat, lon, town, fl, fresh, approx}.
    Without WebGL it falls back to a hand-drawn dotted outline of Florida with the same pins.
 
    HWMap(frame, onPick) -> { draw(pins, pickedIds), focus(ids or null) }
@@ -111,7 +111,8 @@
     if (TILES.base && maplibregl.addProtocol) maplibregl.addProtocol('packed', packed);
     var box = frame.querySelector('.map');
     var map = new maplibregl.Map({
-      container: box, style: style(), center: [-84.6, 27.4], zoom: calm ? 5.6 : 3.2,
+      // open on Florida itself, so no frame ever shows Georgia and Alabama with the peninsula cut off
+      container: box, style: style(), bounds: FLORIDA, fitBoundsOptions: { padding: 10 },
       minZoom: 3, maxZoom: TILES.maxview || 16, attributionControl: false, cooperativeGestures: true,
       dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 150
     });
@@ -139,6 +140,14 @@
       var credit = box.querySelector('.maplibregl-ctrl-attrib');  // keep pins clear of the map credit line
       return { top: Math.min(60, h * 0.12), bottom: Math.min(60, h * 0.12) + (credit ? credit.offsetHeight : 0),
         left: Math.min(50, w * 0.1), right: Math.min(70, w * 0.14) };
+    }
+    // the view that frames every pin in Florida (a stray pin in another state doesn't zoom out the map)
+    function home() {
+      var here = pins.filter(function (p) { return p.fl !== false; });
+      if (!here.length) return FLORIDA;
+      var b = new maplibregl.LngLatBounds();
+      here.forEach(function (p) { b.extend([p.lon, p.lat]); });
+      return b;
     }
     function move(bounds, maxZoom, ms) {
       map.fitBounds(bounds, { padding: padding(), maxZoom: maxZoom, duration: calm ? 0 : ms, curve: 1.42, essential: false });
@@ -205,10 +214,10 @@
     map.on('load', function () {
       loaded = true;
       var start = function () { ready = true; regroup(); map.on('zoomend', regroup); };
-      if (calm) { map.fitBounds(FLORIDA, { padding: padding(), duration: 0 }); start(); return; }
-      // the opening shot: a flight in from far out over the Gulf, then the pins drop in
+      if (calm) { map.fitBounds(home(), { padding: padding(), maxZoom: 9, duration: 0 }); start(); return; }
+      // the opening shot: from the whole state in to where the paintings are, then the pins drop in
       map.once('moveend', start);
-      move(FLORIDA, 9, 2600);
+      move(home(), 9, 1600);
     });
     var resize = window.ResizeObserver ? new ResizeObserver(function () { map.resize(); regroup(); }) : null;
     if (resize) resize.observe(box);
@@ -222,7 +231,7 @@
       focus: function (ids) {
         var chosen = ids ? pins.filter(function (p) { return ids.indexOf(p.id) >= 0; }) : [];
         if (!ready) return;
-        if (!chosen.length) { move(FLORIDA, 9, 1500); return; }
+        if (!chosen.length) { move(home(), 9, 1200); return; }
         var bounds = new maplibregl.LngLatBounds();
         chosen.forEach(function (p) { bounds.extend([p.lon, p.lat]); });
         move(bounds, 11, 1400);
