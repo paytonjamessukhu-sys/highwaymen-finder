@@ -232,4 +232,8 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 .saledays .lab { flex-basis: 100%; }
 .saledays .town { flex: 0 1 auto; }
 .find .via { font-size: 12px; }
+/* a good deal: one red line across the top of the tile, and a red edge */
+.find.hot { box-shadow: 0 24px 40px rgba(0, 0, 0, .5), inset 0 0 0 2px var(--accent); }
+.find .deal { background: var(--accent); color: #120d0c; border-radius: 10px; padding: 8px 12px; font-size: 13px;
+  font-weight: 900; letter-spacing: .08em; line-height: 1.35; }
 .more { grid-column: 1 / -1; justify-self: center; min-width: 240px; }

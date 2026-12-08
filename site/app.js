@@ -26,7 +26,7 @@
     return node;
   }
   function money(amount) { return amount ? '$' + Number(amount).toLocaleString('en-US') : 'ASK'; }
-  function safeUrl(url) { return /^(https:\/\/|img\/\d+\.jpg$)/.test(url || '') ? url : null; }
+  function safeUrl(url) { return /^(https:\/\/|img\/[0-9a-f]+\.jpg$)/.test(url || '') ? url : null; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function norm(text) { return (text || '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function isEvent(item) { return (item.flags || []).indexOf('event') >= 0; }
@@ -256,6 +256,8 @@
     if (event) tags.push('AUCTION OR SALE DAY');
     if ((item.flags || []).indexOf('print') >= 0) tags.push('PRINT');
     if ((item.flags || []).indexOf('relisted') >= 0) tags.push('RELISTED');
+    if (has(item, 'markdown')) tags.push('MARKED DOWN');
+    if (has(item, 'long_listed')) tags.push('OPEN TO OFFERS?');
     var history = item.price_history || [];
     if (history.length > 1 && history[history.length - 1].price < history[history.length - 2].price) tags.push('PRICE DROP');
     var tagLine = el('span', { class: 'tag' });
@@ -265,7 +267,12 @@
       if (tag === 'NEW') tagLine.appendChild(el('span', { 'aria-hidden': 'true', text: ' ●' }));
     });
 
-    var value = item.artist && state.status.values && state.status.values[item.artist];
+    // what this artist's paintings usually sell for: real auction results when known
+    var value = item.value || (item.artist && state.status.values && state.status.values[item.artist]);
+    var typical = value && (value.typical || value.value);
+    var valueWords = !typical ? '' : (value.basis === 'asking' ? 'ASKING USUALLY ' : 'USUALLY SELLS ') + money(typical) +
+      (value.basis === 'asking' && value.n ? ' · ' + value.n + ' SEEN' : '');
+    var dealWords = deal(item);
     // what it costs: a price, or an auction's current bid or estimate
     var cost = item.price ? money(item.price) : item.current_bid ? 'BID ' + money(item.current_bid)
       : item.estimate_low ? 'EST ' + money(item.estimate_low) + (item.estimate_high ? '–' + money(item.estimate_high).slice(1) : '')
@@ -277,7 +284,7 @@
       photo, el('div', { class: 'title', id: 't' + id, text: item.title }),
       el('div', { class: 'row' }, [
         el('div', {}, [el('div', { class: 'mid', text: cost }),
-          value ? el('div', { class: 'lab', text: 'TYPICAL ' + money(value.value) + ' · ' + value.n + ' SEEN' }) : null]),
+          valueWords ? el('div', { class: 'lab', text: valueWords }) : null]),
         el('div', { class: 'lab', text: whereWords(item) })
       ]),
       el('div', { class: 'lab via', text: sourceName(item) + (item.seller ? ' · ' + item.seller.toUpperCase() : '') + (when ? ' · ' + when : '') })
@@ -304,10 +311,27 @@
       el('span', { class: 'lab', text: pad(count) + ' ' + (event ? 'AUCTION OR SALE' : (item.artist || 'ARTIST NOT NAMED').toUpperCase()) }),
       tagLine
     ]);
-    var node = el('article', { class: 'tile find' + (gone ? ' gone' : ''), 'aria-labelledby': 't' + id }, [head, open, save]);
+    var badge = dealWords ? el('div', { class: 'deal', text: dealWords }) : null;
+    var node = el('article', { class: 'tile find' + (gone ? ' gone' : '') + (dealWords ? ' hot' : ''), 'aria-labelledby': 't' + id },
+      [head, badge, open, save]);
     node.style.animationDelay = Math.min(count * 0.05, 0.8) + 's';
     return node;
   }
+
+  // a short line for a good deal: under what this artist usually sells for, or an auction going cheap
+  function deal(item) {
+    if (item.status !== 'live') return '';
+    var typical = item.value && item.value.typical;
+    if (has(item, 'underbid') && typical) {
+      return 'AUCTION GOING CHEAP · BID ' + money(item.current_bid || 1) + ' · USUALLY ' + money(typical) +
+        (item.auction_ends ? ' · ENDS ' + day(item.auction_ends) : '');
+    }
+    if ((has(item, 'bargain') || has(item, 'under_market')) && item.deal) {
+      return Math.round((1 - item.deal) * 100) + '% UNDER WHAT THEY USUALLY SELL FOR';
+    }
+    return '';
+  }
+  function isDeal(item) { return has(item, 'bargain') || has(item, 'under_market') || has(item, 'underbid'); }
 
   /* ---------- sale days coming up: auctions and estate sales with a date ---------- */
   function drawSaleDays(pool) {
@@ -357,7 +381,12 @@
       if (show === 'new' && !isNew(item)) return false;
       if (where === 'fl' && !inFlorida(item)) return false;
       if (show === 'originals' && (item.flags || []).indexOf('print') >= 0) return false;
+      if (show === 'deals' && !isDeal(item)) return false;
       return true;
+    });
+    // best deals first: auctions going cheap, then the furthest under what the artist usually sells for
+    if (show === 'deals') pool.sort(function (x, y) {
+      return (has(y, 'underbid') - has(x, 'underbid')) || ((x.deal || 1) - (y.deal || 1));
     });
     // a pick that no longer has anything in it is dropped
     if (state.pick && !pool.some(function (item) { return picked().indexOf(item.id) >= 0; })) state.pick = null;
