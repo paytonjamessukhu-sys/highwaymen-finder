@@ -1,0 +1,40 @@
+From: eBay <ebay@ebay.com>
+To: highwaymen.finder@example.com
+Subject: A new listing for "highwaymen painting"
+Date: Tue, 08 Dec 2026 05:01:13 -0700
+Message-ID: <synthetic-ebay-2@ebay.com>
+Authentication-Results: mx.google.com; dkim=pass header.i=@ebay.com
+ header.s=s1 header.b=AbCdEf; spf=pass smtp.mailfrom=bounce@ebay.com;
+ dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=ebay.com
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<!DOCTYPE html><html><head><title>eBay</title></head><body>
+<div class=3D"wrapper" style=3D"max-width:600px">
+<div class=3D"header"><img src=3D"https://ir.ebaystatic.com/cr/v/c1/ebay-logo=
+.png" width=3D"100" height=3D"40" alt=3D"eBay">
+<p>Hi Robert Example,</p>
+<h1>1 new result for your saved search</h1>
+<p>"highwaymen painting" &middot; within 250 mi of 34470</p></div>
+<div class=3D"item">
+ <a href=3D"https://www.ebay.com/itm/Highwaymen-estate-auction-find/286611223=
+344?hash=3Ditem42&amp;_trkparms=3Dx"><img src=3D"https://i.ebayimg.com/images=
+/g/EstAAOSwx9EsTuVw/s-l225.jpg" width=3D"140" height=3D"140" alt=3D""></a>
+ <div class=3D"title"><a href=3D"https://www.ebay.com/itm/Highwaymen-estate-a=
+uction-find/286611223344?hash=3Ditem42&amp;_trkparms=3Dx">Florida Highwaymen =
+estate auction find Harold Newton oil painting</a></div>
+ <div>$1,900.00 or Best Offer</div>
+ <div>Free shipping</div>
+</div>
+<div class=3D"footer" style=3D"font-size:11px;color:#767676">
+ <p>eBay sent this message to Robert Example (robex_1234). Learn more about <=
+a href=3D"https://www.ebay.com/help/account-protection">account protection</a=
+>.</p>
+ <p>Robert Example, 1234 Palm Way, Ocala, FL 34470</p>
+ <p><a href=3D"https://click.email.ebay.com/c/Mng55?e=3D2">Manage saved searc=
+hes</a> | <a href=3D"https://click.email.ebay.com/c/Unsub77?e=3D3">Unsubscrib=
+e</a></p>
+ <p>eBay Inc., 2025 Hamilton Avenue, San Jose, CA 95125</p>
+</div>
+</div></body></html>

@@ -8,7 +8,7 @@
   var SOURCES = { craigslist: 'CRAIGSLIST', ebay: 'EBAY', floridahighwaymen: 'HIGHWAYMEN EBAY LIST', chairish: 'CHAIRISH',
     events: 'EVENTS CALENDAR', dealers: 'DEALER',
     alerts: 'EMAIL ALERTS', liveauctioneers: 'LIVEAUCTIONEERS', invaluable: 'INVALUABLE', hibid: 'HIBID', auctionzip: 'AUCTIONZIP',
-    proxibid: 'PROXIBID', lotart: 'LOT-ART', '1stdibs': '1STDIBS', artsy: 'ARTSY', estatesales: 'ESTATESALES.NET', bonanza: 'BONANZA' };
+    proxibid: 'PROXIBID', lotart: 'LOT-ART', '1stdibs': '1STDIBS', artsy: 'ARTSY', estatesales: 'ESTATESALES.NET', bonanza: 'BONANZA', shopgoodwill: 'SHOPGOODWILL' };
   var STATES = { online: '', needs_key: ': NOT SET UP', failed: ': DOWN TODAY', blocked: ': TURNED US AWAY',
     layout_changed: ': PAGE CHANGED', quiet: ': UNUSUALLY QUIET', off: ': OFF' };
   var PAGE = 24;      // paintings drawn at a time; SHOW MORE adds another batch

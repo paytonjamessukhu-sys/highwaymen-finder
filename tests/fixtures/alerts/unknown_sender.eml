@@ -1,0 +1,19 @@
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+From: Art Deals Weekly <deals@art-deals.example>
+To: highwaymen.finder@example.com
+Subject: Hot Highwaymen deals
+Date: Tue, 08 Dec 2026 02:00:00 +0000
+Message-ID: <synthetic-spam-1@art-deals.example>
+Authentication-Results: mx.google.com; dkim=pass header.i=@art-deals.example
+ header.s=s1 header.b=AbCdEf; spf=pass (google.com: domain of
+ bounce@art-deals.example designates 192.0.2.10 as permitted sender)
+ smtp.mailfrom=bounce@art-deals.example; dmarc=pass (p=REJECT sp=REJECT
+ dis=NONE) header.from=art-deals.example
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><h1>Hot Highwaymen deals this week!</h1>
+<p><a href=3D"https://www.ebay.com/itm/999999999999">Harold Newton Highwaym=
+en original, must sell</a> $99</p>
+<p><a href=3D"https://art-deals.example/unsubscribe">Unsubscribe</a></p></b=
+ody></html>

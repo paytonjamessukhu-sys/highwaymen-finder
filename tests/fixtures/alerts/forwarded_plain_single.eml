@@ -1,0 +1,36 @@
+From: Robert Example <owner.personal@example.com>
+To: highwaymen.finder@example.com
+Subject: Fwd: A new lot from an artist you follow
+Date: Mon, 07 Dec 2026 20:12:00 -0500
+Message-ID: <synthetic-fwd-3@example.com>
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com
+ header.s=s1 header.b=AbCdEf; spf=pass smtp.mailfrom=bounce@example.com;
+ dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=example.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Saw this one and thought of you. Call me about it tonight.
+
+Robert Example
+1234 Palm Way
+Ocala, FL 34470
+(352) 555-0147
+Sent from my iPhone
+
+Begin forwarded message:
+
+> From: LiveAuctioneers <noreply@liveauctioneers.com>
+> Date: December 6, 2026 at 9:02:00 AM EST
+> To: Robert Example <owner.personal@example.com>
+> Subject: A new lot from an artist you follow
+>
+> Hi Robert,
+>
+> Alfred Hair Florida Highwaymen River Scene Oil on Board
+> Est. $6,000 - $9,000
+> https://www.liveauctioneers.com/item/245550001_alfred-hair-highwaymen-river=
+-scene?utm_source=3Dfollow
+>
+> This email was sent to owner.personal@example.com because you follow Alfred=
+ Hair.

@@ -1,0 +1,77 @@
+From: Robert Example <owner.personal@example.com>
+To: highwaymen.finder@example.com
+Subject: Fwd: A new lot from an artist you follow
+Date: Mon, 07 Dec 2026 20:10:00 -0500
+Message-ID: <synthetic-fwd-2@example.com>
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com
+ header.s=s1 header.b=AbCdEf; spf=pass smtp.mailfrom=bounce@example.com;
+ dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=example.com
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8002555083942116882=="
+
+--===============8002555083942116882==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Saw this one and thought of you. Call me about it tonight.
+
+--
+Robert Example
+1234 Palm Way
+Ocala, FL 34470
+(352) 555-0147
+
+---------- Forwarded message ---------
+From: LiveAuctioneers <noreply@liveauctioneers.com>
+Date: Sun, Dec 6, 2026 at 9:02 AM
+Subject: A new lot from an artist you follow
+To: Robert Example <owner.personal@example.com>
+
+Hi Robert,
+
+Alfred Hair Florida Highwaymen River Scene Oil on Board
+Est. $6,000 - $9,000
+https://www.liveauctioneers.com/item/245550001_alfred-hair-highwaymen-river-s=
+cene?utm_source=3Dfollow
+
+This email was sent to owner.personal@example.com because you follow Alfred H=
+air.
+
+--===============8002555083942116882==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div dir=3D"ltr"><div>Saw this one and thought of you. Call me about it tonig=
+ht.</div><br>
+<div>-- <br><div dir=3D"ltr" class=3D"gmail_signature">Robert Example<br>1234=
+ Palm Way<br>Ocala, FL 34470<br>(352) 555-0147</div></div><br>
+<div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">---------- F=
+orwarded message ---------<br>From: <strong class=3D"gmail_sendername" dir=3D=
+"auto">LiveAuctioneers</strong> <span dir=3D"auto">&lt;<a href=3D"mailto:nore=
+ply@liveauctioneers.com">noreply@liveauctioneers.com</a>&gt;</span><br>Date: =
+Sun, Dec 6, 2026 at 9:02 AM<br>Subject: A new lot from an artist you follow<b=
+r>To: Robert Example &lt;<a href=3D"mailto:owner.personal@example.com">owner.=
+personal@example.com</a>&gt;<br></div><br><br>
+<html><body><table width=3D"600" align=3D"center"><tr><td>
+<p>Hi Robert,</p>
+<h2>A new lot from an artist you follow: Alfred Hair</h2>
+<div class=3D"lot">
+ <a href=3D"https://www.liveauctioneers.com/item/245550001_alfred-hair-highwa=
+ymen-river-scene?utm_source=3Dfollow"><img src=3D"https://p1.liveauctioneers.=
+com/2201/330001/245550001_1_x.jpg?height=3D512" width=3D"200" alt=3D""></a>
+ <p><a href=3D"https://www.liveauctioneers.com/item/245550001_alfred-hair-hig=
+hwaymen-river-scene?utm_source=3Dfollow">Alfred Hair Florida Highwaymen River=
+ Scene Oil on Board</a></p>
+ <p>Est. $6,000 - $9,000</p>
+ <p>Sat, Dec 19, 2026 11:00 AM EST</p>
+</div>
+<p style=3D"font-size:11px">This email was sent to owner.personal@example.com=
+ because you follow Alfred Hair.
+<a href=3D"https://www.liveauctioneers.com/unsubscribe/?t=3Dabc">Unsubscribe<=
+/a></p>
+</td></tr></table></body></html>
+</div></div>
+
+--===============8002555083942116882==--

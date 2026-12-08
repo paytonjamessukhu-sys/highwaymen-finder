@@ -1,0 +1,71 @@
+Content-Type: multipart/alternative;
+ boundary="===============4800436793663737650=="
+MIME-Version: 1.0
+From: LiveAuctioneers <noreply@email.liveauctioneers.com>
+To: highwaymen.finder@example.com
+Subject: New items for your saved search: highwaymen
+Date: Sun, 06 Dec 2026 15:30:02 +0000
+Message-ID: <synthetic-la-1@liveauctioneers.com>
+Authentication-Results: mx.google.com; dkim=pass
+ header.i=@email.liveauctioneers.com header.s=s1 header.b=AbCdEf; spf=pass
+ (google.com: domain of bounce@email.liveauctioneers.com designates 192.0.2.10
+ as permitted sender) smtp.mailfrom=bounce@email.liveauctioneers.com;
+ dmarc=pass (p=REJECT sp=REJECT dis=NONE)
+ header.from=email.liveauctioneers.com
+
+--===============4800436793663737650==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+New items for your saved search: highwaymen
+https://www.liveauctioneers.com/item/239674503_james-gibson-early-highwayme=
+n-painting-on-upson-board
+
+--===============4800436793663737650==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><table width=3D"600" align=3D"center"><tr><td>
+<h2>New items for your saved search: highwaymen</h2>
+<div class=3D"lot" style=3D"border-bottom:1px solid #ddd;padding:12px 0">
+ <a href=3D"https://email.liveauctioneers.com/CL0/https:%2F%2Fwww.liveaucti=
+oneers.com%2Fitem%2F239674503_james-gibson-early-highwaymen-painting-on-ups=
+on-board%3Futm_source%3Dsaved_search%26utm_medium%3Demail/1/0100018f3c2a-7d=
+1e/aBcDeF=3D123"><img src=3D"https://p1.liveauctioneers.com/1121/312345/239=
+674503_1_x.jpg?height=3D512&amp;quality=3D70&amp;version=3D1" width=3D"200"=
+ alt=3D""></a>
+ <p><a href=3D"https://www.liveauctioneers.com/item/239674503_james-gibson-=
+early-highwaymen-painting-on-upson-board?utm_source=3Dsaved_search&amp;utm_=
+medium=3Demail">James Gibson Early Highwaymen Painting on Upson Board</a></=
+p>
+ <p>Manor Auctions</p>
+ <p>Vero Beach, FL, United States</p>
+ <p>Est. $1,500 - $2,500</p>
+ <p>Sat, Dec 12, 2026 1:00 PM EST</p>
+ <p><a href=3D"https://www.liveauctioneers.com/item/239674503_james-gibson-=
+early-highwaymen-painting-on-upson-board?utm_source=3Dsaved_search&amp;cta=
+=3Dbid">Bid Now</a></p>
+</div>
+<div class=3D"lot" style=3D"border-bottom:1px solid #ddd;padding:12px 0">
+ <a href=3D"https://www.liveauctioneers.com/item/241234567_harold-newton-ro=
+yal-poinciana-highwaymen-oil?utm_source=3Dsaved_search"><img src=3D"https:/=
+/p1.liveauctioneers.com/9289/318888/241234567_1_x.jpg?height=3D512&amp;qual=
+ity=3D70&amp;version=3D2" width=3D"200" alt=3D"Harold Newton Royal Poincian=
+a Highwaymen Oil"></a>
+ <p><a href=3D"https://www.liveauctioneers.com/item/241234567_harold-newton=
+-royal-poinciana-highwaymen-oil?utm_source=3Dsaved_search">Harold Newton "R=
+oyal Poinciana" Highwaymen Oil on Board</a></p>
+ <p>Florida Highwaymen Auctions LLC</p>
+ <p>Davie, FL, United States</p>
+ <p>Estimate: $4,000 - $6,000</p>
+ <p>Current Bid: $3,250</p>
+ <p>Sat, Dec 19, 2026 12:00 PM EST</p>
+</div>
+<p style=3D"font-size:11px">You are receiving this because you saved a sear=
+ch. <a href=3D"https://www.liveauctioneers.com/dashboard/saved-searches/">M=
+anage saved searches</a> &middot; <a href=3D"https://www.liveauctioneers.co=
+m/unsubscribe/?t=3Dabc">Unsubscribe</a></p>
+</td></tr></table></body></html>
+--===============4800436793663737650==--

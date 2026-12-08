@@ -1,0 +1,64 @@
+Content-Type: multipart/alternative;
+ boundary="===============3872335150077978418=="
+MIME-Version: 1.0
+From: craigslist <robot@craigslist.org>
+To: highwaymen.finder@example.com
+Subject: craigslist search alert: highwaymen|highwayman - 3 new results
+Date: Mon, 07 Dec 2026 06:12:40 -0800
+Message-ID: <synthetic-cl-1@craigslist.org>
+Authentication-Results: mx.google.com; dkim=pass header.i=@craigslist.org
+ header.s=s1 header.b=AbCdEf; spf=pass (google.com: domain of
+ bounce@craigslist.org designates 192.0.2.10 as permitted sender)
+ smtp.mailfrom=bounce@craigslist.org; dmarc=pass (p=REJECT sp=REJECT dis=NONE)
+ header.from=craigslist.org
+
+--===============3872335150077978418==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+New results for your saved search "highwaymen|highwayman":
+
+HIGHWAYMEN PAINTING BY JAMES GIBSON - $4,500 (Melbourne)
+https://www.craigslist.org/view/d/melbourne-highwaymen-painting-by-james/1Q=
+r35CPLivUEwXZ8mGf1FW
+
+Highwaymen painting - $395 (Ormond Beach)
+https://daytona.craigslist.org/art/d/ormond-beach-highwaymen-painting/78012=
+34567.html
+
+HUGE Florida Highwaymen Al Black original - $1 (Boynton Beach)
+https://www.craigslist.org/view/d/boynton-beach-huge-florida-highwaymen/jFB=
+Pk3xY5eGcY3Dz8vtJCH
+
+manage your saved searches: https://accounts.craigslist.org/login/home?show=
+_tab=3Dsearches
+
+--===============3872335150077978418==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><style>li{margin:8px 0}</style></head><body>
+<p>New results for your saved search <b>"highwaymen|highwayman"</b> (all fo=
+r sale, 340 mi from 34470):</p>
+<ul>
+<li><a href=3D"https://www.craigslist.org/view/d/melbourne-highwaymen-paint=
+ing-by-james/1Qr35CPLivUEwXZ8mGf1FW">HIGHWAYMEN PAINTING BY JAMES GIBSON</a=
+> &middot; $4,500 &middot; (Melbourne)</li>
+<li><a href=3D"https://daytona.craigslist.org/art/d/ormond-beach-highwaymen=
+-painting/7801234567.html">Highwaymen painting</a> &middot; $395 &middot; (=
+Ormond Beach)</li>
+<li><a href=3D"https://www.craigslist.org/view/d/boynton-beach-huge-florida=
+-highwaymen/jFBPk3xY5eGcY3Dz8vtJCH">HUGE Florida Highwaymen Al Black origin=
+al</a> &middot; $1 &middot; (Boynton Beach)</li>
+</ul>
+<p style=3D"font-size:11px">A maximum of 20 results are shown. <a href=3D"h=
+ttps://www.craigslist.org/search/city/ocala-fl?cat=3Dsss&amp;postal=3D34470=
+&amp;radius=3D340&amp;query=3Dhighwaymen">see all results</a></p>
+<p style=3D"font-size:11px"><a href=3D"https://accounts.craigslist.org/logi=
+n/home?show_tab=3Dsearches">manage your saved searches</a> |
+<a href=3D"https://accounts.craigslist.org/savesearch/unsubscribe?subID=3D1=
+23456&amp;key=3Dabcdef">unsubscribe from this alert</a></p>
+</body></html>
+--===============3872335150077978418==--

@@ -12,13 +12,13 @@ from . import geo, notify
 from .briefing import briefing
 from .classify import classify
 from .fetch import Fetcher
-from .sources import Context, chairish, craigslist, dealers, ebay, events, floridahighwaymen
+from .sources import Context, alerts, chairish, craigslist, dealers, ebay, events, floridahighwaymen
 from .store import merge
 from .value import all_values, live_bid, value_of
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
 # richest first: when two lanes report the same listing, the first one's details win
-LANES = [ebay, floridahighwaymen, dealers, craigslist, chairish, events]
+LANES = [ebay, floridahighwaymen, dealers, craigslist, chairish, events, alerts]
 PUBLIC_FIELDS = ("id", "source", "url", "title", "artist", "group", "flags", "price", "price_history", "town",
                  "region", "image_url", "snippet", "seller", "first_seen", "last_seen", "status", "gone_on",
                  "auction_ends", "current_bid", "estimate_low", "estimate_high", "state", "lat", "lon", "geo",

@@ -12,7 +12,7 @@ except Exception:  # no time zone database on this machine: Eastern Standard Tim
 DEALS_SHOWN = 3
 
 SOURCE_NAMES = {"craigslist": "Craigslist", "ebay": "eBay", "floridahighwaymen": "floridahighwaymenpaintings.com",
-                "chairish": "Chairish", "alerts": "Email alerts", "bonanza": "Bonanza", "events": "The Highwaymen events calendar",
+                "chairish": "Chairish", "alerts": "Email alerts", "bonanza": "Bonanza", "shopgoodwill": "ShopGoodwill", "events": "The Highwaymen events calendar",
                 "dealers": "The Highwaymen dealers"}
 
 

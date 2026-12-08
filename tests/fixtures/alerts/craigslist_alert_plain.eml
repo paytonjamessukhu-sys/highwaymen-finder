@@ -1,0 +1,30 @@
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+From: craigslist <robot@craigslist.org>
+To: highwaymen.finder@example.com
+Subject: craigslist search alert: highwaymen|highwayman - 3 new results
+Date: Mon, 07 Dec 2026 06:12:40 -0800
+Message-ID: <synthetic-cl-2@craigslist.org>
+Authentication-Results: mx.google.com; dkim=pass header.i=@craigslist.org
+ header.s=s1 header.b=AbCdEf; spf=pass (google.com: domain of
+ bounce@craigslist.org designates 192.0.2.10 as permitted sender)
+ smtp.mailfrom=bounce@craigslist.org; dmarc=pass (p=REJECT sp=REJECT dis=NONE)
+ header.from=craigslist.org
+Content-Transfer-Encoding: quoted-printable
+
+New results for your saved search "highwaymen|highwayman":
+
+HIGHWAYMEN PAINTING BY JAMES GIBSON - $4,500 (Melbourne)
+https://www.craigslist.org/view/d/melbourne-highwaymen-painting-by-james/1Q=
+r35CPLivUEwXZ8mGf1FW
+
+Highwaymen painting - $395 (Ormond Beach)
+https://daytona.craigslist.org/art/d/ormond-beach-highwaymen-painting/78012=
+34567.html
+
+HUGE Florida Highwaymen Al Black original - $1 (Boynton Beach)
+https://www.craigslist.org/view/d/boynton-beach-huge-florida-highwaymen/jFB=
+Pk3xY5eGcY3Dz8vtJCH
+
+manage your saved searches: https://accounts.craigslist.org/login/home?show=
+_tab=3Dsearches

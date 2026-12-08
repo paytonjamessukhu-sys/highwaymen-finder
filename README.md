@@ -101,7 +101,6 @@ Repository Settings > Secrets and variables > Actions.
 |---|---|
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD` | the finder's own Gmail: sends the morning email and reads the alert emails. Use a new Gmail account made for the finder, not a personal one. Turn on 2-step verification, then make an app password. |
 | `DAD_EMAIL` | where the morning email goes |
-| `ALERT_FORWARDERS` | optional: addresses allowed to forward alert emails to the finder (comma-separated) |
 | `NTFY_TOPIC` | optional: the hourly check's phone pushes. Pick a long random name (anyone who knows it can read it), install the ntfy app, subscribe to it |
 | `EBAY_APP_ID`, `EBAY_CERT_ID` | eBay lane: free Production keyset from developer.ebay.com. The keyset stays disabled until the Marketplace Account Deletion step is done (subscribe an endpoint or apply for the exemption). The finder stores no eBay user names. |
 
@@ -118,11 +117,17 @@ Variables: `SITE_URL` (the site's address, used in the email), `SOURCES_OFF` (op
 | eBay | saved search `highwaymen painting`, email on |
 | Craigslist | saved search `highwaymen|highwayman|"highway men"` with alerts ticked (only if the Craigslist lane is off) |
 | ShopGoodwill | Personal Shopper (saved search) `highwaymen`, plus `florida landscape oil`, email on: Goodwill's own auction site, where unknowing donations land |
-| Google Alerts | `"highwaymen" painting`, `"harold newton" painting`, `"alfred hair"`, as-it-happens, to the finder's Gmail |
+| Google Alerts | `"highwaymen" painting`, `"harold newton" painting`, `"alfred hair"`, as-it-happens, to **Dad's own email**: they point at news stories and blogs, not listings, so the finder does not read them |
 | Florida auction houses | follow or join the email list of Manor Auctions, Rennick Auction Company, Florida Highwaymen Auctions, Vero Beach Auction, Circle Auction, Amero Auctions, Abington Auction Gallery, Burchard Galleries |
 | Chairish, 1stDibs, Artsy | saved search `highwaymen` / follow the artist pages, email notifications on |
 
-The alert formats have not been seen yet: forward one of each kind to the finder's address from an `ALERT_FORWARDERS` address, and the parsers in `finder/alert_formats.py` can be pinned to the real thing.
+Alerts must go **straight** to the finder's Gmail. Forwarded alerts are never read: a forward mixes a family
+member's own words (where they live, when they can pick up, names) with the alert, and the page is public.
+To send the finder something you found, set up the site's alert instead. Gmail's own automatic forwarding
+(Settings > Forwarding) is fine, because it passes the site's email on unchanged.
+
+The alert formats have not been seen yet. Once real alerts arrive in the finder's inbox, the parsers in
+`finder/alert_formats.py` can be pinned to them (several link and photo shapes are still guesses).
 
 Hosting: point any static host (Cloudflare Pages or similar) at the `site` folder, no build step.
 
