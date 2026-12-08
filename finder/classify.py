@@ -9,6 +9,9 @@ _STYLE_NEAR = re.compile(r"high\s?way\s?m[ae]n[\s\-']{0,3}(style|inspired|type|l
 _PRINT = re.compile(r"\b(lithograph|litho|giclee|giclée|print|prints|poster|reproduction|repro|canvas transfer)\b", re.I)
 _PAINTING = re.compile(r"\b(painting|paintings|landscape|oil on|upson)\b", re.I)
 _NOT_ART = re.compile(r"\b(book|books|dvd|calendar|puzzle|magazine|t-?shirt|mug)\b", re.I)
+# an ad for an auction or sale on a set day, not one painting for sale
+_EVENT = re.compile(r"\b(auction|estate sale|art show)\b", re.I)
+_WHEN = re.compile(r"\b(mon|tues?|wed|thu|thurs|fri|sat|sun)(day)?\b\.?|\b\d{1,2}/\d{1,2}\b|\b\d{1,2}\s?(am|pm)\b", re.I)
 
 
 def classify(title, body="", query_kind="direct"):
@@ -29,6 +32,8 @@ def classify(title, body="", query_kind="direct"):
         return _result("junk", None, [], "style of, not attributed")
 
     flags = ["print"] if _PRINT.search(title) or (body and _PRINT.search(body[:400])) else []
+    if _EVENT.search(title) and _WHEN.search(title):
+        flags = ["event"]
     artist = match_artist(title) or (match_artist(body) if body else None)
     if artist:
         return _result("confirmed", artist, flags, "names a Highwaymen artist")

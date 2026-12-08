@@ -63,7 +63,9 @@ def run(today=None, env=os.environ, fetch=fetch, pause=1.5):
         if "body" not in item and item["id"] in old:
             item["body"] = old[item["id"]].get("snippet", "")
             item["image_url"] = old[item["id"]].get("image_url")
-    raw += craigslist.collapse(cl_items)
+    collapsed = craigslist.collapse(cl_items)
+    dupes = len(cl_items) - len(collapsed)  # the same ad posted in several regions
+    raw += collapsed
     eb_items, sources["ebay"] = ebay.sweep(env)
     raw += eb_items
 
@@ -86,7 +88,9 @@ def run(today=None, env=os.environ, fetch=fetch, pause=1.5):
     status = {
         "swept_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
         "today": today, "sources": sources,
+        # read = tossed + kept + dupes, for this sweep alone
         "counts": {"read": sum(info.get("read", 0) for info in sources.values()), "tossed": tossed,
+                   "kept": len(kept), "dupes": dupes,
                    "confirmed": len(confirmed), "named": sum(1 for item in confirmed if item.get("artist")),
                    "maybe": len(live) - len(confirmed), "new_today": len(new_today)},
         "daily": daily, "values": values, "briefing": briefing(listings, sources, today),

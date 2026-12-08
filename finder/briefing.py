@@ -9,7 +9,10 @@ def _money(amount):
 
 
 def _what(listing):
-    name = listing.get("artist") or "unnamed Highwaymen painting"
+    if "event" in (listing.get("flags") or []):
+        name = "Highwaymen auction or sale"
+    else:
+        name = listing.get("artist") or "unnamed Highwaymen painting"
     town = f" in {listing['town']}" if listing.get("town") else ""
     return f"{name}{town}"
 
@@ -29,7 +32,8 @@ def briefing(listings, sources, today):
     for item in live:
         drop = price_drop(item, today)
         if drop:
-            lines.append(f"The {_what(item)} dropped {_money(drop)} to {_money(item['price'])}.")
+            what = _what(item)
+            lines.append(f"{what[0].upper()}{what[1:]} dropped {_money(drop)} to {_money(item['price'])}.")
     gone = sum(1 for item in listings if item.get("gone_on") == today and item.get("group") == "confirmed")
     if gone:
         lines.append(f"{gone} listing{'s' if gone != 1 else ''} came down today.")

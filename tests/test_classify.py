@@ -64,5 +64,14 @@ def test_unrelated_listing_from_direct_query_is_junk():
     assert classify("ART MASTERPIECES")["group"] == "junk"
 
 
+def test_auction_announcement_is_kept_and_flagged_as_an_event():
+    got = classify("HIGHWAYMEN & A.E. BACKUS ART AUCTION - Sat. 9/26 at 1pm")
+    assert got["group"] == "confirmed" and got["flags"] == ["event"]
+
+
+def test_a_painting_sold_by_auction_is_not_an_event():
+    assert classify("Highwaymen Al Black painting, no reserve auction")["flags"] == []
+
+
 def test_vague_hit_that_is_not_a_painting_is_junk():
     assert classify("Woody Woodpecker signed animation cel;art prints;other mediums", query_kind="vague")["group"] == "junk"

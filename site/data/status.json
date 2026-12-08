@@ -17,6 +17,8 @@
  "counts": {
   "read": 58,
   "tossed": 45,
+  "kept": 8,
+  "dupes": 5,
   "confirmed": 8,
   "named": 7,
   "maybe": 0,

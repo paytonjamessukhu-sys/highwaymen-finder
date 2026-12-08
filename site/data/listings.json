@@ -171,7 +171,9 @@
    "title": "HIGHWAYMEN & A.E. BACKUS ART AUCTION - Sat. 9/26 at 1pm",
    "artist": null,
    "group": "confirmed",
-   "flags": [],
+   "flags": [
+    "event"
+   ],
    "price": null,
    "price_history": [],
    "town": "",

@@ -20,17 +20,13 @@
     <p class="briefing" id="briefing"></p>
   </header>
 
-  <section class="panel scan" id="scan" aria-label="This morning's sweep">
-    <div class="scan-track" aria-hidden="true"><div class="scan-lit"></div></div>
-    <div class="scan-row">
-      <div class="scan-state"><span class="dot blink" aria-hidden="true"></span><span id="scan-state">SCANNING FLORIDA</span></div>
-      <div class="scan-stats" id="scan-stats"></div>
-      <div class="scan-lanes" id="scan-lanes"></div>
-    </div>
-  </section>
-
   <section class="panel maptile" aria-labelledby="map-title">
-    <div class="row"><h2 class="lab" id="map-title">MAP · WHERE THEY ARE</h2><span class="lab" id="map-hint">TAP A DOT OR A TOWN</span></div>
+    <div class="ticker" id="ticker">
+      <p class="sr" id="ticker-text">Loading the morning sweep.</p>
+      <div class="ticker-run" id="ticker-run" aria-hidden="true"><span class="tick-item">SCANNING FLORIDA</span></div>
+    </div>
+    <div class="scan-track" aria-hidden="true"><div class="scan-lit"></div></div>
+    <div class="map-head"><h2 class="lab" id="map-title">MAP · WHERE THEY ARE</h2><span class="lab" id="map-hint">TAP A DOT OR A TOWN</span></div>
     <div class="map-body">
       <div class="map-frame">
         <svg class="map" id="map" viewBox="0 0 400 365" role="img" aria-label="Map of Florida with a dot for each town that has a painting for sale">
@@ -39,37 +35,36 @@
         </svg>
         <div class="map-beam" aria-hidden="true"></div>
       </div>
-      <div class="towns" id="towns"></div>
+      <div class="side">
+        <div class="minis" id="minis"></div>
+        <div class="towns" id="towns"></div>
+        <div class="scan-lanes" id="scan-lanes"></div>
+      </div>
     </div>
   </section>
 
   <section class="listings" aria-labelledby="list-title">
     <div class="listhead">
       <div class="listhead-title">
-        <h2 class="mid" id="list-title">FOR SALE NOW</h2>
+        <h2 class="mid" id="list-title" tabindex="-1">FOR SALE NOW</h2>
         <div class="lab" id="list-note" aria-live="polite"></div>
       </div>
-      <form class="filters" id="filters" aria-label="Filter the paintings">
-        <label for="f-artist">ARTIST</label>
-        <select id="f-artist"><option value="">ALL ARTISTS</option></select>
-        <label for="f-price">PRICE</label>
-        <select id="f-price">
-          <option value="">ANY PRICE</option><option value="1000">UNDER $1,000</option><option value="3000">UNDER $3,000</option>
-          <option value="5000">UNDER $5,000</option><option value="10000">UNDER $10,000</option>
-        </select>
-        <label for="f-show">SHOW</label>
-        <select id="f-show">
-          <option value="all">EVERYTHING</option><option value="new">NEW TODAY</option><option value="saved">DAD'S LIST</option>
-          <option value="originals">NO PRINTS</option>
-        </select>
+      <form class="filters" id="filters" aria-label="Filter the paintings" hidden>
+        <div class="f"><label for="f-artist">ARTIST</label>
+          <select id="f-artist"><option value="">ALL ARTISTS</option></select></div>
+        <div class="f"><label for="f-price">PRICE</label>
+          <select id="f-price">
+            <option value="">ANY PRICE</option><option value="1000">UNDER $1,000</option><option value="3000">UNDER $3,000</option>
+            <option value="5000">UNDER $5,000</option><option value="10000">UNDER $10,000</option>
+          </select></div>
+        <div class="f"><label for="f-show">SHOW</label>
+          <select id="f-show">
+            <option value="all">EVERYTHING</option><option value="new">NEW TODAY</option><option value="saved">DAD'S LIST</option>
+            <option value="originals">NO PRINTS</option>
+          </select></div>
       </form>
     </div>
     <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="listings" aria-labelledby="numbers-title">
-    <h2 class="lab" id="numbers-title">THE NUMBERS</h2>
-    <div class="grid" id="extras"></div>
   </section>
 
   <footer class="foot">FOUND FOR DAD <span class="accent blink" aria-hidden="true">_</span></footer>

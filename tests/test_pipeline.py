@@ -81,6 +81,17 @@ def test_sort_finds_counts_tossed_and_labels_the_rest():
     assert titles["Original Highway Al Black 24x30"]["group"] == "confirmed"
 
 
+def test_sweep_numbers_add_up(tmp_path, monkeypatch):
+    from finder import run as job
+    search = (FIXTURES / "craigslist_search.html").read_text(errors="replace")
+    listing = (FIXTURES / "craigslist_listing.html").read_text(errors="replace")
+    monkeypatch.setattr(job, "DATA", tmp_path)
+    status = job.run("2026-12-08", env={}, fetch=lambda url: search if "/search/" in url else listing, pause=0)
+    c = status["counts"]
+    assert c["dupes"] > 0  # every opened page is the same ad, so they fold into one
+    assert c["read"] == c["tossed"] + c["kept"] + c["dupes"]
+
+
 def test_muted_seller_is_tossed():
     item = {"id": "ebay:1", "title": "Highwaymen Harold Newton", "seller": "fakes4u"}
     assert sort_finds([item], {"fakes4u"}) == ([], 1)
@@ -154,7 +165,7 @@ def test_briefing_new_drop_gone_and_sources():
                  "2026-12-09", {"craigslist"})
     lines = briefing(list(day2.values()), {"craigslist": {"state": "online"}, "ebay": {"state": "needs_key"}}, "2026-12-09")
     assert lines == ["1 new today: Sam Newton in Jensen Beach at $5,000.",
-                     "The Al Black in Jensen Beach dropped $500 to $2,000.",
+                     "Al Black in Jensen Beach dropped $500 to $2,000.",
                      "1 listing came down today.",
                      "eBay is waiting for its key."]
 
