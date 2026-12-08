@@ -85,9 +85,68 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 .gone { opacity: .55; }
 .foot { font-size: 20px; letter-spacing: .1em; color: var(--muted); }
 
+/* scanning bar */
+.panel {
+  background: var(--tile); border-radius: 16px; padding: 18px 20px; min-width: 0;
+  box-shadow: 0 24px 40px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .07); animation: rise .6s ease-out both;
+}
+.scan { display: flex; flex-direction: column; gap: 14px; }
+.scan-track {
+  position: relative; height: 14px; overflow: hidden;
+  background: radial-gradient(circle, var(--dim) 2px, transparent 2.6px) 0 50% / 9px 14px;
+}
+.scan-lit {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0 42%, rgba(255, 90, 54, .35) 46%, var(--accent) 50%, rgba(239, 233, 226, .9) 51%, transparent 54% 100%);
+  background-size: 260% 100%; animation: sweep 3.2s linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 2.4px, transparent 3px) 0 50% / 9px 14px;
+  mask: radial-gradient(circle, #000 2.4px, transparent 3px) 0 50% / 9px 14px;
+}
+.scan-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+.scan-state { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; letter-spacing: .08em; }
+.scan-stats { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.scan-lanes { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; letter-spacing: .08em; }
+.lane { border: 2px dotted var(--ink); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+.lane.off { border-color: var(--accent); color: var(--accent); }
+
+/* map */
+.maptile { display: flex; flex-direction: column; gap: 14px; }
+.maptile h2, .listings > h2 { margin: 0; font-weight: 700; }
+.map-body { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; }
+.map-frame { position: relative; flex: 3 1 300px; max-width: 640px; min-width: 0; padding-right: 22px; }
+.map-frame .map { display: block; width: 100%; height: auto; min-height: 0; overflow: visible; }
+.map-beam {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent);
+  box-shadow: 0 0 14px 4px rgba(255, 90, 54, .55); animation: beam 4.5s ease-in-out infinite alternate; pointer-events: none;
+}
+.map .spot { cursor: pointer; }
+.map .spot circle.core { fill: var(--accent); stroke: #120d0c; stroke-width: 2; }
+.map .spot.on circle.core { fill: var(--ink); }
+.map .spot text { fill: #120d0c; font: 900 12px 'Doto', ui-monospace, monospace; pointer-events: none; }
+.map .spot circle.halo { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center;
+  animation: halo 2s ease-out infinite; }
+.towns { flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.town {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px;
+  border-radius: 12px; border: 2px dotted var(--dim); background: none; color: var(--ink); font: inherit; font-size: 15px;
+  letter-spacing: .06em; text-align: left; cursor: pointer;
+}
+.town[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.town b { font-weight: 900; font-size: 18px; }
+
+/* listings */
+.listings { display: flex; flex-direction: column; gap: 16px; }
+.listhead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; }
+.listhead-title { display: flex; flex-direction: column; gap: 6px; }
+.listhead h2 { margin: 0; }
+.linkish { background: none; border: 0; padding: 0 4px; min-height: 32px; color: var(--accent); font: inherit; letter-spacing: inherit;
+  text-decoration: underline; cursor: pointer; }
+
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes wave { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
 @keyframes blink { 50% { opacity: .2; } }
-@keyframes ping { from { r: 4; opacity: 1; } to { r: 18; opacity: 0; } }
+@keyframes halo { from { transform: scale(1); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes beam { from { top: 0; } to { top: calc(100% - 2px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
