@@ -33,6 +33,8 @@ BARGAIN = 0.5           # at or under half
 UNDERBID = 0.5          # an auction ending within UNDERBID_HOURS whose current bid is at or under half
 UNDERBID_HOURS = 24
 LONG_LISTED_DAYS = 30   # a fixed-price or best-offer listing up this long: the seller may take an offer
+LONG_LISTED_MAX_DEAL = 1.0  # ...but only worth saying when it asks no more than the artist usually sells for,
+                            # or takes offers: a stale, overpriced listing is just overpriced
 # flags this job works out afresh every day (the store keeps flags from earlier days, so stale ones must go)
 DEAL_FLAGS = {"under_market", "bargain", "underbid", "long_listed"}
 
@@ -189,7 +191,9 @@ def appraise(listings, today, now, seed=None):
             age = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(listing.get("posted") or "")).days
         except ValueError:
             age = -1
-        if live and fixed and not auction and age >= LONG_LISTED_DAYS:
+        worth_an_offer = "best_offer" in buying or (listing.get("deal") is not None
+                                                    and listing["deal"] <= LONG_LISTED_MAX_DEAL)
+        if live and fixed and not auction and age >= LONG_LISTED_DAYS and worth_an_offer:
             flags.add("long_listed")
         listing["flags"] = sorted(flags)
 

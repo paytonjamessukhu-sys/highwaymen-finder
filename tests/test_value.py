@@ -210,15 +210,16 @@ def test_markdown_from_original_price():
 
 
 def test_long_listed_fixed_price_and_best_offer():
-    got = _appraised(_item("fixed", price=8000, buying=["fixed"], posted="2026-11-08"),
-                     _item("offer", price=8000, buying=["best_offer"], posted="2026-10-01"),
-                     _item("young", price=8000, buying=["fixed"], posted="2026-11-09"),
+    got = _appraised(_item("fixed", price=6000, buying=["fixed"], posted="2026-11-08"),
+                     _item("offer", price=12000, buying=["best_offer"], posted="2026-10-01"),  # takes offers: any price
+                     _item("young", price=6000, buying=["fixed"], posted="2026-11-09"),
                      _auction("auction", bid=800, ends=100, posted="2026-10-01"),
-                     _item("plain", price=8000, posted="2026-10-01"),  # any lane: no buying field, no auction
-                     _item("undated", price=8000, buying=["fixed"]))
+                     _item("plain", price=6000, posted="2026-10-01"),  # any lane: no buying field, no auction
+                     _item("undated", price=6000, buying=["fixed"]),
+                     _item("overpriced", price=12000, buying=["fixed"], posted="2026-10-01"))  # stale and dear: noise
     assert "long_listed" in got["fixed"]["flags"] and "long_listed" in got["offer"]["flags"]  # 30 days counts
     assert "long_listed" in got["plain"]["flags"]
-    for key in ("young", "auction", "undated"):
+    for key in ("young", "auction", "undated", "overpriced"):
         assert "long_listed" not in got[key]["flags"], key
 
 
