@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dot matrix board homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;900&display=swap">
+<style>
+body{margin:0;background:#120d0c}
+a{color:#ff5a36}a:hover{color:#ff8a6e}
+.tile{background:#1b1a1c;border-radius:16px;padding:20px;min-height:290px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .3s;animation:rise .6s ease-out both}
+.tile:hover{transform:translateY(-6px)}
+.lab{font-size:14px;font-weight:700;letter-spacing:.1em;color:#b3aca6}.big{font-size:46px;font-weight:900;line-height:1}.mid{font-size:24px;font-weight:900;line-height:1}
+.dots{-webkit-mask-image:radial-gradient(circle,#000 2px,transparent 2.6px);mask-image:radial-gradient(circle,#000 2px,transparent 2.6px);-webkit-mask-size:7px 7px;mask-size:7px 7px}
+.col{background-image:radial-gradient(circle,currentColor 2.4px,transparent 3px);background-size:9px 9px;background-position:center bottom}
+.s1{background:radial-gradient(circle at 50% 60%,#ffe08a 0 9%,transparent 10%),linear-gradient(#3b1a5e 0%,#c7355a 40%,#ff8a3a 62%,#2a1640 63%,#7a2c4f 100%)}
+.s2{background:radial-gradient(ellipse at 35% 38%,#e3262e 0 22%,transparent 23%),radial-gradient(ellipse at 56% 32%,#f0452f 0 16%,transparent 17%),linear-gradient(#8fd0e8 0%,#d9f0ee 55%,#3f7d4e 56%,#2c5a3a 100%)}
+.s3{background:radial-gradient(circle at 70% 25%,#f4f1d0 0 8%,transparent 9%),linear-gradient(#0b1b3a 0%,#1f4a6b 58%,#0a1426 59%,#16385a 100%)}
+.s4{background:linear-gradient(#5b6d8a 0%,#c9b9a8 45%,#2f8f9d 46%,#1c6b7c 70%,#e6d3a8 71%,#d2b983 100%)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes ping{from{r:4;opacity:1}to{r:16;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: linear-gradient(165deg, #dba67e 0%, #9a6447 16%, #3a251d 42%, #120d0c 70%); color: #efe9e2; font-family: 'Doto', ui-monospace, monospace; font-weight: 700; padding: 44px clamp(16px, 4vw, 56px) 40px; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 76px); font-weight: 900; line-height: .95; letter-spacing: .04em; color: #1b1210">HIGHWAYMEN</h1>
+<div style="font-size: 26px; font-weight: 900; letter-spacing: .08em; color: #2a1c17">FLORIDA FINDER</div>
+<div style="font-size: 16px; display: flex; align-items: center; gap: 8px; color: #1b1210"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #d92b0c; animation: blink 1.4s steps(2) infinite"></span>Morning sweep complete</div>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 16px; letter-spacing: .08em">
+<a href="#" style="color: #1b1210; text-decoration: none">FOR SALE</a>
+<a href="#" style="color: #1b1210; text-decoration: none">ARTISTS</a>
+<a href="#" style="color: #1b1210; text-decoration: none">DAD'S LIST</a>
+</nav>
+</header>
+
+<main style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px">
+
+<section class="tile">
+<div class="lab">01 FINDER STATUS</div>
+<div class="mid">SWEEPING<span aria-hidden="true" style="animation: blink 1s steps(2) infinite">...</span></div>
+<div aria-hidden="true" style="flex: 1; display: flex; align-items: center; gap: 4px; min-height: 60px">
+<sc-for list="{{ wave }}" as="w" hint-placeholder-count="30">
+<div style="flex: 1; height: {{ w.h }}%; border-radius: 3px; background: {{ w.c }}; animation: wave {{ w.t }}s ease-in-out {{ w.d }}s infinite alternate"></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><div class="lab">REGIONS</div><div class="mid">17</div></div>
+<div><div class="lab">READ</div><div class="mid">49</div></div>
+<div><div class="lab">NAMED</div><div class="mid" style="color: #ff5a36">4</div></div>
+</div>
+</section>
+
+<section class="tile" style="animation-delay: .06s">
+<div class="lab">02 NEW TODAY</div>
+<div><div class="big">04</div><div class="lab">PAINTINGS</div></div>
+<div aria-hidden="true" style="flex: 1; display: flex; align-items: flex-end; gap: 9px; min-height: 80px">
+<div class="col" style="flex: 1; height: 30%"></div><div class="col" style="flex: 1; height: 55%"></div><div class="col" style="flex: 1; height: 20%"></div><div class="col" style="flex: 1; height: 70%"></div><div class="col" style="flex: 1; height: 40%"></div><div class="col" style="flex: 1; height: 60%"></div><div class="col" style="flex: 1; height: 90%; color: #ff5a36"></div>
+</div>
+<div class="lab">EXAMPLE WEEK · TODAY IN RED</div>
+</section>
+
+<section class="tile" style="animation-delay: .12s">
+<div class="lab">03 SOURCES</div>
+<div style="flex: 1; display: flex; align-items: center; gap: 18px">
+<div style="position: relative; width: 124px; height: 124px; flex: none">
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 7px dotted #efe9e2; border-left-color: #ff5a36; border-bottom-color: #ff5a36; animation: spin 40s linear infinite"></div>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><div class="mid">4</div><div class="lab">LANES</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div>● CRAIGSLIST</div><div>● ESTATE SALES</div><div style="color: #ff5a36">● EBAY: NEEDS KEY</div><div style="color: #ff5a36">● AUCTIONS: INBOX</div>
+</div>
+</div>
+</section>
+
+<section class="tile" style="animation-delay: .18s">
+<div class="lab">04 WHERE THEY ARE</div>
+<svg role="img" aria-label="Dotted map of Florida with three finds on the east coast" viewBox="0 0 400 365" style="flex: 1; width: 100%; min-height: 150px"><path d="M10 12 L140 12 L145 29 L280 37 L290 26 L317 29 L320 52 L325 75 L340 116 L362 160 L360 180 L371 206 L375 218 L380 232 L388 261 L384 315 L370 348 L345 352 L335 351 L300 296 L290 273 L275 249 L262 226 L252 209 L248 186 L255 133 L238 122 L210 87 L180 67 L140 93 L120 90 L105 64 L65 48 L25 52 L10 52Z" style="fill: none; stroke: #efe9e2; stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 10"/><circle cx="360" cy="181" r="7" fill="#ff5a36"/><circle cx="373" cy="220" r="7" fill="#ff5a36"/><circle cx="380" cy="234" r="7" fill="#ff5a36"/><circle cx="373" cy="220" r="4" style="fill: none; stroke: #ff5a36; stroke-width: 2; animation: ping 2s ease-out infinite"/></svg>
+<div style="display: flex; justify-content: space-between; gap: 8px"><div><div class="lab">TREASURE COAST</div><div class="mid">3</div></div><div><div class="lab">SPACE COAST</div><div class="mid">1</div></div></div>
+</section>
+
+<sc-for list="{{ finds }}" as="f" hint-placeholder-count="4">
+<a class="tile" href="#" style="text-decoration: none; color: #efe9e2; animation-delay: {{ f.delay }}s">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span class="lab">{{ f.no }} {{ f.artist }}</span><span style="font-size: 14px; color: #ff5a36">LIVE ●</span></div>
+<div class="{{ f.cls }}" role="img" aria-label="Placeholder painting drawn in dots" style="flex: 1; min-height: 120px; border-radius: 6px"></div>
+<div style="font-size: 16px; line-height: 1.2">{{ f.title }}</div>
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 8px"><div class="mid">{{ f.price }}</div><div class="lab">{{ f.town }}</div></div>
+</a>
+</sc-for>
+
+<section class="tile" style="animation-delay: .48s">
+<div class="lab">09 ASKING PRICES</div>
+<div aria-hidden="true" style="flex: 1; display: flex; align-items: flex-end; gap: 16px; min-height: 110px">
+<div class="col" style="flex: 1; height: 8%"></div><div class="col" style="flex: 1; height: 50%"></div><div class="col" style="flex: 1; height: 90%"></div><div class="col" style="flex: 1; height: 100%; color: #ff5a36"></div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><div><div class="lab">LOW</div><div class="mid">$320</div></div><div style="text-align: right"><div class="lab">HIGH</div><div class="mid" style="color: #ff5a36">$5,000</div></div></div>
+</section>
+
+<section class="tile" style="animation-delay: .54s">
+<div class="lab">10 JUNK FILTER</div>
+<div style="flex: 1; display: flex; align-items: center; gap: 18px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 12px); gap: 6px; flex: none">
+<sc-for list="{{ grid }}" as="g" hint-placeholder-count="49">
+<div style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: {{ g.bg }}; border: 2px solid {{ g.bd }}"></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><div><span class="mid">16</span> TOSSED</div><div style="color: #b3aca6">"BUYING" ADS<br>"WANTED" ADS<br>"STYLE OF"</div></div>
+</div>
+<div class="lab">49 READ · <span style="color: #ff5a36">4 NAMED ARTISTS</span></div>
+</section>
+
+<section class="tile" style="animation-delay: .6s">
+<div class="lab">11 EBAY LANE</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 80 90" style="height: 110px; fill: none; stroke: #efe9e2; stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 9"><rect x="10" y="38" width="60" height="46" rx="6"/><path d="M22 38 V26 a18 18 0 0 1 36 0 V38"/><circle cx="40" cy="60" r="3" style="stroke: #ff5a36; stroke-dasharray: none; fill: #ff5a36"/></svg>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 8px"><div><div class="lab">STATUS</div><div class="mid">LOCKED</div></div><div style="font-size: 14px; color: #ff5a36; border: 2px dotted #ff5a36; border-radius: 999px; padding: 6px 12px">NEEDS KEY</div></div>
+</section>
+
+<section class="tile" style="animation-delay: .66s">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span class="lab">12 IS IT REAL?</span><span style="font-size: 14px; color: #ff5a36">● IDEA</span></div>
+<div style="flex: 1; position: relative; min-height: 120px; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-left: 3px solid #efe9e2; border-top: 3px solid #efe9e2"></div>
+<div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 22px; height: 22px; border-right: 3px solid #efe9e2; border-top: 3px solid #efe9e2"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 22px; height: 22px; border-left: 3px solid #efe9e2; border-bottom: 3px solid #efe9e2"></div>
+<div aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-right: 3px solid #efe9e2; border-bottom: 3px solid #efe9e2"></div>
+<div class="s3 dots" role="img" aria-label="Placeholder painting drawn in dots" style="width: 62%; aspect-ratio: 4 / 3"></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 8px"><div><div class="lab">R. BUTLER, $320</div><div class="mid" style="color: #ff5a36">PRINT</div></div><div class="lab" style="text-align: right">NOT AN<br>ORIGINAL</div></div>
+</section>
+</main>
+
+<footer style="font-size: 20px; letter-spacing: .1em; color: #b3aca6">FOUND FOR DAD <span aria-hidden="true" style="color: #ff5a36; animation: blink 1s steps(2) infinite">_</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1330}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const finds = [
+      { no: '05', artist: 'AL BLACK', title: 'Original, 24 x 36', price: '$2,500', town: 'JENSEN BEACH', cls: 's4 dots', delay: '.24' },
+      { no: '06', artist: 'SAM NEWTON', title: 'Tangerine Treasure, 24 x 48', price: '$5,000', town: 'JENSEN BEACH', cls: 's1 dots', delay: '.30' },
+      { no: '07', artist: 'JAMES GIBSON', title: 'Highwaymen painting', price: '$4,500', town: 'MELBOURNE', cls: 's2 dots', delay: '.36' },
+      { no: '08', artist: 'ROBERT BUTLER', title: 'Mallards lithograph', price: '$320', town: 'PORT ST. LUCIE', cls: 's3 dots', delay: '.42' }
+    ];
+    const wave = [];
+    for (let i = 0; i < 30; i++) wave.push({ h: Math.round(30 + 60 * Math.abs(Math.sin(i * 0.9))), c: i > 8 && i < 14 ? '#ff5a36' : '#efe9e2', t: (0.5 + (i % 5) * 0.14).toFixed(2), d: (-(i % 7) * 0.13).toFixed(2) });
+    const grid = [];
+    for (let i = 0; i < 49; i++) grid.push(i < 4 ? { bg: '#ff5a36', bd: '#ff5a36' } : i < 33 ? { bg: '#efe9e2', bd: '#efe9e2' } : { bg: 'transparent', bd: '#6b645f' });
+    return { finds, wave, grid };
+  }
+}
+</script>
+</body>
+</html>
