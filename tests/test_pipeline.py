@@ -273,3 +273,70 @@ def test_a_lane_that_hides_its_text_keeps_it_hidden_when_merged(tmp_path, monkey
     private = Lane("alerts", [_raw("ebay:5", body="Highwaymen Al Black oil. Love, Mom, 12 Elm St", snippet="")], confirms=False)
     _run(tmp_path, monkeypatch, "2026-12-08", [plain, private])
     assert _stored(tmp_path)["ebay:5"]["snippet"] == ""
+
+
+# --- market value and deals through the whole job ---
+
+def _deal_lanes():
+    import datetime
+    ends = (datetime.datetime(2026, 12, 8, 11, 0, tzinfo=datetime.timezone.utc)
+            + datetime.timedelta(hours=8)).isoformat()
+    return [Lane("ebay", [
+        _raw("ebay:10", title="Highwaymen Harold Newton oil", price=8000, state="fl", buying=["fixed"]),
+        _raw("ebay:11", title="Highwaymen Harold Newton oil", price=3400, state="fl", town="Vero Beach",
+             buying=["fixed", "best_offer"], original_price=4200, posted="2026-10-01"),
+        _raw("ebay:12", title="Highwaymen Al Black oil", price=250, current_bid=250, bids=3, buying=["auction"],
+             auction_ends=ends, state="fl"),
+        _raw("ebay:13", title="Highwaymen Harold Newton giclee print", price=40, state="fl")])]
+
+
+def _deal_run(tmp_path, monkeypatch, today, lanes, env=None):
+    import datetime
+    from finder import run as job
+    monkeypatch.setattr(job, "DATA", tmp_path)
+    now = datetime.datetime.fromisoformat(today + "T11:00:00+00:00")
+    return job.run(today, env=env or {}, fetch=lambda url: "", lanes=lanes, now=now)
+
+
+def test_the_job_values_listings_flags_deals_and_sorts_them_first(tmp_path, monkeypatch):
+    import json
+    status = _deal_run(tmp_path, monkeypatch, "2026-12-08", _deal_lanes())
+    stored = _stored(tmp_path)
+    cheap, auction, dear, poster = stored["ebay:11"], stored["ebay:12"], stored["ebay:10"], stored["ebay:13"]
+    assert cheap["value"]["typical"] == 6950 and cheap["value"]["basis"] == "sales" and cheap["deal"] == 0.49
+    assert {"under_market", "bargain", "markdown", "long_listed"} <= set(cheap["flags"])
+    assert cheap["original_price"] == 4200 and cheap["buying"] == ["fixed", "best_offer"]
+    assert auction["flags"].count("underbid") == 1 and "deal" not in auction and auction["bids"] == 3
+    assert dear["deal"] == 1.15 and not {"under_market", "bargain"} & set(dear["flags"])
+    assert "value" not in poster and "deal" not in poster
+    order = [item["id"] for item in json.loads((tmp_path / "listings.json").read_text())["listings"]]
+    assert order.index("ebay:11") < order.index("ebay:10") and order.index("ebay:12") < order.index("ebay:10")
+    assert status["values"]["Harold Newton"]["typical"] == 6950 and status["values"]["Al Black"]["basis"] == "sales"
+    assert status["briefing"][0] == "Harold Newton in Vero Beach at $3,400 — about half what they usually sell for ($6,950)."
+    assert status["briefing"][1].startswith("Al Black auction ends today 2pm at $250; they usually bring $900")
+    # nothing is news on a lane's first day, but the deals still send the email
+    assert status["counts"]["new_today"] == 0 and status["emailed"] == "no credentials"
+
+
+def test_a_standing_bargain_does_not_email_every_day_and_stale_markdowns_go(tmp_path, monkeypatch):
+    import json as _json
+    _deal_run(tmp_path, monkeypatch, "2026-12-08", _deal_lanes())
+    lanes = _deal_lanes()
+    lanes[0].items = [item for item in lanes[0].items if item["id"] != "ebay:12"]  # the auction ended
+    for item in lanes[0].items:
+        item.pop("original_price", None)  # the seller took the markdown off
+    status = _deal_run(tmp_path, monkeypatch, "2026-12-09", lanes)
+    cheap = _stored(tmp_path)["ebay:11"]
+    assert "bargain" in cheap["flags"] and "markdown" not in cheap["flags"] and "original_price" not in cheap
+    assert status["emailed"] == "nothing new"
+    assert "underbid" not in _json.dumps(_stored(tmp_path)["ebay:12"]["flags"])
+
+
+def test_a_listing_back_from_gone_is_told_in_the_briefing(tmp_path, monkeypatch):
+    lane = [Lane("ebay", [_raw("ebay:20", title="Highwaymen Sam Newton oil", price=5000, town="Stuart", state="fl")])]
+    _deal_run(tmp_path, monkeypatch, "2026-12-08", lane)
+    _deal_run(tmp_path, monkeypatch, "2026-12-09", [Lane("ebay", [])])
+    status = _deal_run(tmp_path, monkeypatch, "2026-12-10", lane)
+    assert "The Sam Newton in Stuart that came down earlier is back up for sale at $5,000." in status["briefing"]
+    status = _deal_run(tmp_path, monkeypatch, "2026-12-11", lane)
+    assert not any("back up" in line for line in status["briefing"])

@@ -1,0 +1,204 @@
+{
+ "_about": "Realized (sold) auction prices for Florida Highwaymen artists, observed 2026-12-08. hammer = without buyer's premium. Sources: THC = https://thehighwaymencollector.com/latest-blog-2/ (Jan 2026 year-end review, >1,500 paintings sold at auction in 2025, hammer prices); REVERE = https://www.revereauctions.com/florida-highwaymen/ (median WITH buyer's premium, US auction results Jul 2023-Jun 2026); THC_INDEX = https://thehighwaymencollector.com/highwaymen-pricing-index/ (database updated 2026-03-23, 10,854 records, hammer).",
+ "_checked": "Every number below was re-checked against the source pages on 2026-12-08 by a second reader (all 26 THC artists' 2024/2025 averages, the 2025 top prices, the size/surface matrices and all 7 Revere rows matched). THC has been dormant since March 2026: re-check at most monthly, by hand.",
+ "_caveats": "THC figures are means of hammer prices (no buyer's premium) and run about 30% above medians; THC does not publish per-artist sale counts. Revere figures are medians including buyer's premium, with the number of results over 3 years. No Upson premium: 2025 Upson M/L averages are below other surfaces. finder/value.py turns these into one typical price per artist.",
+ "_finder_names": {
+  "Carnell Smith": "Cornell Smith",
+  "Chico Wheeler": "Charles Wheeler"
+ },
+ "artists": {
+  "Harold Newton": {
+   "thc_avg_hammer_2024": 8049,
+   "thc_avg_hammer_2025": 7590,
+   "thc_top_hammer_2025": 46000,
+   "revere_median_with_bp": 6950,
+   "revere_n_3yr": 345,
+   "revere_top_with_bp": 55800
+  },
+  "Alfred Hair": {
+   "thc_avg_hammer_2024": 4339,
+   "thc_avg_hammer_2025": 4332,
+   "thc_top_hammer_2025": 9200,
+   "revere_median_with_bp": 4500,
+   "revere_n_3yr": 81,
+   "revere_top_with_bp": 22800
+  },
+  "Mary Ann Carroll": {
+   "thc_avg_hammer_2024": 5107,
+   "thc_avg_hammer_2025": 4525,
+   "thc_top_hammer_2025": 8600,
+   "revere_median_with_bp": 4450,
+   "revere_n_3yr": 145,
+   "revere_top_with_bp": 15000
+  },
+  "Livingston Roberts": {
+   "thc_avg_hammer_2024": 3565,
+   "thc_avg_hammer_2025": 3333,
+   "thc_top_hammer_2025": 6500,
+   "revere_median_with_bp": 3850,
+   "revere_n_3yr": 123,
+   "revere_top_with_bp": 9600
+  },
+  "Sam Newton": {
+   "thc_avg_hammer_2024": 3595,
+   "thc_avg_hammer_2025": 3116,
+   "thc_top_hammer_2025": 31000,
+   "revere_median_with_bp": 3475,
+   "revere_n_3yr": 573,
+   "revere_top_with_bp": 37200
+  },
+  "Roy McLendon": {
+   "thc_avg_hammer_2024": 3842,
+   "thc_avg_hammer_2025": 3106,
+   "thc_top_hammer_2025": 11500,
+   "revere_median_with_bp": 3275,
+   "revere_n_3yr": 102,
+   "revere_top_with_bp": 19800
+  },
+  "Willie Daniels": {
+   "thc_avg_hammer_2024": 2216,
+   "thc_avg_hammer_2025": 1884,
+   "thc_top_hammer_2025": 5500,
+   "revere_median_with_bp": 2275,
+   "revere_n_3yr": 264,
+   "revere_top_with_bp": 31200
+  },
+  "James Gibson": {
+   "thc_avg_hammer_2024": 1910,
+   "thc_avg_hammer_2025": 2257,
+   "thc_top_hammer_2025": 20000
+  },
+  "Al Black": {
+   "thc_avg_hammer_2024": 740,
+   "thc_avg_hammer_2025": 930,
+   "thc_top_hammer_2025": 2600
+  },
+  "George Buckner": {
+   "thc_avg_hammer_2024": 4527,
+   "thc_avg_hammer_2025": 3979,
+   "thc_top_hammer_2025": 10000
+  },
+  "Ellis Buckner": {
+   "thc_avg_hammer_2024": 2789,
+   "thc_avg_hammer_2025": 3065,
+   "thc_top_hammer_2025": 3300
+  },
+  "Curtis Arnett": {
+   "thc_avg_hammer_2024": 2851,
+   "thc_avg_hammer_2025": 2635,
+   "thc_top_hammer_2025": 5750
+  },
+  "Hezekiah Baker": {
+   "thc_avg_hammer_2024": 3290,
+   "thc_avg_hammer_2025": 2528,
+   "thc_top_hammer_2025": 5000
+  },
+  "Robert Butler": {
+   "thc_avg_hammer_2024": 3160,
+   "thc_avg_hammer_2025": 4865,
+   "thc_top_hammer_2025": 18000
+  },
+  "Johnny Daniels": {
+   "thc_avg_hammer_2024": 2125,
+   "thc_avg_hammer_2025": 1969,
+   "thc_top_hammer_2025": 4250
+  },
+  "Rodney Demps": {
+   "thc_avg_hammer_2024": 1060,
+   "thc_avg_hammer_2025": 1555,
+   "thc_top_hammer_2025": 6800
+  },
+  "Isaac Knight": {
+   "thc_avg_hammer_2024": 1403,
+   "thc_avg_hammer_2025": 1415,
+   "thc_top_hammer_2025": 3100
+  },
+  "Robert Lewis": {
+   "thc_avg_hammer_2024": 1712,
+   "thc_avg_hammer_2025": 1133,
+   "thc_top_hammer_2025": 4000
+  },
+  "John Maynor": {
+   "thc_avg_hammer_2024": 1750,
+   "thc_avg_hammer_2025": 1393,
+   "thc_top_hammer_2025": 3600
+  },
+  "Alfonso Moran": {
+   "thc_avg_hammer_2024": 30586,
+   "thc_avg_hammer_2025": 15875,
+   "thc_top_hammer_2025": 21000
+  },
+  "Lemuel Newton": {
+   "thc_avg_hammer_2024": 2694,
+   "thc_avg_hammer_2025": 2660,
+   "thc_top_hammer_2025": 6000
+  },
+  "Willie Reagan": {
+   "thc_avg_hammer_2024": 5044,
+   "thc_avg_hammer_2025": 5194,
+   "thc_top_hammer_2025": 12500
+  },
+  "Carnell Smith": {
+   "thc_avg_hammer_2024": 3254,
+   "thc_avg_hammer_2025": 2367,
+   "thc_top_hammer_2025": 6500
+  },
+  "Charles Walker": {
+   "thc_avg_hammer_2024": 14733,
+   "thc_avg_hammer_2025": 14000,
+   "thc_top_hammer_2025": 14000
+  },
+  "Sylvester Wells": {
+   "thc_avg_hammer_2024": 3068,
+   "thc_avg_hammer_2025": 2307,
+   "thc_top_hammer_2025": 7500
+  },
+  "Chico Wheeler": {
+   "thc_avg_hammer_2024": 1493,
+   "thc_avg_hammer_2025": 1534,
+   "thc_top_hammer_2025": 3700
+  }
+ },
+ "size_surface_matrix_hammer": {
+  "_sizes": "S <= 320 sq in (up to 16x20); M 321-863 sq in; L >= 864 sq in (24x36 and up). Upson = Upson board (early, more valuable per THC).",
+  "All artists 2025": {
+   "upson": {
+    "S": 2140,
+    "M": 3009,
+    "L": 4260
+   },
+   "other": {
+    "S": 1877,
+    "M": 3361,
+    "L": 5201
+   },
+   "avg": 3381
+  },
+  "Harold Newton 2025": {
+   "upson": {
+    "S": 4130,
+    "M": 4709,
+    "L": 11490
+   },
+   "other": {
+    "S": 3880,
+    "M": 7491,
+    "L": 8193
+   },
+   "avg": 7590
+  },
+  "Harold Newton 2026 (to Mar 23)": {
+   "upson": {
+    "S": null,
+    "M": 5734,
+    "L": 5000
+   },
+   "other": {
+    "S": 3965,
+    "M": 5190,
+    "L": 5500
+   },
+   "avg": 4958
+  }
+ }
+}

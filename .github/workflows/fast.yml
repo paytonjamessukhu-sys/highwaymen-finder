@@ -1,0 +1,41 @@
+name: Hourly eBay check
+# eBay only (the official API, 6 calls a run), pushes hot finds to Dad's phone. Writes nothing back.
+on:
+  schedule:
+    # 7am-11pm Eastern only. Cron runs in UTC and knows nothing of daylight saving, so these hours are
+    # the union of EDT (UTC-4: 11:00-03:00 UTC) and EST (UTC-5: 12:00-04:00 UTC). That fires one extra
+    # time a day (6:13am EST in winter, 0:13am EDT in summer); finder/fast.py checks the Eastern clock
+    # and that run exits at once: no eBay call, no push. fast.py CRON_MINUTE and CRON_UTC_HOURS must
+    # match this line (tests/test_fast.py checks). Minute 13, not :00, when GitHub's queue is busiest.
+    - cron: "13 0-4,11-23 * * *"
+  workflow_dispatch:
+# Minutes: 18 firings a day (17 that check, 1 that exits at once) x ~31 days = ~560 runs. Each takes
+# well under a minute but GitHub bills every job rounded up to a whole minute, so ~560 minutes a month.
+# With the morning sweep (~31 runs of a few minutes) that is roughly 650-700 of the 2,000 free minutes
+# a private repo gets each month (public repos are free). No tests run here, to keep each run to one
+# billed minute.
+# eBay quota: 17 x 6 = 102 Browse calls a day for this job.
+permissions:
+  contents: read
+concurrency:
+  group: fast-ebay-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Quick eBay check
+        env:
+          EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
+          EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DAD_EMAIL: ${{ secrets.DAD_EMAIL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python -m finder.fast

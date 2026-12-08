@@ -1,0 +1,278 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?charity_ids=590866126%2C591197040&category_ids=551&limit=200&offset=0",
+ "total": 6,
+ "limit": 200,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|256000000020|0",
+   "legacyItemId": "256000000020",
+   "title": "Original Oil Painting Florida Backwater Poinciana, A. Hair Highwaymen",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000020%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000020/s-l225.jpg"
+   },
+   "price": {
+    "value": "60.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000020",
+   "itemLocation": {
+    "postalCode": "334**",
+    "country": "US",
+    "city": "WEST PALM BEACH"
+   },
+   "seller": {
+    "username": "gulfstreamgoodwill",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T19:00:00.000Z",
+   "itemCreationDate": "2026-12-07T19:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Pre-owned: Oil on board, framed."
+  },
+  {
+   "itemId": "v1|256000000021|0",
+   "legacyItemId": "256000000021",
+   "title": "Vintage Oil Painting Signed H. Newton Palm Trees",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000021%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000021/s-l225.jpg"
+   },
+   "price": {
+    "value": "45.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000021",
+   "itemLocation": {
+    "postalCode": "349**",
+    "country": "US",
+    "city": "STUART"
+   },
+   "seller": {
+    "username": "gulfstreamgoodwill",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T18:00:00.000Z",
+   "itemCreationDate": "2026-12-07T18:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Pre-owned: Oil on board.",
+   "currentBidPrice": {
+    "value": "45.00",
+    "currency": "USD"
+   },
+   "bidCount": 2,
+   "itemEndDate": "2026-12-14T18:00:00.000Z"
+  },
+  {
+   "itemId": "v1|256000000022|0",
+   "legacyItemId": "256000000022",
+   "title": "Framed Still Life Fruit Bowl Oil Painting",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000022%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000022/s-l225.jpg"
+   },
+   "price": {
+    "value": "25.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000022",
+   "itemLocation": {
+    "postalCode": "331**",
+    "country": "US",
+    "city": "MIAMI"
+   },
+   "seller": {
+    "username": "goodwillsouthflorida",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T17:00:00.000Z",
+   "itemCreationDate": "2026-12-07T17:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Pre-owned: Framed."
+  },
+  {
+   "itemId": "v1|256000000023|0",
+   "legacyItemId": "256000000023",
+   "title": "Florida Beach Sunset Giclee Print Framed",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000023%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000023/s-l225.jpg"
+   },
+   "price": {
+    "value": "20.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000023",
+   "itemLocation": {
+    "postalCode": "328**",
+    "country": "US",
+    "city": "ORLANDO"
+   },
+   "seller": {
+    "username": "goodwillcfl",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T16:00:00.000Z",
+   "itemCreationDate": "2026-12-07T16:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Pre-owned: Giclee on paper."
+  },
+  {
+   "itemId": "v1|256000000024|0",
+   "legacyItemId": "256000000024",
+   "title": "Antique Portrait of a Lady Oil on Canvas",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000024%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000024/s-l225.jpg"
+   },
+   "price": {
+    "value": "80.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000024",
+   "itemLocation": {
+    "postalCode": "322**",
+    "country": "US",
+    "city": "JACKSONVILLE"
+   },
+   "seller": {
+    "username": "goodwillnefl",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T15:00:00.000Z",
+   "itemCreationDate": "2026-12-07T15:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Pre-owned."
+  },
+  {
+   "itemId": "v1|256000000025|0",
+   "legacyItemId": "256000000025",
+   "title": "Vintage Original Oil Painting Signed",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000025%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000025/s-l225.jpg"
+   },
+   "price": {
+    "value": "40.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000025",
+   "itemLocation": {
+    "postalCode": "328**",
+    "country": "US",
+    "city": "ORLANDO"
+   },
+   "seller": {
+    "username": "gulfstreamgoodwill",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T19:00:00.000Z",
+   "itemCreationDate": "2026-12-07T19:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Pre-owned: Oil on Upson board, 1960s, crown molding frame."
+  }
+ ]
+}

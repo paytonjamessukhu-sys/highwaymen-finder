@@ -115,3 +115,147 @@ def test_same_ad_in_several_regions_collapses():
     ad = {"title": "Florida Art", "price": None, "body": "Same words in every region " * 5}
     items = craigslist.collapse([dict(ad, id="craigslist:1"), dict(ad, id="craigslist:2", title="Florida Artwork")])
     assert len(items) == 1 and items[0]["flags"] == ["multi-region"]
+
+
+# -- cross-posted series ----------------------------------------------------------------------------
+def test_a_cross_posted_series_folds_into_one_ad():
+    items = craigslist.parse_search(page("craigslist_statewide.html"))
+    folded = craigslist.fold_series(items)
+    series = [item for item in items if item not in folded]
+    # 26 of the 27 bare "Florida Landscape and Wildlife ..." / "Original Florida Paintings" ads become one
+    assert len(items) - len(folded) == 25
+    kept = [item for item in folded if "multi-region" in (item.get("flags") or [])]
+    assert [item["title"] for item in kept] == ["Florida Landscape and Wildlife Scene Art"]
+    assert all(not item["price"] and not item.get("image_url") for item in series)
+    titles = {item["title"] for item in folded}
+    # a priced or photographed ad, and a bare ad naming the Highwaymen, is never folded
+    for title in ("Turkey and Deer Painting", "Moonlight Waves Florida Beach Painting", "*WANTED* Florida Highwaymen Paintings",
+                  "Old Florida Landscape Paintings", "Colleen's Estate Sale"):
+        assert title in titles
+
+
+def test_fewer_than_three_bare_ads_are_not_a_series():
+    ads = [{"id": f"craigslist:{n}", "title": title, "price": None}
+           for n, title in enumerate(["Florida Landscape Art", "Florida Landscape Paintings"])]
+    assert craigslist.fold_series(ads) == ads
+
+
+def test_priced_or_photographed_ads_with_the_same_template_are_kept():
+    ads = [{"id": "craigslist:1", "title": "Florida Landscape Art", "price": 200},
+           {"id": "craigslist:2", "title": "Florida Landscape Paintings", "price": None, "image_url": "https://x/1.jpg"},
+           {"id": "craigslist:3", "title": "Florida Landscape Artwork", "price": None},
+           {"id": "craigslist:4", "title": "Al Black Florida Landscape Art", "price": None},
+           {"id": "craigslist:5", "title": "Florida Landscape Scenic Art", "price": None}]
+    assert craigslist.fold_series(ads) == ads
+
+
+def test_sweep_counts_the_folded_series():
+    items, stats = craigslist.sweep(_ctx(lambda url: page("craigslist_statewide.html") if "/search/" in url else ""),
+                                    queries=[("q", "direct")])
+    # one of the 26 has the very same title as another, so the plain collapse already takes it
+    assert stats["series_folded"] == 24 and stats["dupes"] >= 24  # dupes counts the folded ads too
+    assert stats["read"] == len(items) + stats["dupes"]
+    assert sum(1 for item in items if item["title"].startswith("Florida Landscape and Wildlife")) == 1
+
+
+# -- tells on loose-search hits ----------------------------------------------------------------------
+def _vague_page(title):
+    return page("craigslist_statewide.html").replace("Moonlight Waves Florida Beach Painting", title)
+
+
+def test_a_loose_hit_is_opened_and_kept_for_its_tells_on_later_days():
+    from finder.classify import classify
+    listing = page("craigslist_listing_gibson.html")
+    start, end = listing.index('<section id="postingbody">'), listing.index("</section>", listing.index('<section id="postingbody">'))
+    body = ("Lovely big painting from my grandmother's house, she hung it for years in the living room. " * 3
+            + "Oil on Upson board in its crown molding frame, bought in Fort Pierce.")
+    listing = listing[:start] + f'<section id="postingbody">{body}' + listing[end:]
+    search = _vague_page("Old Florida painting signed")
+
+    def fetch(url):
+        return search if "/search/" in url else listing if "9sRa5VwgVK58r5raSvL4TL" in url else ""
+
+    ctx = _ctx(fetch)
+    items, _ = craigslist.sweep(ctx, queries=[("old florida painting signed", "vague")])
+    hit = next(item for item in items if item["title"] == "Old Florida painting signed")
+    verdict = classify(hit["title"], hit["body"], "vague")
+    assert verdict["group"] == "maybe" and verdict["reason"].startswith("3 Highwaymen tells")
+    assert ctx.memory["craigslist"]["tells"][hit["id"]] == "Upson board, crown molding, Fort Pierce"
+    # the next day the stored 220-character snippet no longer holds the tells; the notes do
+    old = {hit["id"]: {"snippet": body[:220]}}
+    assert classify(hit["title"], body[:220], "vague")["group"] == "junk"
+    later = Context(fetch=fetch, env={}, today="2026-12-10", old=old, memory=ctx.memory)
+    again, _ = craigslist.sweep(later, queries=[("old florida painting signed", "vague")])
+    same = next(item for item in again if item["id"] == hit["id"])
+    assert classify(same["title"], same["body"], "vague")["group"] == "maybe"
+
+
+def test_a_stored_photographed_maybe_is_not_folded_into_a_series():
+    from finder.classify import classify
+    search = page("craigslist_statewide.html")
+    target = next(item for item in craigslist.parse_search(search, "vague") if item["title"] == "Original Florida Landscape Art")
+    photo = "https://images.craigslist.org/x.jpg"
+    old = {target["id"]: {"title": target["title"], "image_url": photo, "photos": [photo], "group": "maybe",
+                          "snippet": "Oil on Upson board, crown molding frame. 1960s.", "status": "live"}}
+    assert classify(target["title"], old[target["id"]]["snippet"], "vague")["group"] == "maybe"
+    items, stats = craigslist.sweep(_ctx(lambda url: search if "/search/" in url else "", old),
+                                    queries=[("old florida painting signed", "vague")])
+    kept = next(item for item in items if item["id"] == target["id"])
+    assert kept["image_url"] == photo and kept["photos"] == [photo]
+    assert stats["series_folded"] == 23  # the series still folds, less the stored ad
+
+
+def test_a_stored_photoless_ad_of_a_series_stays_and_stands_for_it():
+    search = page("craigslist_statewide.html")
+    members = [item for item in craigslist.parse_search(search, "vague") if item["title"].startswith("Florida Wildlife and Landscape")]
+    stored = members[-1]
+    old = {stored["id"]: {"title": stored["title"], "snippet": "", "group": "maybe", "status": "live"}}
+    items, stats = craigslist.sweep(_ctx(lambda url: search if "/search/" in url else "", old),
+                                    queries=[("old florida painting signed", "vague")])
+    assert any(item["id"] == stored["id"] for item in items)
+    assert stats["series_folded"] == 24  # it, not the first ad, stands for the series
+    assert sum(1 for item in items if item["title"].startswith(("Florida Landscape and Wildlife", "Florida Wildlife and Landscape"))) == 1
+
+
+def test_tells_notes_survive_a_blocked_or_partial_day():
+    notes = {"craigslist:abc": "Upson board, crown molding"}
+    search = page("craigslist_statewide.html")
+
+    def blocked(url):
+        raise Blocked("403")
+
+    def partial(url):
+        if "/search/" in url and "old+florida" in url:
+            raise OSError("timeout")
+        return search if "/search/" in url else ""
+
+    for fetch in (blocked, partial):
+        ctx = Context(fetch=fetch, env={}, today="2026-12-09", old={}, memory={"craigslist": {"tells": dict(notes)}})
+        craigslist.sweep(ctx, queries=[("highwaymen", "direct"), ("old florida painting signed", "vague")])
+        assert ctx.memory["craigslist"]["tells"] == notes
+
+
+def test_a_tells_only_maybe_survives_a_blocked_day_then_a_good_one():
+    from finder.classify import classify
+    search = _vague_page("Old Florida painting signed")
+    hit = next(item for item in craigslist.parse_search(search, "vague") if item["title"] == "Old Florida painting signed")
+    snippet = "Lovely big painting from my grandmother's house, she hung it for years in the living room."
+    old = {hit["id"]: {"title": hit["title"], "snippet": snippet, "group": "maybe", "status": "live"}}
+    memory = {"craigslist": {"tells": {hit["id"]: "Upson board, crown molding, Fort Pierce"}}}
+
+    def blocked(url):
+        raise Blocked("403")
+
+    craigslist.sweep(Context(fetch=blocked, env={}, today="2026-12-09", old=old, memory=memory),
+                     queries=[("old florida painting signed", "vague")])
+    good = Context(fetch=lambda url: search if "/search/" in url else "", env={}, today="2026-12-10", old=old, memory=memory)
+    items, _ = craigslist.sweep(good, queries=[("old florida painting signed", "vague")])
+    same = next(item for item in items if item["id"] == hit["id"])
+    assert classify(same["title"], same["body"], "vague")["group"] == "maybe"
+
+
+def test_tells_notes_are_pruned_to_ads_still_up():
+    ctx = _ctx(lambda url: page("craigslist_statewide.html") if "/search/" in url else "")
+    ctx.memory["craigslist"] = {"tells": {"craigslist:gone": "upson, poinciana"}}
+    craigslist.sweep(ctx, queries=[("q", "direct")])
+    assert ctx.memory["craigslist"]["tells"] == {}

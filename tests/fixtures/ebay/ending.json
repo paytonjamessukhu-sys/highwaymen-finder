@@ -1,0 +1,207 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=%28highwaymen%2C%20highwayman%29&limit=200&offset=0",
+ "total": 4,
+ "limit": 200,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|256000000002|0",
+   "legacyItemId": "256000000002",
+   "title": "Florida Highwaymen James Gibson Backcountry Sunset Oil",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000002%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000002/s-l225.jpg"
+   },
+   "price": {
+    "value": "150.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000002",
+   "itemLocation": {
+    "postalCode": "349**",
+    "country": "US",
+    "city": "FORT PIERCE"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-02T20:00:00.000Z",
+   "itemCreationDate": "2026-12-02T20:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Oil on board, 16 x 20.",
+   "currentBidPrice": {
+    "value": "810.00",
+    "currency": "USD"
+   },
+   "bidCount": 14,
+   "itemEndDate": "2026-12-09T15:00:00.000Z"
+  },
+  {
+   "itemId": "v1|256000000004|0",
+   "legacyItemId": "256000000004",
+   "title": "Highwaymen Sam Newton Palms Oil Painting Low Start",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000004%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000004/s-l225.jpg"
+   },
+   "price": {
+    "value": "9.99",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000004",
+   "itemLocation": {
+    "postalCode": "336**",
+    "country": "US",
+    "city": "TAMPA"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-03T01:00:00.000Z",
+   "itemCreationDate": "2026-12-03T01:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Oil on board. Signed S. Newton.",
+   "currentBidPrice": {
+    "value": "120.00",
+    "currency": "USD"
+   },
+   "bidCount": 3,
+   "itemEndDate": "2026-12-08T23:30:00.000Z"
+  },
+  {
+   "itemId": "v1|256000000005|0",
+   "legacyItemId": "256000000005",
+   "title": "Highwaymen Mary Ann Carroll Oil Painting",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000005%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000005/s-l225.jpg"
+   },
+   "price": {
+    "value": "200.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000005",
+   "itemLocation": {
+    "postalCode": "327**",
+    "country": "US",
+    "city": "ORLANDO"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-06T01:00:00.000Z",
+   "itemCreationDate": "2026-12-06T01:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "currentBidPrice": {
+    "value": "200.00",
+    "currency": "USD"
+   },
+   "bidCount": 0,
+   "itemEndDate": "2026-12-11T18:00:00.000Z"
+  },
+  {
+   "itemId": "v1|256000000006|0",
+   "legacyItemId": "256000000006",
+   "title": "Harold Newton Highwaymen Oil Painting Sunset No Reserve",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000006%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000006/s-l225.jpg"
+   },
+   "price": {
+    "value": "0.99",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000006",
+   "itemLocation": {
+    "postalCode": "349**",
+    "country": "US",
+    "city": "FORT PIERCE"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-01T20:00:00.000Z",
+   "itemCreationDate": "2026-12-01T20:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Oil on Upson board, 24 x 36. Signed H. Newton.",
+   "currentBidPrice": {
+    "value": "0.99",
+    "currency": "USD"
+   },
+   "bidCount": 0,
+   "itemEndDate": "2026-12-08T20:00:00.000Z"
+  }
+ ]
+}

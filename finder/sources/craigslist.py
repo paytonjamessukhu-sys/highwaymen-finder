@@ -14,7 +14,8 @@ import re
 from collections import defaultdict, deque
 from urllib.parse import quote_plus
 
-from ..classify import classify
+from ..artists import match_artist, mentions_highwaymen
+from ..classify import tells, worth_opening
 from ..fetch import Blocked
 
 NAME = "craigslist"
@@ -42,6 +43,13 @@ REGION_HOME = {"miami": "miami", "treasure": "fort pierce", "orlando": "orlando"
                "tallahassee": "tallahassee", "pensacola": "pensacola", "lakeland": "lakeland", "keys": "key west",
                "staugustine": "saint augustine", "panamacity": "panama city", "okaloosa": "fort walton beach",
                "lakecity": "lake city", "cfl": "sebring"}
+
+SERIES_MIN = 3  # this many no-price, no-photo ads with one title template are one cross-posted series
+# words a series' titles swap around ("Florida Landscape and Wildlife Scenic Paintings", "... Oil Art",
+# "... Nature Paintings"); what is left, as a set, is the template
+_FILLER = {"and", "art", "arts", "artwork", "artworks", "artistic", "original", "originals", "painting", "paintings",
+           "painted", "scene", "scenes", "scenic", "nature", "oil", "oils", "work", "works", "inspired", "themed",
+           "the", "of", "with"}
 
 _LIST = '<ol class="cl-static-search-results">'
 _RESULT = re.compile(r'<li class="cl-static-search-result"[^>]*>(.*?)</li>', re.S)
@@ -227,6 +235,9 @@ def sweep(ctx, queries=QUERIES):
     Items carry "body" for classification; it is not published.
     """
     by_id, ok, failed, opened, elsewhere, layout, blocked = {}, 0, 0, 0, 0, False, None
+    # the tells an opened page had, kept by id: a stored listing is judged again from its 220-character
+    # snippet, which can miss the tells that made it a maybe (words from the ad, nothing private)
+    noted = ctx.notes(NAME).setdefault("tells", {})
     for words, kind in queries:
         try:
             page = ctx.fetch(search_url(words))
@@ -252,9 +263,12 @@ def sweep(ctx, queries=QUERIES):
             continue
         stored = ctx.old.get(item["id"])
         if stored is not None:
-            item["body"] = stored.get("snippet", "")
+            item["body"] = " ".join(part for part in (stored.get("snippet", ""), noted.get(item["id"], "")) if part)
+            for key in ("image_url", "photos"):  # the search list has no photos for unpriced ads
+                if stored.get(key) and not item.get(key):
+                    item[key] = stored[key]
             continue
-        if blocked or classify(item["title"], "", item["query_kind"])["group"] == "junk":
+        if blocked or not worth_opening(item["title"], item["query_kind"]):
             continue
         try:
             detail = parse_listing(ctx.fetch(item["url"]))
@@ -265,15 +279,24 @@ def sweep(ctx, queries=QUERIES):
             continue
         opened += 1
         _apply(item, detail)
+        found_tells = tells(item["body"])
+        if found_tells:
+            noted[item["id"]] = ", ".join(found_tells)
         if not _in_florida(item):
             del by_id[item["id"]]
             elsewhere += 1
     items = list(by_id.values())
     for item in items:
         item.setdefault("state", "fl")  # a Florida search; places with no state are taken as Florida
+    if ok == len(queries) and not blocked:
+        # keep the notes to ads still up, judged only on a day every search was read: a blocked or
+        # failed search says nothing about which ads came down
+        for key in [key for key in noted if key not in by_id]:
+            del noted[key]
     collapsed = collapse(items)
-    stats = {"read": len(items), "dupes": len(items) - len(collapsed), "pages_ok": ok, "pages_failed": failed,
-             "opened": opened, "elsewhere": elsewhere}
+    folded = fold_series(collapsed, keep=set(ctx.old))
+    stats = {"read": len(items), "dupes": len(items) - len(folded), "pages_ok": ok, "pages_failed": failed,
+             "opened": opened, "elsewhere": elsewhere, "series_folded": len(collapsed) - len(folded)}
     if blocked and not ok:
         stats.update(state="blocked", note=blocked)
     elif layout and not ok:
@@ -282,7 +305,7 @@ def sweep(ctx, queries=QUERIES):
         stats["state"] = "online"
     else:
         stats["state"] = "failed"
-    return collapsed, stats
+    return folded, stats
 
 
 def collapse(items):
@@ -298,3 +321,45 @@ def collapse(items):
         else:
             kept[key] = item
     return list(kept.values())
+
+
+def _template(title):
+    """A title's template: its words less the filler a series swaps around, as a set."""
+    words = set(re.sub(r"[^a-z0-9]+", " ", (title or "").lower()).split())
+    return frozenset(words - _FILLER)
+
+
+def fold_series(items, keep=()):
+    """Fold a cross-posted series into its first ad, flagged "multi-region".
+
+    A series is SERIES_MIN or more ads with no price and no photo whose titles share one template
+    ("Florida Landscape and Wildlife Scene Art", "Florida Wildlife and Landscape Themed Paintings", ...).
+    A bare ad whose template is part of a series' ("Original Florida Paintings") joins it too: in the
+    2026-12-08 sweep that folds 26 of the 27 ads of one series. Ads with a price or a photo, and ads whose
+    title names an artist or the Highwaymen, are never folded. Ids in keep (listings already stored) are
+    never folded either, so the store does not mark them gone; the first of them stands for its series.
+    Returns the items left, in their order.
+    """
+    bare = []
+    for item in items:
+        title = item.get("title") or ""
+        key = _template(title)
+        if (key and not item.get("price") and not item.get("image_url") and not item.get("photos")
+                and not (mentions_highwaymen(title) or match_artist(title))):
+            bare.append((item, key))
+    counts = {}
+    for _, key in bare:
+        counts[key] = counts.get(key, 0) + 1
+    anchors = sorted((key for key, count in counts.items() if count >= SERIES_MIN), key=len, reverse=True)
+    series = {}
+    for item, key in bare:
+        home = next((anchor for anchor in anchors if key <= anchor), None)
+        if home is not None:
+            series.setdefault(home, []).append(item)
+    gone = set()
+    for members in series.values():
+        first = next((member for member in members if member.get("id") in keep), members[0])
+        if len(members) > 1:
+            first["flags"] = sorted(set(first.get("flags") or []) | {"multi-region"})
+        gone.update(id(member) for member in members if member is not first and member.get("id") not in keep)
+    return [item for item in items if id(item) not in gone]

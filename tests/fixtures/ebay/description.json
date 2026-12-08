@@ -1,0 +1,141 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=%28highwaymen%2C%20highwayman%29&filter=searchInDescription%3Atrue&limit=200&offset=0",
+ "total": 3,
+ "limit": 200,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|256000000010|0",
+   "legacyItemId": "256000000010",
+   "title": "Vintage Florida Landscape Oil Painting Sunset River",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000010%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000010/s-l225.jpg"
+   },
+   "price": {
+    "value": "350.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000010",
+   "itemLocation": {
+    "postalCode": "329**",
+    "country": "US",
+    "city": "VERO BEACH"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T16:00:00.000Z",
+   "itemCreationDate": "2026-12-07T16:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Original oil on Upson board by Harold Newton, one of the Florida Highwaymen. Signed lower left."
+  },
+  {
+   "itemId": "v1|256000000011|0",
+   "legacyItemId": "256000000011",
+   "title": "Vintage Florida Landscape Oil Painting Framed",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000011%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000011/s-l225.jpg"
+   },
+   "price": {
+    "value": "95.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000011",
+   "itemLocation": {
+    "postalCode": "334**",
+    "country": "US",
+    "city": "BOCA RATON"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-07T12:00:00.000Z",
+   "itemCreationDate": "2026-12-07T12:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Framed. 18 x 24."
+  },
+  {
+   "itemId": "v1|256000000012|0",
+   "legacyItemId": "256000000012",
+   "title": "Mid Century Brass Table Lamp",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000012%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000012/s-l225.jpg"
+   },
+   "price": {
+    "value": "40.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000012",
+   "itemLocation": {
+    "postalCode": "331**",
+    "country": "US",
+    "city": "MIAMI"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-06T12:00:00.000Z",
+   "itemCreationDate": "2026-12-06T12:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Brass, rewired, works."
+  }
+ ]
+}

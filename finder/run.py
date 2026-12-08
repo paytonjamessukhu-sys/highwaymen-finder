@@ -14,7 +14,7 @@ from .classify import classify
 from .fetch import Fetcher
 from .sources import Context, chairish, craigslist, dealers, ebay, events, floridahighwaymen
 from .store import merge
-from .value import estimate
+from .value import all_values, live_bid, value_of
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
 # richest first: when two lanes report the same listing, the first one's details win
@@ -23,9 +23,18 @@ PUBLIC_FIELDS = ("id", "source", "url", "title", "artist", "group", "flags", "pr
                  "region", "image_url", "snippet", "seller", "first_seen", "last_seen", "status", "gone_on",
                  "auction_ends", "current_bid", "estimate_low", "estimate_high", "state", "lat", "lon", "geo",
                  "posted", "updated", "event_date",
-                 "lanes", "photos", "postal_code", "pin_accuracy")
+                 "lanes", "photos", "postal_code", "pin_accuracy",
+                 "value", "deal", "bids", "original_price", "relist_of", "buying")
 HISTORY_DAYS = 14
 QUIET_AFTER = 3  # a lane that usually finds this many items and finds none today is "quiet"
+# deal rules (finder/value.py says where the typical price comes from)
+UNDER_MARKET = 0.75     # price at or under 75% of what the artist usually sells for
+BARGAIN = 0.5           # at or under half
+UNDERBID = 0.5          # an auction ending within UNDERBID_HOURS whose current bid is at or under half
+UNDERBID_HOURS = 24
+LONG_LISTED_DAYS = 30   # a fixed-price or best-offer listing up this long: the seller may take an offer
+# flags this job works out afresh every day (the store keeps flags from earlier days, so stale ones must go)
+DEAL_FLAGS = {"under_market", "bargain", "underbid", "long_listed"}
 
 
 def _load(name, default):
@@ -119,8 +128,79 @@ def started_on(old, old_status):
     return started
 
 
-def run(today=None, env=os.environ, fetch=None, lanes=None):
+def _when(stamp):
+    """An ISO time ('2026-12-12T20:00:00.000Z') as an aware UTC datetime, or None."""
+    try:
+        moment = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=datetime.timezone.utc)
+
+
+def is_auction(listing):
+    buying = listing.get("buying")
+    return "auction" in buying if buying else bool(listing.get("auction_ends"))
+
+
+def eligible(listing):
+    """Only confirmed, named originals are ever valued or flagged as deals."""
+    artist, flags = listing.get("artist"), listing.get("flags") or []
+    return (listing.get("group") == "confirmed" and bool(artist) and "unknown" not in artist
+            and "print" not in flags and "event" not in flags)
+
+
+def appraise(listings, today, now, seed=None):
+    """Give each confirmed, named original its "value" and (against real sales only) its "deal", and
+    work out the flags under_market, bargain, underbid, long_listed and markdown. Changes listings in place."""
+    known, values = list(listings), {}
+    for listing in known:
+        listing.pop("value", None)
+        listing.pop("deal", None)
+        flags = set(listing.get("flags") or []) - DEAL_FLAGS
+        listing["flags"] = sorted(flags)
+        if not eligible(listing):
+            continue
+        if listing["artist"] not in values:
+            values[listing["artist"]] = value_of(listing["artist"], known, seed)
+        value = values[listing["artist"]]
+        if value:
+            listing["value"] = {key: value[key] for key in ("typical", "basis", "n", "source")}
+        live, auction, price = listing.get("status") == "live", is_auction(listing), listing.get("price")
+        sales = value and value["basis"] == "sales" and value["typical"] > 0
+        if sales and price and not auction:  # a live auction's bid is not its price yet: see underbid
+            listing["deal"] = round(price / value["typical"], 2)
+            if live and listing["deal"] <= UNDER_MARKET:
+                flags.add("under_market")
+            if live and listing["deal"] <= BARGAIN:
+                flags.add("bargain")
+        ends, bid = _when(listing.get("auction_ends")), live_bid(listing)
+        if (sales and live and auction and ends and bid is not None
+                and datetime.timedelta(0) < ends - now <= datetime.timedelta(hours=UNDERBID_HOURS)
+                and bid <= UNDERBID * value["typical"]):
+            flags.add("underbid")
+        if listing.get("original_price") is not None:
+            if price and listing["original_price"] > price:
+                flags.add("markdown")
+            else:
+                flags.discard("markdown")
+        buying = listing.get("buying") or []
+        fixed = ("fixed" in buying or "best_offer" in buying) if buying else not auction
+        try:
+            age = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(listing.get("posted") or "")).days
+        except ValueError:
+            age = -1
+        if live and fixed and not auction and age >= LONG_LISTED_DAYS:
+            flags.add("long_listed")
+        listing["flags"] = sorted(flags)
+
+
+def _hot(listing):
+    return bool({"bargain", "underbid"} & set(listing.get("flags") or []))
+
+
+def run(today=None, env=os.environ, fetch=None, lanes=None, now=None):
     today = today or datetime.date.today().isoformat()
+    now = now or datetime.datetime.now(datetime.timezone.utc)
     DATA.mkdir(parents=True, exist_ok=True)
     old = {item["id"]: item for item in _load("listings.json", {"listings": []})["listings"]}
     old_status = _load("status.json", {})
@@ -144,18 +224,31 @@ def run(today=None, env=os.environ, fetch=None, lanes=None):
         if item["id"] not in old and all(started.get(lane) == today for lane in item["lanes"]):
             item["flags"] = sorted(set(item["flags"]) | {"backlog"})
     merged = merge(old, kept, today, confirming)
-    for listing in merged.values():
+    for key, listing in merged.items():
         place(listing)
-    # live first, confirmed first, today's news first, Florida first, then dearest first
+        # a lane that reports markdowns (it says how the item is sold) and no longer reports one: the
+        # seller took the markdown off, so yesterday's original price must not linger
+        if key in raw and "buying" in raw[key] and "original_price" not in raw[key]:
+            listing.pop("original_price", None)
+            if "markdown" not in (raw[key].get("flags") or []):
+                listing["flags"] = [flag for flag in listing.get("flags") or [] if flag != "markdown"]
+    appraise(merged.values(), today, now)
+    # live first, confirmed first, today's news first, bargains and underbid auctions first,
+    # Florida first, then dearest first
     listings = sorted(merged.values(), key=lambda item: (
         item["status"] != "live", item.get("group") != "confirmed",
         item.get("first_seen", "") != today or "backlog" in item.get("flags", []),
-        item.get("state") != "fl", -(item.get("price") or item.get("estimate_low") or 0)))
-    values = {}
-    for artist in {item.get("artist") for item in listings if item.get("artist")}:
-        value = estimate(artist, listings)
-        if value:
-            values[artist] = value
+        not _hot(item), item.get("state") != "fl", -(item.get("price") or item.get("estimate_low") or 0)))
+    values = all_values(listings)
+    # what changed on each listing today, so the briefing and email speak of news, not of standing facts
+    changed = {}
+    for item in listings:
+        before = old.get(item["id"]) or {}
+        fresh = set(item.get("flags") or []) - set(before.get("flags") or [])
+        if before.get("status") == "gone" and item["status"] == "live":
+            fresh.add("relisted")
+        if fresh:
+            changed[item["id"]] = fresh
 
     live = [item for item in listings if item["status"] == "live"]
     confirmed = [item for item in live if item["group"] == "confirmed"]
@@ -172,13 +265,17 @@ def run(today=None, env=os.environ, fetch=None, lanes=None):
                    "kept": len(kept), "dupes": dupes,
                    "confirmed": len(confirmed), "named": sum(1 for item in confirmed if item.get("artist")),
                    "maybe": len(live) - len(confirmed), "new_today": len(new_today)},
-        "daily": daily, "values": values, "briefing": briefing(listings, sources, today, first_day),
+        "daily": daily, "values": values, "briefing": briefing(listings, sources, today, first_day, changed),
         "sellers": seller_records(listings, marks),
     }
     public = [{key: item[key] for key in PUBLIC_FIELDS if key in item} for item in listings]
     (DATA / "listings.json").write_text(json.dumps({"updated": today, "listings": public}, indent=1) + "\n")
     (DATA / "status.json").write_text(json.dumps(status, indent=1) + "\n")
-    status["emailed"] = notify.send_if_new(new_today, status["briefing"], env)
+    # deals worth an email even on a day with nothing new: any underbid auction (they end within a day)
+    # and a bargain that became one today
+    deals = [item for item in confirmed if "underbid" in item.get("flags", [])
+             or "bargain" in changed.get(item["id"], ())]
+    status["emailed"] = notify.send_if_new(new_today, status["briefing"], env, deals=deals)
     return status
 
 

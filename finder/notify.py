@@ -1,4 +1,5 @@
-"""The morning email. Sent only for new named-artist originals, and only when credentials are set.
+"""The morning email. Sent for new named-artist originals, or for a deal (an underbid auction ending
+soon, or a bargain) even on a day with nothing new, and only when credentials are set.
 
 NOT YET SENT FOR REAL: needs GMAIL_USER, GMAIL_APP_PASSWORD and DAD_EMAIL.
 """
@@ -12,14 +13,24 @@ def worth_emailing(new_listings):
             and "unknown" not in item["artist"]]
 
 
-def build(listings, briefing_lines, sender, to, site_url=""):
-    message = EmailMessage()
+def subject(listings, deals=()):
     count = len(listings)
-    message["Subject"] = f"{count} new Highwaymen painting{'s' if count != 1 else ''} in Florida"
+    if count:
+        return f"{count} new Highwaymen painting{'s' if count != 1 else ''} in Florida"
+    bids = sum(1 for item in deals if "underbid" in (item.get("flags") or []))
+    if bids:
+        return f"Highwaymen auction{'s' if bids != 1 else ''} ending soon with low bids"
+    return f"Highwaymen painting{'s' if len(deals) != 1 else ''} priced well under the usual"
+
+
+def build(listings, briefing_lines, sender, to, site_url="", deals=()):
+    message = EmailMessage()
+    message["Subject"] = subject(listings, deals)
     message["From"], message["To"] = sender, to
     plain = [" ".join(briefing_lines), ""]
     rows = []
-    for item in listings:
+    shown = {item["id"] for item in listings}
+    for item in list(listings) + [item for item in deals if item["id"] not in shown]:
         price = f"${item['price']:,}" if item.get("price") else "price not listed"
         plain.append(f"{item['artist']} - {item['title']} - {price} - {item.get('town', '')}\n{item['url']}\n")
         picture = f'<img src="{html.escape(item["image_url"])}" width="320" alt=""><br>' if item.get("image_url") else ""
@@ -33,15 +44,16 @@ def build(listings, briefing_lines, sender, to, site_url=""):
     return message
 
 
-def send_if_new(new_listings, briefing_lines, env, smtp=smtplib.SMTP_SSL):
-    """Returns "sent", "nothing new", or "no credentials"."""
-    listings = worth_emailing(new_listings)
-    if not listings:
+def send_if_new(new_listings, briefing_lines, env, smtp=smtplib.SMTP_SSL, deals=()):
+    """deals: listings worth an email on their own (finder/run.py passes underbid auctions and
+    listings that became bargains today). Returns "sent", "nothing new", or "no credentials"."""
+    listings, deals = worth_emailing(new_listings), worth_emailing(deals)
+    if not (listings or deals):
         return "nothing new"
     user, password, to = env.get("GMAIL_USER"), env.get("GMAIL_APP_PASSWORD"), env.get("DAD_EMAIL")
     if not (user and password and to):
         return "no credentials"
-    message = build(listings, briefing_lines, user, to, env.get("SITE_URL", ""))
+    message = build(listings, briefing_lines, user, to, env.get("SITE_URL", ""), deals)
     with smtp("smtp.gmail.com", 465, timeout=30) as server:
         server.login(user, password)
         server.send_message(message)

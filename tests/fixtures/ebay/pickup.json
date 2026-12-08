@@ -1,0 +1,168 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=%28landscape%2C%20seascape%2C%20florida%2C%20highwaymen%2C%20highwayman%29&filter=deliveryOptions%3A%7BSELLER_ARRANGED_LOCAL_PICKUP%7D&limit=200&offset=0",
+ "total": 3,
+ "limit": 200,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|256000000030|0",
+   "legacyItemId": "256000000030",
+   "title": "Large Florida Landscape Painting on Board Indian River",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000030%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000030/s-l225.jpg"
+   },
+   "price": {
+    "value": "75.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000030",
+   "itemLocation": {
+    "postalCode": "349**",
+    "country": "US",
+    "city": "PORT SAINT LUCIE"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-09-01T12:00:00.000Z",
+   "itemCreationDate": "2026-09-01T12:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Local pickup only.",
+   "pickupOptions": [
+    {
+     "pickupLocationType": "ARRANGED_LOCATION"
+    }
+   ],
+   "distanceFromPickupLocation": {
+    "value": "9",
+    "unitOfMeasure": "mi"
+   }
+  },
+  {
+   "itemId": "v1|256000000031|0",
+   "legacyItemId": "256000000031",
+   "title": "Highwaymen Style Palm Tree Painting Decor",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000031%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000031/s-l225.jpg"
+   },
+   "price": {
+    "value": "30.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000031",
+   "itemLocation": {
+    "postalCode": "349**",
+    "country": "US",
+    "city": "FORT PIERCE"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-01T12:00:00.000Z",
+   "itemCreationDate": "2026-12-01T12:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "New: Wall decor.",
+   "pickupOptions": [
+    {
+     "pickupLocationType": "ARRANGED_LOCATION"
+    }
+   ],
+   "distanceFromPickupLocation": {
+    "value": "3",
+    "unitOfMeasure": "mi"
+   }
+  },
+  {
+   "itemId": "v1|256000000032|0",
+   "legacyItemId": "256000000032",
+   "title": "Seascape Canvas Print Wall Art Set of 3",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000032%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000032/s-l225.jpg"
+   },
+   "price": {
+    "value": "35.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000032",
+   "itemLocation": {
+    "postalCode": "329**",
+    "country": "US",
+    "city": "SEBASTIAN"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-01T12:00:00.000Z",
+   "itemCreationDate": "2026-12-01T12:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "New.",
+   "pickupOptions": [
+    {
+     "pickupLocationType": "ARRANGED_LOCATION"
+    }
+   ],
+   "distanceFromPickupLocation": {
+    "value": "30",
+    "unitOfMeasure": "mi"
+   }
+  }
+ ]
+}

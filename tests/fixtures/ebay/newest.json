@@ -1,0 +1,158 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=%28highwaymen%2C%20highwayman%29&limit=200&offset=0",
+ "total": 3,
+ "limit": 200,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|256000000001|0",
+   "legacyItemId": "256000000001",
+   "title": "Harold Newton Florida Highwaymen Original Oil Painting Royal Poinciana",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000001%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000001/s-l225.jpg"
+   },
+   "price": {
+    "value": "4800.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000001",
+   "itemLocation": {
+    "postalCode": "329**",
+    "country": "US",
+    "city": "MELBOURNE"
+   },
+   "seller": {
+    "username": "verogallery",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-10-20T14:02:11.000Z",
+   "itemCreationDate": "2026-10-20T14:02:11.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Oil on Upson board, 24 x 36, signed lower right. Framed.",
+   "marketingPrice": {
+    "originalPrice": {
+     "value": "6400.00",
+     "currency": "USD"
+    },
+    "discountPercentage": "25",
+    "discountAmount": {
+     "value": "1600.00",
+     "currency": "USD"
+    },
+    "priceTreatment": "MARKDOWN"
+   }
+  },
+  {
+   "itemId": "v1|256000000002|0",
+   "legacyItemId": "256000000002",
+   "title": "Florida Highwaymen James Gibson Backcountry Sunset Oil",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000002%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000002/s-l225.jpg"
+   },
+   "price": {
+    "value": "150.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000002",
+   "itemLocation": {
+    "postalCode": "349**",
+    "country": "US",
+    "city": "FORT PIERCE"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-02T20:00:00.000Z",
+   "itemCreationDate": "2026-12-02T20:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US",
+   "shortDescription": "Used: Oil on board, 16 x 20.",
+   "currentBidPrice": {
+    "value": "810.00",
+    "currency": "USD"
+   },
+   "bidCount": 14,
+   "itemEndDate": "2026-12-09T15:00:00.000Z"
+  },
+  {
+   "itemId": "v1|256000000003|0",
+   "legacyItemId": "256000000003",
+   "title": "Highwaymen Al Black Seascape",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C256000000003%7C0",
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/synthetic256000000003/s-l225.jpg"
+   },
+   "price": {
+    "value": "900.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/256000000003",
+   "itemLocation": {
+    "postalCode": "100**",
+    "country": "US",
+    "city": "NEW YORK"
+   },
+   "seller": {
+    "username": "somecollector",
+    "feedbackPercentage": "99.7",
+    "feedbackScore": 1520,
+    "sellerAccountType": "INDIVIDUAL"
+   },
+   "condition": "Used",
+   "conditionId": "3000",
+   "categories": [
+    {
+     "categoryId": "551",
+     "categoryName": "Paintings"
+    }
+   ],
+   "leafCategoryIds": [
+    "551"
+   ],
+   "itemOriginDate": "2026-12-05T09:00:00.000Z",
+   "itemCreationDate": "2026-12-05T09:00:00.000Z",
+   "adultOnly": false,
+   "listingMarketplaceId": "EBAY_US"
+  }
+ ]
+}
