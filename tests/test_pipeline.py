@@ -36,6 +36,7 @@ def test_listing_page_is_parsed():
     assert detail["image_url"] == "https://images.craigslist.org/01515_gDeZ6T2QO6J_0CI0t2_600x450.jpg"
     assert detail["town"] == "Jensen Beach" and detail["price"] == 1900
     assert detail["body"].startswith("Original Highwaymen Al Black") and "Oil on Masonite" in detail["body"]
+    assert (detail["lat"], detail["lon"], detail["accuracy"]) == (27.315669, -80.225662, 10)
 
 
 def test_sweep_survives_a_failing_region_and_opens_only_new_promising_pages():
@@ -90,6 +91,16 @@ def test_sweep_numbers_add_up(tmp_path, monkeypatch):
     c = status["counts"]
     assert c["dupes"] > 0  # every opened page is the same ad, so they fold into one
     assert c["read"] == c["tossed"] + c["kept"] + c["dupes"]
+    import json
+    listings = json.loads((tmp_path / "listings.json").read_text())["listings"]
+    assert listings and all(item["geo"] in ("pin", "town", "zip", "area", "region") for item in listings)
+    assert all(24 < item["lat"] < 31.5 and -88 < item["lon"] < -79.5 for item in listings)
+
+
+def test_stored_coordinates_survive_a_day_without_them():
+    day1 = merge({}, [dict(_listing(), lat=27.316, lon=-80.226, geo="pin")], "2026-12-08", {"craigslist"})
+    day2 = merge(day1, [_listing()], "2026-12-09", {"craigslist"})
+    assert (day2["craigslist:1"]["lat"], day2["craigslist:1"]["geo"]) == (27.316, "pin")
 
 
 def test_muted_seller_is_tossed():

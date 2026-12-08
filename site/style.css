@@ -73,10 +73,6 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 }
 .lanes { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
 .lanes .off { color: var(--accent); }
-.map { width: 100%; flex: 1; min-height: 150px; }
-.map path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 10; }
-.map circle { fill: var(--accent); }
-.map .ping { fill: none; stroke: var(--accent); stroke-width: 2; animation: ping 2s ease-out infinite; }
 .sieve { display: grid; grid-template-columns: repeat(8, 11px); gap: 5px; }
 .sieve i { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
 .sieve i.out { background: none; border: 2px solid var(--dim); }
@@ -131,19 +127,54 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 .maptile { display: flex; flex-direction: column; gap: 14px; }
 .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
 .maptile h2, .listings > h2 { margin: 0; font-weight: 700; }
-.map-body { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; }
-.map-frame { position: relative; flex: 3 1 300px; max-width: 640px; min-width: 0; padding-right: 22px; }
-.map-frame .map { display: block; width: 100%; height: auto; min-height: 0; overflow: visible; }
+.map-body { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: stretch; }
+.map-frame { position: relative; flex: 3 1 300px; max-width: 700px; min-width: 0; display: flex; flex-direction: column; }
+.map {
+  position: relative; flex: 1; min-height: clamp(360px, 56vh, 580px); border-radius: 12px; overflow: hidden; background: #0c0a0a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
+}
+.map.flat { height: auto; background: none; box-shadow: none; overflow: visible; }
 .map-beam {
-  position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent);
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); z-index: 2;
   box-shadow: 0 0 14px 4px rgba(255, 90, 54, .55); animation: beam 4.5s ease-in-out infinite alternate; pointer-events: none;
 }
-.map .spot { cursor: pointer; }
-.map .spot circle.core { fill: var(--accent); stroke: #120d0c; stroke-width: 2; }
-.map .spot.on circle.core { fill: var(--ink); }
-.map .spot circle.hit { fill: transparent; pointer-events: all; }
-.map .spot text { fill: #120d0c; font: 900 16px 'Doto', ui-monospace, monospace; pointer-events: none; }
-.map .spot circle.halo { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center;
+/* pins: a 44px tap area around a dot sized by how many paintings it holds */
+.pin {
+  width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; color: #120d0c;
+}
+.pin-dot {
+  width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; background: var(--accent);
+  border: 2px solid #120d0c; font: 900 15px 'Doto', ui-monospace, monospace; line-height: 1;
+  box-shadow: 0 0 18px rgba(255, 90, 54, .55); animation: pin-drop .55s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.pin.fresh::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%; border: 2px solid var(--accent); animation: halo 2s ease-out infinite; pointer-events: none;
+}
+.pin.approx .pin-dot { background: rgba(255, 90, 54, .22); border: 2px dashed var(--accent); color: var(--ink); box-shadow: none; }
+.pin.on .pin-dot { background: var(--ink); box-shadow: 0 0 22px rgba(239, 233, 226, .6); }
+.pin:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; border-radius: 50%; }
+/* MapLibre's own controls, in the page's colours */
+.maplibregl-ctrl-group { background: #242226 !important; border: 2px dotted var(--dim); box-shadow: none !important; border-radius: 12px !important; }
+.maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; }
+.maplibregl-ctrl-group button + button { border-top: 1px solid #3a3537 !important; }
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(.92); }
+.maplibregl-ctrl-attrib.maplibregl-attrib-empty { display: none; }
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  background: rgba(12, 10, 10, .78); color: var(--muted); font: 12px/1.4 ui-sans-serif, system-ui, sans-serif; border-radius: 8px 0 0 0;
+}
+.maplibregl-ctrl-attrib a { color: var(--muted); }
+.maplibregl-cooperative-gesture-screen { background: rgba(12, 10, 10, .8); color: var(--ink); font: 900 18px 'Doto', ui-monospace, monospace; letter-spacing: .06em; }
+/* fallback drawing, when the browser can't draw the real map */
+.map-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map-svg path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 10; }
+.map-svg .spot { cursor: pointer; }
+.map-svg .spot circle.hit { fill: transparent; pointer-events: all; }
+.map-svg .spot circle.core { fill: var(--accent); stroke: #120d0c; stroke-width: 2; }
+.map-svg .spot.on circle.core { fill: var(--ink); }
+.map-svg .spot text { fill: #120d0c; font: 900 16px 'Doto', ui-monospace, monospace; pointer-events: none; }
+.map-svg .spot circle.halo { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center;
   animation: halo 2s ease-out infinite; pointer-events: none; }
 .side { flex: 2 1 300px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -186,6 +217,7 @@ h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 900; line-height
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes wave { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
 @keyframes blink { 50% { opacity: .2; } }
+@keyframes pin-drop { from { opacity: 0; transform: translateY(-26px) scale(.6); } to { opacity: 1; transform: none; } }
 @keyframes halo { from { transform: scale(1); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
 @keyframes tick { to { transform: translateX(-50%); } }
 @keyframes sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }

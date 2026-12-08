@@ -1,40 +1,12 @@
 /* Highwaymen Finder: reads data/status.json and data/listings.json and draws the page.
    Layout: a ticker across the top of the map, a small grid of numbers beside the map, then the listings.
+   The map itself is in map.js; every listing arrives with lat/lon from the daily job (finder/geo.py).
    Listing text comes from other websites, so it is only ever set as text, never as HTML. */
 (function () {
   'use strict';
 
-  var FLORIDA = 'M10 12 L140 12 L145 29 L280 37 L290 26 L317 29 L320 52 L325 75 L340 116 L362 160 L360 180 L371 206 L375 218 L380 232 L388 261 L384 315 L370 348 L345 352 L335 351 L300 296 L290 273 L275 249 L262 226 L252 209 L248 186 L255 133 L238 122 L210 87 L180 67 L140 93 L120 90 L105 64 L65 48 L25 52 L10 52Z';
-  // [longitude, latitude] of towns, plus the Craigslist regions' home towns (used when a listing gives no town)
-  var PLACES = {
-    'jensen beach': [-80.23, 27.25], 'stuart': [-80.25, 27.2], 'port saint lucie': [-80.35, 27.29], 'hobe sound': [-80.14, 27.06],
-    'fort pierce': [-80.33, 27.45], 'vero beach': [-80.4, 27.64], 'sebastian': [-80.47, 27.82], 'palm bay': [-80.59, 28.03],
-    'melbourne': [-80.6, 28.08], 'cocoa': [-80.74, 28.39], 'titusville': [-80.81, 28.61], 'new smyrna beach': [-80.93, 29.03],
-    'daytona beach': [-81.02, 29.21], 'ormond beach': [-81.06, 29.29], 'palm coast': [-81.21, 29.58], 'st augustine': [-81.31, 29.9],
-    'jacksonville': [-81.66, 30.33], 'orlando': [-81.38, 28.54], 'winter park': [-81.34, 28.6], 'mount dora': [-81.64, 28.8],
-    'deland': [-81.3, 29.03], 'sanford': [-81.27, 28.8], 'ocala': [-82.14, 29.19], 'gainesville': [-82.32, 29.65],
-    'lake city': [-82.64, 30.19], 'tampa': [-82.46, 27.95], 'st petersburg': [-82.64, 27.77], 'clearwater': [-82.8, 27.97],
-    'lakeland': [-81.95, 28.04], 'sarasota': [-82.53, 27.34], 'bradenton': [-82.57, 27.5], 'fort myers': [-81.87, 26.64],
-    'cape coral': [-81.95, 26.56], 'naples': [-81.79, 26.14], 'okeechobee': [-80.83, 27.24], 'jupiter': [-80.09, 26.93],
-    'west palm beach': [-80.05, 26.71], 'lake worth': [-80.07, 26.62], 'boynton beach': [-80.07, 26.53], 'delray beach': [-80.07, 26.46],
-    'boca raton': [-80.1, 26.37], 'fort lauderdale': [-80.14, 26.12], 'hollywood': [-80.15, 26.01], 'miami': [-80.19, 25.76],
-    'homestead': [-80.48, 25.47], 'key west': [-81.78, 24.56], 'tallahassee': [-84.28, 30.44], 'panama city': [-85.66, 30.16],
-    'pensacola': [-87.22, 30.42], 'fort walton beach': [-86.62, 30.42]
-  };
-  var ALIASES = {
-    'port st lucie': 'port saint lucie', 'psl': 'port saint lucie', 'saint augustine': 'st augustine', 'st augustine beach': 'st augustine',
-    'saint petersburg': 'st petersburg', 'st pete': 'st petersburg', 'daytona': 'daytona beach', 'ft pierce': 'fort pierce',
-    'ft lauderdale': 'fort lauderdale', 'ft myers': 'fort myers', 'ormond': 'ormond beach', 'vero': 'vero beach'
-  };
-  var REGIONS = {
-    miami: 'miami', treasure: 'fort pierce', orlando: 'orlando', tampa: 'tampa', jacksonville: 'jacksonville', daytona: 'daytona beach',
-    spacecoast: 'melbourne', fortmyers: 'fort myers', sarasota: 'sarasota', gainesville: 'gainesville', ocala: 'ocala',
-    tallahassee: 'tallahassee', pensacola: 'pensacola', lakeland: 'lakeland', keys: 'key west', staugustine: 'st augustine',
-    panamacity: 'panama city', okaloosa: 'fort walton beach', lakecity: 'lake city', cfl: 'okeechobee'
-  };
   var SOURCES = { craigslist: 'CRAIGSLIST', ebay: 'EBAY' };
   var STATES = { online: '', needs_key: ': NEEDS KEY', failed: ': DOWN TODAY' };
-  var CLUSTER = 20;   // towns closer than this on the map share one dot
   var STALE_HOURS = 30; // the sweep runs every morning, so older than this means it missed a day
   var ALL = '*';      // the key of the ALL OF FLORIDA button
 
@@ -48,11 +20,6 @@
     (kids || []).forEach(function (kid) { if (kid) node.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid); });
     return node;
   }
-  function svg(tag, attrs) {
-    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
-    return node;
-  }
   function money(amount) { return amount ? '$' + Number(amount).toLocaleString('en-US') : 'ASK'; }
   function safeUrl(url) { return /^(https:\/\/|img\/\d+\.jpg$)/.test(url || '') ? url : null; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -60,22 +27,17 @@
   function isEvent(item) { return (item.flags || []).indexOf('event') >= 0; }
   function byKey(selector, key) { return document.querySelector(selector + '="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]'); }
 
-  /* Which place a listing is in: its own town if we know where that is, else its Craigslist region's town, else ''. */
-  function placeOf(item) {
-    var town = norm(item.town);
-    town = ALIASES[town] || town;
-    if (PLACES[town]) return town;
-    var region = REGIONS[item.region] || '';
-    return PLACES[region] ? region : '';
-  }
+  /* The town a listing is in, as a key for grouping ('' when it names none), and as words to show. */
+  function townOf(item) { return norm(item.town); }
   function placeName(key) { return key ? key.toUpperCase() : 'TOWN NOT GIVEN'; }
-  function onMap(key) { var p = PLACES[key]; return [(p[0] + 87.8) * 50, (31.2 - p[1]) * 58]; }
+  function hasSpot(item) { return typeof item.lat === 'number' && typeof item.lon === 'number'; }
 
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem('dads-list') || '{}') || {}; } catch (e) { saved = {}; }
   function keep() { try { localStorage.setItem('dads-list', JSON.stringify(saved)); } catch (e) { /* private browsing */ } }
 
-  var state = { status: null, listings: [], towns: [], age: null, wired: false };
+  // pick: the paintings chosen on the map or in the town list, {ids, label}, or null for all of them
+  var state = { status: null, listings: [], pick: null, age: null, wired: false, map: null };
   var count = 0;
 
   /* How old the sweep is, so a missed morning never passes for today's news. */
@@ -107,7 +69,7 @@
       .sort(function (a, b) { return (b.price || 0) - (a.price || 0); })
       .forEach(function (i) {
         var what = isEvent(i) ? 'AUCTION OR SALE' : (i.artist || 'UNNAMED ARTIST').toUpperCase();
-        var where = i.town || (placeOf(i) ? placeName(placeOf(i)) : '');
+        var where = i.town || '';
         items.push({ text: (age.stale ? 'NEW ' + age.short : 'NEW') + ': ' + what + (i.price ? ' ' + money(i.price) : '') +
           (where ? ' · ' + where.toUpperCase() : ''), hot: true });
       });
@@ -190,71 +152,45 @@
     ]));
   }
 
-  /* ---------- map ---------- */
-  function sameTowns(keys) {
-    return keys.length === state.towns.length && keys.every(function (key) { return state.towns.indexOf(key) >= 0; });
-  }
-  function pickTowns(keys) {
-    state.towns = sameTowns(keys) ? [] : keys.slice();
+  /* ---------- map and town list ---------- */
+  function picked() { return state.pick ? state.pick.ids : []; }
+  function pick(ids, label) {
+    var now = picked();
+    var same = now.length === ids.length && ids.every(function (id) { return now.indexOf(id) >= 0; });
+    state.pick = same ? null : { ids: ids.slice(), label: label };
     draw();
+    state.map.focus(state.pick ? state.pick.ids : null);
   }
-  function townButton(key, label, n, fresh) {
-    var pressed = key === ALL ? !state.towns.length : state.towns.indexOf(key) >= 0;
+  function showAll() { state.pick = null; draw(); state.map.focus(null); }
+  function townButton(key, label, items, fresh) {
+    var ids = items.map(function (i) { return i.id; });
+    var pressed = key === ALL ? !state.pick : ids.some(function (id) { return picked().indexOf(id) >= 0; });
     var button = el('button', { class: 'town', type: 'button', 'data-key': key, 'aria-pressed': pressed ? 'true' : 'false' }, [
       el('span', {}, [label, fresh ? el('span', { 'aria-hidden': 'true', text: ' ●' }) : null, fresh ? el('span', { class: 'sr', text: ', new' }) : null]),
-      el('b', { text: String(n) })]);
-    button.addEventListener('click', function () { if (key === ALL) { state.towns = []; draw(); } else pickTowns([key]); });
+      el('b', { text: String(items.length) })]);
+    button.addEventListener('click', function () { if (key === ALL) showAll(); else pick(ids, placeName(key)); });
     return button;
   }
   function drawMap(pool) {
+    var today = state.status.today;
+    state.map.draw(pool.filter(hasSpot).map(function (item) {
+      return { id: item.id, lat: item.lat, lon: item.lon, town: item.town ? item.town.toUpperCase() : '',
+        fresh: item.first_seen === today && item.status === 'live', approx: item.geo === 'region' || item.geo === 'area' };
+    }), picked());
+
     var byTown = {};
     pool.forEach(function (item) {
-      var key = placeOf(item);
-      byTown[key] = byTown[key] || { key: key, n: 0, fresh: false };
-      byTown[key].n += 1;
-      if (item.first_seen === state.status.today && item.status === 'live') byTown[key].fresh = true;
+      var key = townOf(item);
+      byTown[key] = byTown[key] || { key: key, items: [], fresh: false };
+      byTown[key].items.push(item);
+      if (item.first_seen === today && item.status === 'live') byTown[key].fresh = true;
     });
     var towns = Object.keys(byTown).map(function (key) { return byTown[key]; })
-      .sort(function (a, b) { return b.n - a.n || (a.key < b.key ? -1 : 1); });
-
-    // one dot per cluster of nearby towns
-    var clusters = [];
-    towns.forEach(function (town) {
-      if (!town.key) return;
-      var p = onMap(town.key), home = null;
-      for (var i = 0; i < clusters.length; i++) {
-        if (Math.hypot(clusters[i].x - p[0], clusters[i].y - p[1]) < CLUSTER) { home = clusters[i]; break; }
-      }
-      if (home) { home.keys.push(town.key); home.n += town.n; home.fresh = home.fresh || town.fresh; }
-      else clusters.push({ x: p[0], y: p[1], keys: [town.key], n: town.n, fresh: town.fresh });
-    });
-    // every dot gets a tap area at least 44px across, whatever size the map is drawn at
-    var width = document.getElementById('map').getBoundingClientRect().width || 318;
-    var reach = 22 * 400 / width;
-    var spots = document.getElementById('spots');
-    spots.textContent = '';
-    // biggest first, so the small dots sit on top and stay easy to hit
-    clusters.forEach(function (cluster) {
-      var r = 11 + Math.min(cluster.n, 6) * 1.5;
-      var on = cluster.keys.some(function (key) { return state.towns.indexOf(key) >= 0; });
-      var g = svg('g', { class: 'spot' + (on ? ' on' : ''), 'aria-hidden': 'true' });
-      g.appendChild(svg('circle', { cx: cluster.x, cy: cluster.y, r: Math.max(r, reach), class: 'hit' }));
-      if (cluster.fresh) g.appendChild(svg('circle', { cx: cluster.x, cy: cluster.y, r: r, class: 'halo' }));
-      g.appendChild(svg('circle', { cx: cluster.x, cy: cluster.y, r: r, class: 'core' }));
-      var label = svg('text', { x: cluster.x, y: cluster.y + 5.5, 'text-anchor': 'middle' });
-      label.textContent = String(cluster.n);
-      g.appendChild(label);
-      var name = svg('title', {});
-      name.textContent = cluster.keys.map(placeName).join(' + ');
-      g.appendChild(name);
-      g.addEventListener('click', function () { pickTowns(cluster.keys); });
-      spots.appendChild(g);
-    });
-
+      .sort(function (a, b) { return b.items.length - a.items.length || (a.key < b.key ? -1 : 1); });
     var list = document.getElementById('towns');
     list.textContent = '';
-    list.appendChild(townButton(ALL, 'ALL OF FLORIDA', pool.length, false));
-    towns.forEach(function (town) { list.appendChild(townButton(town.key, placeName(town.key), town.n, town.fresh)); });
+    list.appendChild(townButton(ALL, 'ALL OF FLORIDA', pool, false));
+    towns.forEach(function (town) { list.appendChild(townButton(town.key, placeName(town.key), town.items, town.fresh)); });
   }
 
   /* ---------- listings ---------- */
@@ -290,7 +226,7 @@
       el('div', { class: 'row' }, [
         el('div', {}, [el('div', { class: 'mid', text: event && !item.price ? 'SEE AD' : money(item.price) }),
           value ? el('div', { class: 'lab', text: 'TYPICAL ' + money(value.value) + ' · ' + value.n + ' SEEN' }) : null]),
-        el('div', { class: 'lab', text: (item.town || placeName(placeOf(item))).toUpperCase() })
+        el('div', { class: 'lab', text: item.town ? item.town.toUpperCase() : 'TOWN NOT GIVEN' })
       ])
     ]);
 
@@ -340,27 +276,25 @@
       if (show === 'originals' && (item.flags || []).indexOf('print') >= 0) return false;
       return true;
     });
-    // a town choice that no longer has anything in it is dropped
-    var present = {};
-    pool.forEach(function (item) { present[placeOf(item)] = 1; });
-    state.towns = state.towns.filter(function (key) { return present[key]; });
+    // a pick that no longer has anything in it is dropped
+    if (state.pick && !pool.some(function (item) { return picked().indexOf(item.id) >= 0; })) state.pick = null;
 
     drawMap(pool);
-    var shown = pool.filter(function (item) { return !state.towns.length || state.towns.indexOf(placeOf(item)) >= 0; });
+    var shown = pool.filter(function (item) { return !state.pick || picked().indexOf(item.id) >= 0; });
 
     var hint = document.getElementById('map-hint');
     hint.textContent = '';
     if (!pool.length) hint.textContent = 'NOTHING TO MAP';
-    else if (state.towns.length) hint.appendChild(el('a', { class: 'linkish', href: '#list-title', text: shown.length + ' SHOWING BELOW ↓' }));
-    else hint.textContent = 'TAP A DOT OR A TOWN';
+    else if (state.pick) hint.appendChild(el('a', { class: 'linkish', href: '#list-title', text: shown.length + ' SHOWING BELOW ↓' }));
+    else hint.textContent = 'TAP A PIN OR A TOWN';
 
     var note = document.getElementById('list-note');
     note.textContent = '';
     note.appendChild(document.createTextNode(shown.length + ' SHOWING' +
-      (state.towns.length ? ' · IN ' + state.towns.map(placeName).join(' + ') + ' ' : '')));
-    if (state.towns.length) {
+      (state.pick ? ' · IN ' + state.pick.label + ' ' : '')));
+    if (state.pick) {
       var clear = el('button', { class: 'linkish', type: 'button', text: 'SHOW ALL FLORIDA' });
-      clear.addEventListener('click', function () { state.towns = []; draw(); });
+      clear.addEventListener('click', showAll);
       note.appendChild(clear);
     }
 
@@ -397,7 +331,11 @@
     document.getElementById('swept').textContent = age.stale
       ? 'Last sweep ' + stamp + ' · ' + age.days + ' day' + (age.days === 1 ? '' : 's') + ' old' : 'Swept ' + stamp;
     document.getElementById('briefing').textContent = (status.briefing || []).join(' ');
-    document.getElementById('florida').setAttribute('d', FLORIDA);
+    if (!state.map) {
+      state.map = window.HWMap(document.getElementById('map-frame'), function (ids, towns) {
+        pick(ids, towns.length ? towns.join(' + ') : 'THE PICKED SPOT');
+      });
+    }
     document.getElementById('filters').hidden = false;
     drawTicker(status, state.listings);
     drawMinis(status, state.listings.filter(function (i) { return i.status === 'live'; }));
@@ -424,7 +362,6 @@
     var run = document.getElementById('ticker-run');
     run.textContent = '';
     run.appendChild(el('span', { class: 'tick-item', text: neverRan ? 'WAITING FOR THE FIRST SWEEP' : 'COULD NOT LOAD THE SWEEP' }));
-    document.getElementById('florida').setAttribute('d', FLORIDA);
     document.getElementById('map-hint').textContent = 'NOTHING TO MAP';
     document.getElementById('filters').hidden = true;
     var grid = document.getElementById('grid');

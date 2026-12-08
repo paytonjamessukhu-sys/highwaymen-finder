@@ -8,7 +8,7 @@ import os
 import pathlib
 import urllib.request
 
-from . import notify
+from . import geo, notify
 from .briefing import briefing
 from .classify import classify
 from .sources import craigslist, ebay
@@ -19,7 +19,7 @@ DATA = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
 USER_AGENT = "highwaymen-finder/1.0 (personal art search, one visit a day)"
 PUBLIC_FIELDS = ("id", "source", "url", "title", "artist", "group", "flags", "price", "price_history", "town",
                  "region", "image_url", "snippet", "seller", "first_seen", "last_seen", "status", "gone_on",
-                 "auction_ends", "current_bid")
+                 "auction_ends", "current_bid", "state", "lat", "lon", "geo")
 
 
 def fetch(url):
@@ -72,6 +72,8 @@ def run(today=None, env=os.environ, fetch=fetch, pause=1.5):
     kept, tossed = sort_finds(raw, set(marks.get("muted", [])))
     ok = {name for name, info in sources.items() if info["state"] == "online"}
     merged = merge(old, kept, today, ok)
+    for listing in merged.values():
+        place(listing)
     listings = sorted(merged.values(), key=lambda item: (item["status"] != "live", item.get("group") != "confirmed",
                                                          item.get("first_seen", "") != today, -(item.get("price") or 0)))
     values = {}
@@ -101,6 +103,20 @@ def run(today=None, env=os.environ, fetch=fetch, pause=1.5):
     (DATA / "status.json").write_text(json.dumps(status, indent=1) + "\n")
     status["emailed"] = notify.send_if_new(new_today, status["briefing"], env)
     return status
+
+
+def place(listing):
+    """Give a listing map coordinates if it has none yet (see finder/geo.py for the order of preference)."""
+    if listing.get("geo") in geo.PRECISION:
+        return
+    home = craigslist.REGION_HOME.get(listing.get("region") or "")
+    spot = geo.locate(listing, state=listing.get("state") or "fl", home=home)
+    for key in ("lat", "lon", "geo"):
+        listing.pop(key, None)
+    if spot:
+        listing.update(spot)
+        if not listing.get("town") and spot["geo"] == "pin":
+            listing["town"] = geo.nearest_town(spot["lat"], spot["lon"], listing.get("state") or "fl") or ""
 
 
 def seller_records(listings, marks):

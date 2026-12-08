@@ -22,7 +22,11 @@
    "snippet": "Highwaymen Original Sam Newton-Tangerine Treasure 24x48 $4,900 Just listed in Jensen Beach \ufeffDoor pickup Details Condition Used - like new Original Highwaymen Sam Newton Sofa Size Painting 24x48, framed to 27x51. Sam Newt",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 27.316,
+   "lon": -80.226,
+   "geo": "pin"
   },
   {
    "id": "craigslist:1Qr35CPLivUEwXZ8mGf1FW",
@@ -45,7 +49,11 @@
    "snippet": "I HAVE A JAMES GIBSON 24X 48 ON UPSON BOARD.NITE RIVER SCENE WITH GREAT DETAIL.ORIGINAL .FRAME CLEAN AND IN VERY GOOD CONDITION.RECENT AUCTION PRICES 6500 TO 8000.AS ALWAYS CASH ONLY AND GUARANTEED AUTHENTIC.4500 obo.",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 28.084,
+   "lon": -80.626,
+   "geo": "pin"
   },
   {
    "id": "craigslist:7vwbrHtRx2XnVk9iwc9XwS",
@@ -68,7 +76,11 @@
    "snippet": "Original Highwaymen R.A. McLendon Oil on Upson signed lower right Executed with brush and palette knife. 24x36 framed to 28x40. Price $3600 Authenticity Guaranteed! Shipping available for additional cost",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 27.316,
+   "lon": -80.226,
+   "geo": "pin"
   },
   {
    "id": "craigslist:4UVztrzSSRYCwScSiYhQKk",
@@ -91,7 +103,11 @@
    "snippet": "Beautiful Original Highwaymen Al Black Signed Board Size 24x36 Framed to 29x41 Oil on Masonite Comes with Photo of Al Black holding the painting, at the time it was purchased. Price $2500",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 27.316,
+   "lon": -80.226,
+   "geo": "pin"
   },
   {
    "id": "craigslist:s22ggA3YJmuUUm2tJfawt4",
@@ -114,7 +130,11 @@
    "snippet": "Original Highwaymen Al Black 24x30 Framed to 35x29 Oil on Masonite Signed Lower right $1900",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 27.316,
+   "lon": -80.226,
+   "geo": "pin"
   },
   {
    "id": "craigslist:esyXh8ErF6VQPzy5Gs1swv",
@@ -137,7 +157,11 @@
    "snippet": "Original vintage Rodney Demps Highwaymen painting. You don't see many portraits from the group of painters. Painted on board and in original frame. A great painting to add to your collection. 395.00",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 29.283,
+   "lon": -81.088,
+   "geo": "pin"
   },
   {
    "id": "craigslist:6RrQCS4itUx4CSSebuzmyr",
@@ -162,7 +186,11 @@
    "snippet": "Florida Highwayman Lithograph by Robert Butler entitled \u201cMallards in the Fakahatchee\u201d Lithograph Double-signed with signature in the print as well as being printed with pencil on the lower right corner Size: 31.25 inches",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 27.322,
+   "lon": -80.403,
+   "geo": "pin"
   },
   {
    "id": "craigslist:vrd4d7hsrSWt4neiYk1U8N",
@@ -176,13 +204,17 @@
    ],
    "price": null,
    "price_history": [],
-   "town": "",
+   "town": "Fort Pierce",
    "region": "treasure",
    "image_url": "https://images.craigslist.org/00c0c_60NgzFu58fY_0a20du_600x450.jpg",
    "snippet": "A large selection of original Highwaymen and Backus-related paintings for sale at auction on Saturday 9/26 at 1pm. Bidding will be available live at the Fort Pierce Yacht Club, as well as online at Liveauctioneers.com (s",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
-   "status": "live"
+   "status": "live",
+   "state": "fl",
+   "lat": 27.449,
+   "lon": -80.338,
+   "geo": "pin"
   }
  ]
 }

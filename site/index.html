@@ -7,6 +7,7 @@
 <title>Highwaymen Finder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,13 +27,10 @@
       <div class="ticker-run" id="ticker-run" aria-hidden="true"><span class="tick-item">SCANNING FLORIDA</span></div>
     </div>
     <div class="scan-track" aria-hidden="true"><div class="scan-lit"></div></div>
-    <div class="map-head"><h2 class="lab" id="map-title">MAP · WHERE THEY ARE</h2><span class="lab" id="map-hint">TAP A DOT OR A TOWN</span></div>
+    <div class="map-head"><h2 class="lab" id="map-title">MAP · WHERE THEY ARE</h2><span class="lab" id="map-hint">TAP A PIN OR A TOWN</span></div>
     <div class="map-body">
-      <div class="map-frame">
-        <svg class="map" id="map" viewBox="0 0 400 365" role="img" aria-label="Map of Florida with a dot for each town that has a painting for sale">
-          <path id="florida"></path>
-          <g id="spots"></g>
-        </svg>
+      <div class="map-frame" id="map-frame">
+        <div class="map" id="map" role="region" aria-label="Map of Florida with a pin for each painting for sale"></div>
         <div class="map-beam" aria-hidden="true"></div>
       </div>
       <div class="side">
@@ -69,6 +67,8 @@
 
   <footer class="foot">FOUND FOR DAD <span class="accent blink" aria-hidden="true">_</span></footer>
 </div>
-<script src="app.js"></script>
+<script src="vendor/maplibre-gl.js" defer></script>
+<script src="map.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

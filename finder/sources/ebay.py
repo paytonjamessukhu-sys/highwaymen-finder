@@ -43,6 +43,7 @@ def to_listing(summary, query_kind="direct"):
         "id": f"{NAME}:{summary.get('itemId')}", "source": NAME, "url": summary.get("itemWebUrl"),
         "title": summary.get("title") or "", "price": price if price and price > 1 else None,
         "town": location.get("city") or "", "region": "", "query_kind": query_kind,
+        "state": location.get("stateOrProvince") or "", "postal_code": location.get("postalCode") or "",
         "image_url": (summary.get("image") or {}).get("imageUrl"),
         "seller": (summary.get("seller") or {}).get("username"),
     }
