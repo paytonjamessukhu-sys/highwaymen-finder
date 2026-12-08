@@ -1,0 +1,37 @@
+{
+ "swept_at": "2026-12-08T18:46+00:00",
+ "today": "2026-12-08",
+ "sources": {
+  "craigslist": {
+   "state": "online",
+   "pages_ok": 60,
+   "pages_failed": 0,
+   "regions": 20,
+   "read": 58
+  },
+  "ebay": {
+   "state": "needs_key",
+   "read": 0
+  }
+ },
+ "counts": {
+  "read": 58,
+  "tossed": 45,
+  "confirmed": 8,
+  "named": 7,
+  "maybe": 0,
+  "new_today": 8
+ },
+ "daily": [
+  {
+   "date": "2026-12-08",
+   "new": 8
+  }
+ ],
+ "values": {},
+ "briefing": [
+  "8 new today: Sam Newton in Jensen Beach at $5,000; James Gibson in Melbourne at $4,500; Roy McLendon in Jensen Beach at $3,600, and 5 more.",
+  "eBay is waiting for its key."
+ ],
+ "sellers": {}
+}

@@ -7,6 +7,7 @@ _WANTED = re.compile(r"\b(buying|wanted|we buy|i buy|cash paid|cash for|looking 
 _STYLE = re.compile(r"\b(style|in the manner of|inspired|after)\b", re.I)
 _STYLE_NEAR = re.compile(r"high\s?way\s?m[ae]n[\s\-']{0,3}(style|inspired|type|like)|(style|manner) of", re.I)
 _PRINT = re.compile(r"\b(lithograph|litho|giclee|giclée|print|prints|poster|reproduction|repro|canvas transfer)\b", re.I)
+_PAINTING = re.compile(r"\b(painting|paintings|landscape|oil on|upson)\b", re.I)
 _NOT_ART = re.compile(r"\b(book|books|dvd|calendar|puzzle|magazine|t-?shirt|mug)\b", re.I)
 
 
@@ -33,7 +34,7 @@ def classify(title, body="", query_kind="direct"):
         return _result("confirmed", artist, flags, "names a Highwaymen artist")
     if mentions_highwaymen(title):
         return _result("confirmed", None, flags, "title says highwaymen, no artist named")
-    if mentions_highwaymen(text) or query_kind == "vague":
+    if mentions_highwaymen(text) or (query_kind == "vague" and _PAINTING.search(title) and not flags):
         return _result("maybe", None, flags, "only a loose match")
     return _result("junk", None, [], "no highwaymen mention")
 

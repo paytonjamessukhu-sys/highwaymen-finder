@@ -62,3 +62,7 @@ def test_vague_query_hit_is_a_maybe():
 
 def test_unrelated_listing_from_direct_query_is_junk():
     assert classify("ART MASTERPIECES")["group"] == "junk"
+
+
+def test_vague_hit_that_is_not_a_painting_is_junk():
+    assert classify("Woody Woodpecker signed animation cel;art prints;other mediums", query_kind="vague")["group"] == "junk"

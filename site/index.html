@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Highwaymen Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>HIGHWAYMEN</h1>
+      <div class="sub">FLORIDA FINDER</div>
+      <div class="swept"><span class="dot blink" aria-hidden="true"></span><span id="swept">Loading the morning sweep</span></div>
+    </div>
+    <p class="briefing" id="briefing"></p>
+  </header>
+
+  <form class="filters" id="filters" aria-label="Filter the paintings">
+    <label for="f-artist">ARTIST</label>
+    <select id="f-artist"><option value="">ALL ARTISTS</option></select>
+    <label for="f-price">PRICE</label>
+    <select id="f-price">
+      <option value="">ANY PRICE</option><option value="1000">UNDER $1,000</option><option value="3000">UNDER $3,000</option>
+      <option value="5000">UNDER $5,000</option><option value="10000">UNDER $10,000</option>
+    </select>
+    <label for="f-show">SHOW</label>
+    <select id="f-show">
+      <option value="all">EVERYTHING</option><option value="new">NEW TODAY</option><option value="saved">DAD'S LIST</option>
+      <option value="originals">NO PRINTS</option>
+    </select>
+  </form>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <footer class="foot">FOUND FOR DAD <span class="accent blink" aria-hidden="true">_</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
