@@ -241,7 +241,7 @@
     { label: 'Under $1,000', field: 'f-price', value: '1000', count: function (i) { return i.price && i.price < 1000; } },
     { label: 'Near Fort Pierce', field: 'f-where', value: 'near', count: nearFortPierce },
     { label: 'Harold Newton', field: 'f-artist', value: 'Harold Newton', count: function (i) { return i.artist === 'Harold Newton'; } },
-    { label: 'Dad\'s list', field: 'f-list', value: 'saved', count: function (i) { return !!saved[i.id]; }, all: true }
+    { label: 'Saved', field: 'f-list', value: 'saved', count: function (i) { return !!saved[i.id]; }, all: true }
   ];
   function drawChips() {
     var box = $('chips'), live = state.listings.filter(function (i) { return i.status === 'live'; });
@@ -395,13 +395,13 @@
     var on = !!saved[item.id];
     name = name || (isEvent(item) ? 'the sale on ' + day(item.event_date) : item.artist || 'this painting');
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', 'Save ' + name + ', ' + cost(item) + ', ' + cardPlace(item) + ', for Dad');
+    b.setAttribute('aria-label', 'Save ' + name + ', ' + cost(item) + ', ' + cardPlace(item) + ', for later');
     b.textContent = on ? '★' : '☆';
   }
   function toggleSave(item) {
     if (saved[item.id]) delete saved[item.id]; else saved[item.id] = 1;
     keep();
-    // on Dad's list the grid changes; elsewhere only the stars and the sheet's button do
+    // on the saved list the grid changes; elsewhere only the stars and the sheet's button do
     if ($('f-list').value === 'saved' && !$('sheet').open) draw();
     else {
       document.querySelectorAll('[data-save]').forEach(function (b) {
@@ -418,7 +418,7 @@
   function paintSheetSave(b, item) {
     var on = !!saved[item.id];
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = on ? '★ On Dad\'s list' : '☆ Save for Dad';
+    b.textContent = on ? '★ Saved' : '☆ Save for later';
   }
   function openSheet(item, from) {
     var sheet = $('sheet'), url = safeUrl(item.url), typical = typicalOf(item), deal = dealSentence(item), when = whenWords(item);
@@ -463,7 +463,7 @@
     sheet.addEventListener('close', function () {
       var id = opener && opener.getAttribute('data-open'), where = opener && opener.closest('#strip') ? '#strip' : '#grid';
       if ($('f-list').value === 'saved') draw();
-      // back to the card that opened it, in the same place; if it left Dad's list, to the list's heading
+      // back to the card that opened it, in the same place; if it left the saved list, to the list's heading
       var back = opener && document.body.contains(opener) ? opener : id && byKey(where + ' [data-open', id) || $('list-title');
       back.focus({ preventScroll: true });
     });
