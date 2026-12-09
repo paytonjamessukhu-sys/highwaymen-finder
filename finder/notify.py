@@ -8,6 +8,10 @@ import smtplib
 from email.message import EmailMessage
 
 
+DEAL_CAVEAT = ("Deals compare the price with what the artist's paintings usually sell for at auction. That isn't a value "
+               "for the painting itself: size, subject, condition and whether it's genuine all change what it's worth.")
+
+
 def worth_emailing(new_listings):
     return [item for item in new_listings if item.get("artist") and "print" not in item.get("flags", [])
             and "unknown" not in item["artist"]]
@@ -36,6 +40,9 @@ def build(listings, briefing_lines, sender, to, site_url="", deals=()):
         picture = f'<img src="{html.escape(item["image_url"])}" width="320" alt=""><br>' if item.get("image_url") else ""
         rows.append(f'<p>{picture}<b>{html.escape(item["artist"])}</b>, {html.escape(item["title"])}<br>'
                     f'{price}, {html.escape(item.get("town", ""))}<br><a href="{html.escape(item["url"])}">Open the listing</a></p>')
+    if deals:
+        plain.append(DEAL_CAVEAT + "\n")
+        rows.append(f"<p><small>{html.escape(DEAL_CAVEAT)}</small></p>")
     if site_url:
         plain.append(f"Everything for sale: {site_url}")
         rows.append(f'<p><a href="{html.escape(site_url)}">See everything for sale</a></p>')

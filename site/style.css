@@ -83,6 +83,8 @@ h2 { font: 900 22px/1.1 var(--display); letter-spacing: .02em; }
 }
 .empty { font-size: 17px; color: var(--muted); background: var(--tile); border: 1px solid var(--edge); border-radius: 14px; padding: 16px 18px; }
 .deals .empty { margin: 0; }
+.deals-caveat { font-size: 15px; line-height: 1.4; color: var(--muted); max-width: 70ch; margin-top: -4px; }
+.caveat { font-size: 15px; line-height: 1.4; color: var(--muted); border-left: 2px solid var(--edge); padding-left: 10px; }
 
 /* ---------- quick filters, kept in view while scrolling ---------- */
 .chipbar {

@@ -70,6 +70,11 @@ Each listing is then marked:
 - **marked down**, **relisted** (the same painting back under a new listing), **listed a long time** (30 days or more: worth an offer)
 
 The page has a BEST DEALS view (underbid auctions first, then the biggest gap), and the morning email leads with them.
+
+**This is not a valuation of the painting.** The typical price is one figure per artist. Size, subject, surface,
+condition and whether the painting is genuine are not counted, and they can move a painting's worth several times
+over. A deal flag means "cheap for this artist, worth a close look". The page says so under the deals strip, in each
+painting's details and in "About this sweep", and the morning email says so whenever it lists a deal.
 A deal is a reason to look, not proof: size, condition and whether it's genuine still decide the price.
 
 ## The hourly check

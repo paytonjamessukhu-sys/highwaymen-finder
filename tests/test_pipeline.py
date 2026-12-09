@@ -340,3 +340,15 @@ def test_a_listing_back_from_gone_is_told_in_the_briefing(tmp_path, monkeypatch)
     assert "The Sam Newton in Stuart that came down earlier is back up for sale at $5,000." in status["briefing"]
     status = _deal_run(tmp_path, monkeypatch, "2026-12-11", lane)
     assert not any("back up" in line for line in status["briefing"])
+
+
+def test_email_with_deals_says_a_deal_is_not_a_valuation():
+    deal = dict(_listing(), id="ebay:9", flags=["under_market"], deal=0.4)
+    message = notify.build([], ["1 deal."], "finder@example.com", "dad@example.com", deals=[deal])
+    plain = message.get_body(("plain",)).get_content()
+    page = message.get_body(("html",)).get_content()
+    assert "isn't a value for the painting itself" in plain
+    assert "a value for the painting itself" in page
+    # no deals, no caveat
+    quiet = notify.build([_listing()], ["1 new."], "finder@example.com", "dad@example.com")
+    assert "value for the painting" not in quiet.get_body(("plain",)).get_content()

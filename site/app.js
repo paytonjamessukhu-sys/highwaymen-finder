@@ -205,6 +205,7 @@
     strip.textContent = '';
     $('deals-title').textContent = state.age.stale ? 'Best deals from ' + state.age.short : 'Best deals today';
     $('deals-note').textContent = deals.length ? 'Swipe for more' : '';
+    $('deals-caveat').hidden = !deals.length;
     if (!deals.length) {
       strip.appendChild(el('p', { class: 'empty', text: 'No deals in this sweep. ' + live.length + ' paintings are for sale below.' }));
       return;
@@ -305,6 +306,9 @@
         el('span', { text: SOURCES[name] || name }), el('span', { class: 'src-state', text: STATES[st] || String(st) })]));
     });
     box.appendChild(list);
+    box.appendChild(el('p', { text: 'How deals are judged: each asking price is compared with what that artist\'s paintings usually sell ' +
+      'for at auction (Revere Auctions and The Highwaymen Collector). 75% of that or less is a deal; half or less is a bargain. ' +
+      'It is one figure per artist, not a value for each painting: size, subject, condition and whether it\'s genuine are not counted.' }));
   }
 
   /* ---------- map and the row of towns under it ---------- */
@@ -427,7 +431,7 @@
     save.addEventListener('click', function () { toggleSave(item); });
     var facts = el('dl', { class: 'facts' });
     function fact(label, value) { if (value) { facts.appendChild(el('dt', { text: label })); facts.appendChild(el('dd', { text: value })); } }
-    fact('Usually', typical ? money(typical.amount) + (typical.asking ? ' asking, from ' + (typical.n || 'a few') + ' seen' : ' at auction') : '');
+    fact('Artist usually', typical ? money(typical.amount) + (typical.asking ? ' asking, from ' + (typical.n || 'a few') + ' seen' : ' at auction') : '');
     fact('Where', whereWords(item));
     fact('From', fromWords(item));
     fact('When', when);
@@ -442,6 +446,8 @@
         deal ? el('p', { class: 'sheet-deal', text: deal }) : null,
         t.length ? el('ul', { class: 'tags' }, t.map(function (x) { return el('li', { text: x }); })) : null,
         facts,
+        typical ? el('p', { class: 'caveat', text: 'That\'s what ' + (item.artist || 'this artist') + '\'s paintings usually sell for, not a value ' +
+          'for this one. Size, subject, condition and whether it\'s genuine all change what it\'s worth, so look closely before buying.' }) : null,
         el('div', { class: 'sheet-actions' }, [
           url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener noreferrer', text: sourceLink(item) }) : null,
           save])
