@@ -46,7 +46,9 @@
       return {
         'text-field': ['upcase', ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']]],
         'text-font': [TILES.font || 'Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, small, 12, big],
-        'text-letter-spacing': 0.14, 'text-max-width': 8
+        'text-letter-spacing': 0.14, 'text-max-width': 8,
+        // set just under the place, so a pin dropped on a town never hides its name
+        'text-anchor': 'top', 'text-offset': [0, 2.8]
       };
     }
     var labelPaint = { 'text-color': '#a39b95', 'text-halo-color': '#120e0d', 'text-halo-width': 1.4 };

@@ -290,43 +290,6 @@
     $('list-title').focus({ preventScroll: true });
   }
 
-  /* ---------- ticker across the top of the map: what's worth a look today ---------- */
-  function drawTicker(status, live) {
-    var age = state.age, items = [];
-    items.push(age.stale ? { text: 'LAST SWEEP ' + age.short.toUpperCase() + ', ' + age.days + ' DAY' + (age.days === 1 ? '' : 'S') + ' AGO', hot: true }
-      : { text: 'SWEEP COMPLETE' + (age.when ? ' ' + age.when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toUpperCase() : '') });
-    items.push({ text: live.filter(isNew).length + ' ' + newWord().toUpperCase(), hot: true });
-    items.push({ text: live.length + ' FOR SALE' });
-    bestDeals(live).slice(0, 6).forEach(function (i) {
-      items.push({ text: (i.artist || 'DEAL').toUpperCase() + ' ' + cost(i).toUpperCase() + (under(i) ? ' · ' + under(i) + '% UNDER' : ''), hot: true });
-    });
-    live.filter(function (i) { return i.group === 'confirmed' && isNew(i) && !isDeal(i); }).slice(0, 6).forEach(function (i) {
-      items.push({ text: 'NEW: ' + (isEvent(i) ? 'SALE DAY' : (i.artist || 'UNNAMED ARTIST').toUpperCase()) + (i.price ? ' ' + money(i.price) : '') +
-        (i.town ? ' · ' + i.town.toUpperCase() : '') });
-    });
-    live.forEach(function (i) {
-      var h = i.price_history || [];
-      if (h.length > 1 && h[h.length - 1].date === status.today && h[h.length - 1].price < h[h.length - 2].price) {
-        items.push({ text: 'PRICE DROP: ' + (i.artist || i.title).toUpperCase() + ' NOW ' + money(i.price), hot: true });
-      }
-    });
-    live.filter(isSoon).slice(0, 4).forEach(function (i) {
-      items.push({ text: (i.event_date ? 'SALE ' + day(i.event_date).toUpperCase() : endsWords(i.auction_ends).toUpperCase()) +
-        (i.town ? ' · ' + i.town.toUpperCase() : '') });
-    });
-    $('ticker-text').textContent = items.map(function (i) { return i.text; }).join('. ') + '.';
-    var run = $('ticker-run');
-    run.textContent = '';
-    // the items twice, so the loop has no gap
-    [0, 1].forEach(function () {
-      items.forEach(function (item) {
-        run.appendChild(el('span', { class: 'tick-item' + (item.hot ? ' accent' : ''), text: item.text }));
-        run.appendChild(el('span', { class: 'tick-sep', text: '◆' }));
-      });
-    });
-    run.style.animationDuration = Math.max(20, Math.round(run.scrollWidth / 2 / 55)) + 's';
-  }
-
   /* ---------- "About this sweep", in the footer: the sweep's own numbers and each source's health ---------- */
   function drawAbout(status) {
     var c = status.counts || {}, sources = status.sources || {}, box = $('about');
@@ -636,7 +599,6 @@
     $('today').hidden = false;
     drawToday(live);
     drawStrip(live);
-    drawTicker(status, live);
     drawAbout(status);
     var artists = {};
     state.listings.forEach(function (i) { if (i.artist) artists[i.artist] = 1; });
@@ -669,10 +631,6 @@
   /* No data: say why, and offer another try when it was the connection rather than a sweep that never ran. */
   function failed(neverRan) {
     $('swept').textContent = neverRan ? 'The morning sweep has not run yet' : 'Could not load the sweep';
-    $('ticker-text').textContent = neverRan ? 'Waiting for the first sweep.' : 'Could not load the sweep.';
-    var run = $('ticker-run');
-    run.textContent = '';
-    run.appendChild(el('span', { class: 'tick-item', text: neverRan ? 'WAITING FOR THE FIRST SWEEP' : 'COULD NOT LOAD THE SWEEP' }));
     $('map-hint').textContent = 'Nothing to map';
     $('chipbar').hidden = true;
     document.querySelector('.deals').hidden = true;
