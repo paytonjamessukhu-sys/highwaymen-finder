@@ -145,7 +145,7 @@ To send the finder something you found, set up the site's alert instead. Gmail's
 The alert formats have not been seen yet. Once real alerts arrive in the finder's inbox, the parsers in
 `finder/alert_formats.py` can be pinned to them (several link and photo shapes are still guesses).
 
-Hosting: point any static host (Cloudflare Pages or similar) at the `site` folder, no build step.
+Hosting: GitHub Pages, free for a public repository. `.github/workflows/pages.yml` publishes the `site` folder after every morning sweep and on any push that changes it. Turn it on once: Settings → Pages → Source: GitHub Actions. Any other static host (Cloudflare Pages or similar) works too: point it at `site`, no build step.
 
 ## Not yet proven
 
