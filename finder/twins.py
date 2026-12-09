@@ -1,9 +1,9 @@
-"""The same painting offered on two sites: dealers often list one piece on their own site and on eBay.
+"""The same painting offered on two sites, when the listings' own words say so.
 
 Two live listings are taken as one painting ("same_as") only when all of these hold:
 - both name the same artist, and neither is a print, a sale day or an unconfirmed find;
-- they are on different websites (a lane that reads several sites, like dealers, is told apart by host);
-- and either they show the very same photo, or their titles share the words that describe the painting
+- they are on different websites (each lane is one website, except dealers, told apart by host);
+- and either they link the very same image file (rare: two sites seldom share one), or their titles share the words that describe the painting
   itself (not the artist's name, the size, or words every listing uses like "original" or "Florida"):
   at least MIN_SHARED such words, at least MIN_OVERLAP of the shorter title's such words, and at least
   one of them not a subject the Highwaymen painted again and again (COMMON: poinciana, palm, river...);
@@ -12,6 +12,10 @@ Two live listings are taken as one painting ("same_as") only when all of these h
 This is deliberately strict: two different "Poinciana" paintings by one artist are common, so a shared
 subject word alone is never enough. The page says "may be the same painting" and shows both photos,
 so the person makes the call.
+
+Limits: a dealer title that gives only the artist and size ("H. Newton 24x30") has no words to match, and
+photos are compared by address only, not by what they show; comparing the pictures themselves would need
+an image library this stdlib-only finder does not carry. So many real cross-listings are not caught.
 """
 import re
 import urllib.parse
@@ -31,7 +35,7 @@ upson masonite stretched panel o b ob o/b frame framed unframed frameless coa ce
 florida fl highwaymen highwayman highway man men legend legendary famous african american black
 landscape scene beautiful lovely gorgeous stunning large small big medium jumbo huge mini unusual
 inches inch in x by new listing lot estate collection collector sale price reduced obo free shipping
-mr ms d deceased sketch study
+mr ms d deceased sketch study early late mid century circa period era member members
 """.split())
 # every artist's names and nicknames, and common misspellings: a name says who, not which painting
 NAMES = {word for display, firsts, surname in ARTISTS
@@ -42,8 +46,22 @@ royal poinciana tree palm river sunset sunrise beach ocean sea seascape surf wav
 moonlight backcountry everglade glade sky cloud bay inlet dune shore coast coastal water island cove
 morning evening dusk dawn night day tropical scene view oak live cypress pine sabal coconut boat bird
 heron egret wetland swamp creek indian banana lucie fort pierce vero
+red pink orange purple yellow blue green gold golden white back country fire firesky hibiscus moss lily
 """.split())
 NAMES |= {"chico", "issac", "rl", "castro", "hezikiah", "mcclendon", "mclendon", "jr", "sr"}
+
+
+def _stem(word):
+    """palms -> palm, skies -> sky, beaches -> beach; never cypress -> cypres."""
+    if word in COMMON or len(word) <= 4:
+        return word
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith(("ches", "shes", "sses", "xes")):
+        return word[:-2]
+    if word.endswith("s") and not word.endswith(("ss", "us")):
+        return word[:-1]
+    return word
 
 
 def _host(listing):
@@ -54,6 +72,9 @@ def _host(listing):
 
 
 def _site(listing):
+    source = listing.get("source")
+    if source and source != "dealers":  # one lane is one website (craigslist regions, www and regional hosts)
+        return source
     host = _host(listing).lower()
     return host[4:] if host.startswith("www.") else host
 
@@ -66,7 +87,7 @@ def words(listing):
     for word in re.findall(r"[a-z]+", title):
         if len(word) < 3 or word in GENERIC or word in name:
             continue
-        found.add(word[:-1] if word.endswith("s") and len(word) > 4 else word)  # palms -> palm
+        found.add(_stem(word))
     return found
 
 

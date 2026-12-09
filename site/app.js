@@ -8,7 +8,7 @@
 
   var SOURCES = { craigslist: 'Craigslist', ebay: 'eBay', floridahighwaymen: 'Highwaymen eBay list', chairish: 'Chairish',
     events: 'Events calendar', dealers: 'Dealer', alerts: 'Email alerts', liveauctioneers: 'LiveAuctioneers',
-    invaluable: 'Invaluable', hibid: 'HiBid', auctionzip: 'AuctionZip', proxibid: 'Proxibid', lotart: 'Lot-Art',
+    invaluable: 'Invaluable', hibid: 'HiBid', auctionzip: 'AuctionZip', proxibid: 'Proxibid', lotart: 'Lot-Art', 'lot-art': 'Lot-Art',
     '1stdibs': '1stDibs', artsy: 'Artsy', estatesales: 'EstateSales.net', bonanza: 'Bonanza', shopgoodwill: 'ShopGoodwill' };
   var STATES = { online: 'Read today', needs_key: 'Not set up yet', failed: 'Down today', blocked: 'Turned us away',
     layout_changed: 'Page changed, needs a fix', quiet: 'Unusually quiet', off: 'Off' };
@@ -38,6 +38,7 @@
   // new = first seen in today's sweep; a lane's first day ("backlog") was already for sale before we looked
   function isNew(item) { return item.status === 'live' && item.first_seen === state.status.today && !has(item, 'backlog'); }
   // still buyable: listed as live, and not an auction whose end time has passed since the sweep
+  function isAuction(item) { return !!(item.auction_ends || (item.buying || []).indexOf('auction') >= 0); }
   function isOpen(item) { return item.status === 'live' && !(item.auction_ends && new Date(item.auction_ends).getTime() < Date.now()); }
   function isDeal(item) { return isOpen(item) && (has(item, 'bargain') || has(item, 'under_market') || has(item, 'underbid')); }
   function inFlorida(item) { return item.state === 'fl'; }
@@ -126,12 +127,15 @@
     // sized: the figure is for paintings about this size, and artist is the figure for any size
     var sized = item.value && item.value.size && item.value.artist_typical;
     return { amount: typical, asking: value.basis === 'asking', n: value.n,
-      size: sized ? item.value.size : '', artist: sized ? item.value.artist_typical : 0 };
+      size: sized ? item.value.size : '', artist: sized ? item.value.artist_typical : 0,
+      // sized from every artist's size table, not the artist's own
+      general: !!(sized && item.value.size_basis !== 'artist') };
   }
-  // "a Harold Newton this size" or "Harold Newton", for sentences about the usual price
+  // "a Harold Newton this size", "an Al Black this size" or "Al Black", for sentences about the usual price
   function whoUsually(item, typical) {
     var who = item.artist || 'this artist';
-    return typical && typical.size ? 'a ' + who + ' this size' : who;
+    if (!(typical && typical.size) || !item.artist) return who;
+    return (/^[aeiou]/i.test(who) ? 'an ' : 'a ') + who + ' this size';
   }
   function sizeWords(item) { return item.size && item.size.label ? item.size.label.replace(' x ', ' × ') : ''; }
   function find(id) {
@@ -140,8 +144,8 @@
   }
   // the same painting on other sites, live, cheapest first
   function twinsOf(item) {
-    return (item.same_as || []).map(find).filter(function (x) { return x && x.status === 'live'; })
-      .sort(function (a, b) { return (a.price || Infinity) - (b.price || Infinity); });
+    return (item.same_as || []).map(find).filter(function (x) { return x && isOpen(x); })
+      .sort(function (a, b) { return isAuction(a) - isAuction(b) || (a.price || Infinity) - (b.price || Infinity); });
   }
   function siteOf(item) {
     if (item.source !== 'dealers') return sourceName(item);
@@ -152,6 +156,7 @@
   function twinTag(item) {
     var twin = twinsOf(item)[0];
     if (!twin) return '';
+    if (isAuction(twin) || isAuction(item)) return 'Also on ' + siteOf(twin) + (isAuction(twin) ? ' (auction)' : '');
     return (twin.price && item.price && twin.price < item.price ? 'Cheaper on ' : 'Also on ') + siteOf(twin);
   }
   // percent under what the artist usually sells for, as a whole number, or 0
@@ -166,6 +171,7 @@
     var typical = typicalOf(item);
     if (has(item, 'underbid') && typical) return 'Auction going cheap: bid ' + money(item.current_bid || 1) + ', ' +
       (typical.size ? 'this size usually ' : 'usually ') + money(typical.amount) + '.';
+    if (under(item) && typical && typical.general) return under(item) + '% under ' + item.artist + '\'s usual, scaled to this size (' + money(typical.amount) + ').';
     if (under(item) && typical) return under(item) + '% under what ' + whoUsually(item, typical) + ' usually sells for (' + money(typical.amount) + ').';
     return '';
   }
@@ -500,6 +506,9 @@
   }
   function caveatWords(item, typical) {
     var who = item.artist || 'this artist';
+    if (typical.size && typical.general) return 'That\'s ' + who + '\'s usual auction price, scaled by how paintings this size ' +
+      'sell across all the Highwaymen. It\'s not a value for this one: subject, condition and whether it\'s genuine still change ' +
+      'what it\'s worth, so look closely before buying.';
     if (typical.size) return 'That\'s what ' + who + '\'s paintings about this size usually sell for, not a value for this one. ' +
       'Subject, condition and whether it\'s genuine still change what it\'s worth, so look closely before buying.';
     return 'That\'s what ' + who + '\'s paintings usually sell for' + (typical.asking ? '' : ' at any size') + ', not a value for this one. ' +
@@ -516,12 +525,19 @@
   }
   function priceHistory(item) {
     if (isEvent(item)) return null;
-    var points = pricePoints(item), bid = item.auction_ends || (item.buying || []).indexOf('auction') >= 0;
+    var points = pricePoints(item), bid = isAuction(item);
     var box = el('section', { class: 'history', 'aria-labelledby': 'history-title' }, [
       el('h3', { id: 'history-title', class: 'history-title', text: bid ? 'Bid history' : 'Price history' })]);
     var notes = [];
     if (item.original_price && item.price && item.original_price > item.price)
       notes.push('The seller marked it down from ' + money(item.original_price) + '.');
+    var own = points.filter(function (p) { return !p.before; });
+    if (!own.length && points.length && item.relist_of) {  // put up again with no price of its own yet
+      var lastBefore = points[points.length - 1];
+      notes.unshift('Listed before at ' + money(lastBefore.price) + ' (' + day(lastBefore.date) + '). This listing gives no price.');
+      notes.forEach(function (n) { box.appendChild(el('p', { class: 'history-note', text: n })); });
+      return box;
+    }
     if (points.length < 2) {
       var first = points[0] || (item.first_seen && item.price ? { date: item.first_seen, price: item.price } : null);
       if (!first && !notes.length) return null;
@@ -549,6 +565,7 @@
     function svg(name, attrs) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
     var times = points.map(function (p) { return dateOf(p.date).getTime(); });
     var end = Math.max(times[times.length - 1], dateOf(item.last_seen || '') ? dateOf(item.last_seen).getTime() : 0);
+    if (end === times[0]) { times = times.map(function (t, i) { return t + i; }); end = times[times.length - 1]; }  // all one day
     var t0 = times[0], span = Math.max(end - t0, 1);
     var prices = points.map(function (p) { return p.price; });
     var lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices), pad = (hi - lo) * 0.15 || hi * 0.1;
@@ -576,7 +593,8 @@
       var label = svg('text', { x: i === 0 ? px : Math.max(px, x(end)) - 10, y: y(points[i].price) - 9, 'text-anchor': anchor, class: 'val' });
       label.textContent = money(points[i].price); root.appendChild(label);
       var when = svg('text', { x: i === 0 ? L : W - R, y: H - 2, 'text-anchor': anchor, class: 'when' });
-      when.textContent = i === 0 ? day(points[0].date) : (end > times[i] ? 'now' : day(points[i].date));
+      when.textContent = i === 0 ? day(points[0].date) : end > times[i]
+        ? (item.status === 'live' && !state.age.stale ? 'now' : day(item.last_seen)) : day(points[i].date);
       root.appendChild(when);
     });
     return root;
@@ -586,13 +604,17 @@
   function twinBox(item) {
     var twins = item.status === 'live' ? twinsOf(item) : [];
     if (!twins.length) return null;
+    var bySize = item.size && twins.every(function (t) { return t.size; });
+    var byPhoto = item.image_url && twins.every(function (t) { return t.image_url === item.image_url; });
     var box = el('section', { class: 'twins', 'aria-labelledby': 'twins-title' }, [
       el('h3', { id: 'twins-title', class: 'history-title', text: 'May be the same painting elsewhere' }),
-      el('p', { class: 'history-note', text: 'Same artist and matching words' + (item.size ? ' and size' : '') +
-        ' on another site. Compare the photos before deciding.' })]);
+      el('p', { class: 'history-note', text: 'Same artist and ' + (byPhoto ? 'the same photo' : 'matching words') +
+        (bySize ? ' and size' : '') + ' on another site. Compare the photos before deciding.' })]);
     twins.forEach(function (twin) {
-      var diff = twin.price && item.price ? twin.price - item.price : 0;
-      var diffWords = diff < 0 ? money(-diff) + ' less' : diff > 0 ? money(diff) + ' more' : twin.price && item.price ? 'same price' : '';
+      var fixed = !isAuction(twin) && !isAuction(item);  // a bid is not a price: never "less" or "more"
+      var diff = fixed && twin.price && item.price ? twin.price - item.price : 0;
+      var diffWords = diff < 0 ? money(-diff) + ' less' : diff > 0 ? money(diff) + ' more' : fixed && twin.price && item.price ? 'same price'
+        : isAuction(twin) ? 'auction' : '';
       var open = el('button', { type: 'button', class: 'twin', 'aria-label': 'Show ' + siteOf(twin) + ' listing, ' + cost(twin) + (diffWords ? ', ' + diffWords : '') }, [
         photo(twin, 'twin-photo'),
         el('span', { class: 'twin-body' }, [

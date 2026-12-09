@@ -3,7 +3,7 @@ from finder import twins
 
 
 def _l(key, url, title, artist="Al Black", price=1000, size=None, **extra):
-    item = dict({"id": key, "url": url, "title": title, "artist": artist, "price": price, "status": "live",
+    item = dict({"id": key, "url": url, "source": "dealers" if "ebay" not in url else "ebay", "title": title, "artist": artist, "price": price, "status": "live",
                  "group": "confirmed", "flags": []}, **extra)
     if size:
         item["size"] = {"w": size[0], "h": size[1]}
@@ -58,3 +58,21 @@ def test_gone_prints_and_unconfirmed_are_left_out_and_old_links_cleared():
                   _l("c", "https://c.com/1", "Al Black Twin Palms Hibiscus", flags=["print"]),
                   _l("d", "https://d.com/1", "Al Black Twin Palms Hibiscus", group="maybe"))
     assert got == {"a": None, "b": None, "c": None, "d": None}
+
+
+def test_colours_dates_and_recurring_subjects_alone_do_not_link():
+    got = _linked(_l("a", "https://a.com/1", "Al Black Early Pink Skies Cypress Swamp"),
+                  _l("b", "https://b.com/1", "Al Black Mid Century Pink Sky Cypress Marsh"))
+    assert got == {"a": None, "b": None}
+
+
+def test_plurals_match_singulars():
+    got = _linked(_l("a", "https://a.com/1", "Al Black Twin Palms Jupiter Skies"),
+                  _l("b", "https://b.com/1", "Al Black Twin Palm Jupiter Sky"))
+    assert got == {"a": ["b"], "b": ["a"]}
+
+
+def test_two_craigslist_regions_are_one_site():
+    a = _l("cl:1", "https://miami.craigslist.org/x/1.html", "Al Black Twin Palms Jupiter", source="craigslist")
+    b = _l("cl:2", "https://orlando.craigslist.org/x/2.html", "Al Black Twin Palms Jupiter", source="craigslist")
+    assert _linked(a, b) == {"cl:1": None, "cl:2": None}

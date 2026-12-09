@@ -40,7 +40,7 @@ THC_SOURCE = ("The Highwaymen Collector: 2025 average auction hammer price ${avg
 
 SIZE_ROWS = "size_surface_matrix_hammer"
 SIZE_SOURCE = ("sized by The Highwaymen Collector's 2025 averages for {who} paintings {bucket}: "
-               "{ratio:.2f} x the {who_short} average")
+               "{ratio:.2f} x {who_short} average")
 BUCKET_WORDS = {"S": "16x20 and under", "M": "between 16x20 and 24x36", "L": "24x36 and up"}
 
 _seed_cache = {}
@@ -88,9 +88,9 @@ def sized(value, artist, size, rows=None):
     if not found:
         return value
     ratio, who = found
-    short = "his" if who == artist else "overall"
+    short = "his overall" if who == artist else "the overall"
     return dict(value, typical=_round50(value["typical"] * ratio), artist_typical=value["typical"],
-                size=size["label"], bucket=size["bucket"],
+                size=size["label"], bucket=size["bucket"], size_basis="artist" if who == artist else "all",
                 source=value["source"] + "; " + SIZE_SOURCE.format(
                     who=who if who != artist else artist + "'s", bucket=BUCKET_WORDS[size["bucket"]],
                     ratio=ratio, who_short=short))

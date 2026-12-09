@@ -177,7 +177,7 @@ def appraise(listings, today, now, seed=None, size_rows=None):
         value = sized(values[listing["artist"]], listing["artist"], size, size_rows)
         if value:
             listing["value"] = {key: value[key] for key in ("typical", "basis", "n", "source", "artist_typical",
-                                                            "size", "bucket") if key in value}
+                                                            "size", "bucket", "size_basis") if key in value}
         live, auction, price = listing.get("status") == "live", is_auction(listing), listing.get("price")
         sales = value and value["basis"] == "sales" and value["typical"] > 0
         if sales and price and not auction:  # a live auction's bid is not its price yet: see underbid
