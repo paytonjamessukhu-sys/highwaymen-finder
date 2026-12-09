@@ -133,7 +133,7 @@
       if (event.id === 'dots' && !map.hasImage('dots')) { var d = dots(); map.addImage('dots', d.image, { pixelRatio: d.pixelRatio }); }
     });
 
-    var pins = [], picked = [], markers = {}, ready = false, firstDrop = true;
+    var pins = [], picked = [], markers = {}, ready = false, firstDrop = true, pending = null;
 
     function padding() {
       var w = box.clientWidth, h = box.clientHeight;
@@ -206,6 +206,15 @@
         paint(entry);
         next[key] = entry;
       });
+      // a pin that had keyboard focus and is about to be replaced hands focus to the new pin holding its paintings
+      var had = null;
+      Object.keys(markers).forEach(function (key) { if (!next[key] && markers[key].el === document.activeElement) had = markers[key].pins; });
+      if (had) {
+        var heir = Object.keys(next).map(function (k) { return next[k]; }).filter(function (e) {
+          return e.pins.some(function (p) { return had.some(function (q) { return q.id === p.id; }); });
+        })[0];
+        if (heir) heir.el.focus({ preventScroll: true });
+      }
       Object.keys(markers).forEach(function (key) { if (!next[key]) markers[key].marker.remove(); });
       markers = next;
       firstDrop = false;
@@ -213,7 +222,8 @@
 
     map.on('load', function () {
       loaded = true;
-      var start = function () { ready = true; regroup(); map.on('zoomend', regroup); };
+      // a town tapped while the opening shot was still flying is shown once it lands
+      var start = function () { ready = true; regroup(); map.on('zoomend', regroup); if (pending) { var ids = pending; pending = null; api.focus(ids); } };
       if (calm) { map.fitBounds(home(), { padding: padding(), maxZoom: 9, duration: 0 }); start(); return; }
       // the opening shot: from the whole state in to where the paintings are, then the pins drop in
       map.once('moveend', start);
@@ -222,7 +232,7 @@
     var resize = window.ResizeObserver ? new ResizeObserver(function () { map.resize(); regroup(); }) : null;
     if (resize) resize.observe(box);
 
-    return {
+    var api = {
       draw: function (list, pickedIds) {
         pins = list.slice().sort(function (a, b) { return a.lon - b.lon || a.lat - b.lat; });
         picked = pickedIds || [];
@@ -230,13 +240,14 @@
       },
       focus: function (ids) {
         var chosen = ids ? pins.filter(function (p) { return ids.indexOf(p.id) >= 0; }) : [];
-        if (!ready) return;
+        if (!ready) { pending = ids; return; }
         if (!chosen.length) { move(home(), 9, 1200); return; }
         var bounds = new maplibregl.LngLatBounds();
         chosen.forEach(function (p) { bounds.extend([p.lon, p.lat]); });
-        move(bounds, 11, 1400);
+        move(bounds, 10, 1400);
       }
     };
+    return api;
   }
 
   /* ---------- fallback: the hand-drawn outline ---------- */

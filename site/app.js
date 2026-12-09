@@ -37,7 +37,9 @@
   function isEvent(item) { return has(item, 'event'); }
   // new = first seen in today's sweep; a lane's first day ("backlog") was already for sale before we looked
   function isNew(item) { return item.status === 'live' && item.first_seen === state.status.today && !has(item, 'backlog'); }
-  function isDeal(item) { return item.status === 'live' && (has(item, 'bargain') || has(item, 'under_market') || has(item, 'underbid')); }
+  // still buyable: listed as live, and not an auction whose end time has passed since the sweep
+  function isOpen(item) { return item.status === 'live' && !(item.auction_ends && new Date(item.auction_ends).getTime() < Date.now()); }
+  function isDeal(item) { return isOpen(item) && (has(item, 'bargain') || has(item, 'under_market') || has(item, 'underbid')); }
   function inFlorida(item) { return item.state === 'fl'; }
   function hasSpot(item) { return typeof item.lat === 'number' && typeof item.lon === 'number'; }
   function sourceName(item) { return SOURCES[item.source] || String(item.source || ''); }
@@ -66,13 +68,15 @@
   }
   function nearFortPierce(item) { return hasSpot(item) && miles(item, FORT_PIERCE) <= FORT_PIERCE.miles; }
   // an auction ending within 2 days, or a sale day from today to a week out
+  // today on this phone's clock: a sale day already past is never "coming up", however old the sweep is
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function isSoon(item) {
     if (item.status !== 'live') return false;
     if (item.auction_ends) {
       var hours = (new Date(item.auction_ends).getTime() - Date.now()) / 36e5;
       return hours >= 0 && hours <= 48;
     }
-    var date = dateOf(item.event_date), today = dateOf(state.status.today);
+    var date = dateOf(item.event_date), today = dateOf(todayISO());
     if (!date || !today) return false;
     var days = Math.round((date - today) / 864e5);
     return days >= 0 && days <= SOON_DAYS;
@@ -115,6 +119,7 @@
       : isEvent(item) ? 'See ad' : money(null);
   }
   function typicalOf(item) {
+    if (isEvent(item)) return null;  // a sale day holds many paintings; one artist's usual price says nothing about it
     var value = item.value || (item.artist && state.status.values && state.status.values[item.artist]);
     var typical = value && (value.typical || value.value);
     return typical ? { amount: typical, asking: value.basis === 'asking', n: value.n } : null;
@@ -235,7 +240,7 @@
     { label: 'Under $1,000', field: 'f-price', value: '1000', count: function (i) { return i.price && i.price < 1000; } },
     { label: 'Near Fort Pierce', field: 'f-where', value: 'near', count: nearFortPierce },
     { label: 'Harold Newton', field: 'f-artist', value: 'Harold Newton', count: function (i) { return i.artist === 'Harold Newton'; } },
-    { label: 'Dad\'s list', field: 'f-show', value: 'saved', count: function (i) { return !!saved[i.id]; }, all: true }
+    { label: 'Dad\'s list', field: 'f-list', value: 'saved', count: function (i) { return !!saved[i.id]; }, all: true }
   ];
   function drawChips() {
     var box = $('chips'), live = state.listings.filter(function (i) { return i.status === 'live'; });
@@ -255,23 +260,35 @@
       box.appendChild(b);
     });
     var moreOn = filtersInUse() - CHIPS.filter(function (c) { return $(c.field).value === c.value; }).length;
-    $('more-btn').textContent = moreOn > 0 ? 'More filters (' + moreOn + ')' : 'More filters';
-    if (focusedChip) { var back = byKey('#chips [data-chip', focusedChip); if (back) back.focus(); }
+    $('more-btn').textContent = moreOn > 0 ? 'Filters (' + moreOn + ')' : 'Filters';
+    $('more-btn').setAttribute('aria-label', moreOn > 0 ? 'All filters, ' + moreOn + ' more in use' : 'All filters');
+    if (focusedChip) { var back = byKey('#chips [data-chip', focusedChip); if (back) back.focus({ preventScroll: true }); }
+    if (state.edges) state.edges();
   }
   function filtersInUse() {
-    return ['f-artist', 'f-price', 'f-where', 'f-when'].filter(function (id) { return $(id).value; }).length +
+    return ['f-artist', 'f-price', 'f-where', 'f-when', 'f-list'].filter(function (id) { return $(id).value; }).length +
       ($('f-show').value !== 'all' ? 1 : 0);
   }
   // set some fields, redraw, and frame the map on what is left; "only" clears the rest first
   function setFilters(values, only) {
-    if (only) ['f-artist', 'f-price', 'f-where', 'f-when'].forEach(function (id) { $(id).value = ''; });
+    if (only) ['f-artist', 'f-price', 'f-where', 'f-when', 'f-list'].forEach(function (id) { $(id).value = ''; });
     if (only) $('f-show').value = 'all';
     Object.keys(values).forEach(function (id) { $(id).value = values[id]; });
     state.limit = PAGE; state.pick = null;
     draw();
     state.map.focus(null);
+    if (!$('filters-sheet').open) reveal();
   }
-  function jump() { var h = $('list-title'); h.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); }
+  // after a filter changes far down the page, bring the count and "Clear filters" back under the sticky bar
+  function reveal() {
+    var head = document.querySelector('.listhead'), bar = $('chipbar').getBoundingClientRect().bottom;
+    if (head.getBoundingClientRect().top < bar) window.scrollTo({ top: window.scrollY + head.getBoundingClientRect().top - bar - 12 });
+  }
+  function jump() {
+    var head = document.querySelector('.listhead');
+    window.scrollTo({ top: window.scrollY + head.getBoundingClientRect().top - $('chipbar').offsetHeight - 12 });
+    $('list-title').focus({ preventScroll: true });
+  }
 
   /* ---------- ticker across the top of the map: what's worth a look today ---------- */
   function drawTicker(status, live) {
@@ -368,6 +385,8 @@
     row.textContent = '';
     row.appendChild(townChip(ALL, 'All', pool, false));
     towns.forEach(function (town) { row.appendChild(townChip(town.key, placeName(town.key), town.items, town.fresh)); });
+    var on = state.pick && row.querySelector('[aria-pressed="true"]');
+    if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
   }
 
   /* ---------- the grid: small cards, details on tap ---------- */
@@ -381,18 +400,22 @@
   function card(item) {
     var gone = item.status !== 'live', badge = badgeWords(item), fresh = isNew(item);
     var name = isEvent(item) ? 'Auction or sale' : item.artist || 'Artist not named';
+    var starName = isEvent(item) ? 'the sale on ' + day(item.event_date) : name;
     var pic = photo(item, 'card-photo');
     if (badge) pic.appendChild(el('span', { class: 'badge', text: badge }));
-    if (fresh) pic.appendChild(el('span', { class: 'badge new', text: 'New' }));
+    var newText = state.age.stale ? 'New ' + state.age.short : 'New';
+    if (fresh) pic.appendChild(el('span', { class: 'badge new', text: newText }));
     var open = el('button', { type: 'button', class: 'card-open', 'data-open': item.id, 'aria-haspopup': 'dialog' }, [
       pic,
       el('span', { class: 'card-artist', text: name }),
       el('span', { class: 'card-price', text: cost(item) }),
       el('span', { class: 'card-meta', text: gone ? 'Gone' : isEvent(item) && item.event_date ? 'Sale ' + day(item.event_date) + ' · ' + whereWords(item) : cardPlace(item) })
     ]);
-    open.setAttribute('aria-label', name + ', ' + cost(item) + (badge ? ', ' + badge : '') + (fresh ? ', new' : '') + ', ' + cardPlace(item) + '. Show details');
+    var when = isEvent(item) ? whenWords(item) : item.auction_ends ? endsWords(item.auction_ends) : '';
+    open.setAttribute('aria-label', name + ', ' + cost(item) + (badge ? ', ' + badge : '') + (fresh ? ', ' + newText.toLowerCase() : '') +
+      (gone ? ', gone' : '') + (when ? ', ' + when : '') + ', ' + cardPlace(item) + '. Show details');
     open.addEventListener('click', function () { openSheet(item, open); });
-    var node = el('article', { class: 'card' + (gone ? ' gone' : '') + (badge ? ' hot' : '') }, [open, star(item, name)]);
+    var node = el('article', { class: 'card' + (gone ? ' gone' : '') + (badge ? ' hot' : '') }, [open, star(item, starName)]);
     return node;
   }
   function star(item, name) {
@@ -403,15 +426,16 @@
   }
   function paintStar(b, item, name) {
     var on = !!saved[item.id];
+    name = name || (isEvent(item) ? 'the sale on ' + day(item.event_date) : item.artist || 'this painting');
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', 'Save ' + (name || item.artist || 'this painting') + ' ' + cost(item) + ' for Dad');
+    b.setAttribute('aria-label', 'Save ' + name + ', ' + cost(item) + ', ' + cardPlace(item) + ', for Dad');
     b.textContent = on ? '★' : '☆';
   }
   function toggleSave(item) {
     if (saved[item.id]) delete saved[item.id]; else saved[item.id] = 1;
     keep();
     // on Dad's list the grid changes; elsewhere only the stars and the sheet's button do
-    if ($('f-show').value === 'saved' && !$('sheet').open) draw();
+    if ($('f-list').value === 'saved' && !$('sheet').open) draw();
     else {
       document.querySelectorAll('[data-save]').forEach(function (b) {
         if (b.getAttribute('data-save') === item.id) paintStar(b, item);
@@ -468,9 +492,11 @@
     // a tap on the dimmed page around the sheet closes it
     sheet.addEventListener('click', function (event) { if (event.target === sheet) sheet.close(); });
     sheet.addEventListener('close', function () {
-      if ($('f-show').value === 'saved') draw();
-      var back = opener && document.body.contains(opener) ? opener : opener && byKey('[data-open', opener.getAttribute('data-open'));
-      if (back) back.focus();
+      var id = opener && opener.getAttribute('data-open'), where = opener && opener.closest('#strip') ? '#strip' : '#grid';
+      if ($('f-list').value === 'saved') draw();
+      // back to the card that opened it, in the same place; if it left Dad's list, to the list's heading
+      var back = opener && document.body.contains(opener) ? opener : id && byKey(where + ' [data-open', id) || $('list-title');
+      back.focus({ preventScroll: true });
     });
   }
 
@@ -478,7 +504,7 @@
   function drawSaleDays(pool) {
     var box = $('saledays');
     box.textContent = '';
-    var today = state.status.today, groups = {};
+    var today = todayISO(), groups = {};
     pool.forEach(function (item) {
       var date = String(item.event_date || '').slice(0, 10);
       if (!date || date < today) return;
@@ -513,9 +539,9 @@
     var before = fromMore ? document.querySelectorAll('#grid .card').length : 0;
 
     var artist = $('f-artist').value, max = Number($('f-price').value) || 0, where = $('f-where').value;
-    var when = $('f-when').value, show = $('f-show').value;
+    var when = $('f-when').value, show = $('f-show').value, list = $('f-list').value;
     var live = state.listings.filter(function (i) { return i.status === 'live'; });
-    var base = show === 'saved' ? state.listings.filter(function (i) { return saved[i.id]; }) : live;
+    var base = list === 'saved' ? state.listings.filter(function (i) { return saved[i.id]; }) : live;
     var pool = base.filter(function (item) {
       if (artist && item.artist !== artist) return false;
       if (max && !(item.price && item.price < max)) return false;
@@ -537,6 +563,7 @@
     drawMap(pool);
     var shown = pool.filter(function (item) { return !state.pick || picked().indexOf(item.id) >= 0; });
 
+    $('filters-done').textContent = 'Show ' + shown.length + (shown.length === 1 ? ' painting' : ' paintings');
     var hint = $('map-hint');
     hint.textContent = '';
     if (!pool.length) hint.textContent = 'Nothing to map';
@@ -573,8 +600,8 @@
     }
     if (!shown.length) {
       var nSaved = Object.keys(saved).length, text;
-      if (show === 'saved' && !nSaved) text = 'Nothing saved yet. Tap the star on a painting to keep it here.';
-      else if (show === 'saved') text = nSaved + ' saved, but none match these filters.';
+      if (list === 'saved' && !nSaved) text = 'Nothing saved yet. Tap the star on a painting to keep it here.';
+      else if (list === 'saved') text = nSaved + ' saved, but none match these filters.';
       else if (!live.length) text = 'Nothing for sale in this sweep.';
       else text = 'No paintings match. Clear a filter to see more.';
       grid.appendChild(el('p', { class: 'empty wide', text: text }));
@@ -588,7 +615,7 @@
     if (fromClear) back = $('list-title');
     else if (focusTown != null) back = byKey('[data-key', focusTown) || byKey('#towns [data-key', ALL);
     else if (focusSave) back = byKey('#grid [data-save', focusSave) || $('list-title');
-    else if (focusOpen && !$('sheet').open) back = byKey('#grid [data-open', focusOpen) || byKey('#strip [data-open', focusOpen);
+    else if (focusOpen && !$('sheet').open) back = byKey('#grid [data-open', focusOpen) || $('list-title');
     else if (fromMore) back = document.querySelectorAll('#grid .card-open')[before] || byKey('#grid [data-more', '1');
     if (back) back.focus({ preventScroll: true });
   }
@@ -605,6 +632,8 @@
     }
     var live = state.listings.filter(function (i) { return i.status === 'live'; });
     $('chipbar').hidden = false;
+    document.querySelector('.deals').hidden = false;
+    $('today').hidden = false;
     drawToday(live);
     drawStrip(live);
     drawTicker(status, live);
@@ -617,15 +646,22 @@
     if (!state.wired) {
       state.wired = true;
       $('filters').addEventListener('change', function () { state.limit = PAGE; state.pick = null; draw(); state.map.focus(null); });
-      $('filters').addEventListener('submit', function (event) { event.preventDefault(); });
+      $('filters').addEventListener('submit', function () { /* method="dialog": the button closes the sheet */ });
+      var fsheet = $('filters-sheet');
       $('f-reset').addEventListener('click', function () { setFilters({}, true); });
-      $('more-btn').addEventListener('click', function () {
-        var open = $('filters').hidden;
-        $('filters').hidden = !open;
-        $('more-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) $('f-artist').focus();
-      });
+      $('more-btn').addEventListener('click', function () { if (fsheet.showModal) fsheet.showModal(); else fsheet.setAttribute('open', ''); });
+      $('filters-close').addEventListener('click', function () { fsheet.close(); });
+      fsheet.addEventListener('click', function (event) { if (event.target === fsheet) fsheet.close(); });
+      fsheet.addEventListener('close', function () { reveal(); $('more-btn').focus({ preventScroll: true }); });
       wireSheet();
+      // fade the chip row's edge only where more chips are hidden
+      var row = $('chips'), edges = function () {
+        row.classList.toggle('more-left', row.scrollLeft > 4);
+        row.classList.toggle('more-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+      };
+      row.addEventListener('scroll', edges, { passive: true });
+      window.addEventListener('resize', edges);
+      state.edges = edges;
     }
     draw();
   }
@@ -639,8 +675,8 @@
     run.appendChild(el('span', { class: 'tick-item', text: neverRan ? 'WAITING FOR THE FIRST SWEEP' : 'COULD NOT LOAD THE SWEEP' }));
     $('map-hint').textContent = 'Nothing to map';
     $('chipbar').hidden = true;
-    $('filters').hidden = true;
-    $('strip').textContent = '';
+    document.querySelector('.deals').hidden = true;
+    $('today').hidden = true;
     var grid = $('grid');
     grid.textContent = '';
     var kids = [el('p', { class: 'empty', text: neverRan ? 'No data yet. The first morning sweep fills this page.' : 'Couldn\'t load the sweep. Check the connection and try again.' })];
