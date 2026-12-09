@@ -97,13 +97,31 @@
   /* Packed tiles: a copy of the map carried as JSON files ({"b64": tile bytes}) by a host that serves no
      binary tile files (the claude.ai phone preview). URLs look like packed://tiles/5/8/13.json. */
   function packed(params) {
-    return fetch(params.url.replace('packed://', TILES.base)).then(function (reply) {
-      if (!reply.ok) throw new Error('tile ' + reply.status);
-      return reply.json();
-    }).then(function (tile) {
+    return packedJSON(params.url.replace('packed://', '')).then(function (tile) {
       var text = atob(tile.b64), bytes = new Uint8Array(text.length);
       for (var i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
       return { data: bytes.buffer };
+    });
+  }
+  /* The closest zoom's tiles may come grouped, 16 to a file (TILES.grouped: that zoom), so the copy stays
+     within a host's file limit: tiles/9/37/52.json is read from tiles/9/g/9_13.json under the key "37/52". */
+  var groups = {};
+  function packedJSON(path) {
+    var m = TILES.grouped && path.match(/^tiles\/(\d+)\/(\d+)\/(\d+)\.json$/);
+    if (m && Number(m[1]) === TILES.grouped) {
+      var file = 'tiles/' + m[1] + '/g/' + (m[2] >> 2) + '_' + (m[3] >> 2) + '.json';
+      groups[file] = groups[file] || getJSON(file);
+      return groups[file].then(function (group) {
+        if (!group[m[2] + '/' + m[3]]) throw new Error('tile missing');
+        return group[m[2] + '/' + m[3]];
+      });
+    }
+    return getJSON(path);
+  }
+  function getJSON(path) {
+    return fetch(TILES.base + path).then(function (reply) {
+      if (!reply.ok) throw new Error('tile ' + reply.status);
+      return reply.json();
     });
   }
 
