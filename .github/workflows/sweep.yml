@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "47 10 * * *"   # about 5:47am Eastern in winter, 6:47am in summer
   workflow_dispatch:
+  push:  # a change to this file runs a sweep at once (and the site publishes after it)
+    branches: [main]
+    paths: [".github/workflows/sweep.yml"]
 permissions:
   contents: write
 concurrency: sweep
