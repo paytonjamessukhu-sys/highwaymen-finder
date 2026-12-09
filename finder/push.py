@@ -65,6 +65,7 @@ def describe(listing):
     """A hot listing (with "hot": "new_deal" or "underbid") -> {"title", "message", "url", "tags", "priority", "image"}."""
     artist = listing.get("artist") or "Highwaymen painting"
     typical = (listing.get("value") or {}).get("typical")
+    usual = "the usual " if not (listing.get("value") or {}).get("size") else "the usual for this size, "
     lines = [listing.get("title") or ""]
     if listing.get("hot") == "underbid":
         bid, ends = listing.get("current_bid") or 0, _when(listing.get("auction_ends"))
@@ -73,7 +74,7 @@ def describe(listing):
         bids = listing.get("bids")
         count = f" ({bids} bid{'s' if bids != 1 else ''})" if bids is not None else ""
         lines.append(f"Current bid {_money(bid)}{count}" +
-                     (f", about {_percent(bid, typical)}% of the usual {_money(typical)} at auction." if typical else "."))
+                     (f", about {_percent(bid, typical)}% of {usual}{_money(typical)} at auction." if typical else "."))
         if ends:
             lines.append(f"Auction ends {ends.astimezone(FLORIDA_TIME).strftime('%A %b %d')}, {_eastern(ends).split(' ', 1)[1]} Eastern.")
         tags, priority = ["hourglass", "art"], "high"
@@ -83,7 +84,7 @@ def describe(listing):
         title = f"{artist}: {_money(price)}{share}"
         how = "Buy It Now or Best Offer" if "best_offer" in (listing.get("buying") or []) else "Buy It Now"
         lines.append(f"{how} {_money(price)}" +
-                     (f", about {_percent(price, typical)}% of the usual {_money(typical)} at auction." if typical else "."))
+                     (f", about {_percent(price, typical)}% of {usual}{_money(typical)} at auction." if typical else "."))
         lines.append("Just listed on eBay.")
         bargain = "bargain" in (listing.get("flags") or [])
         tags, priority = (["moneybag", "art"], "high" if bargain else "default")

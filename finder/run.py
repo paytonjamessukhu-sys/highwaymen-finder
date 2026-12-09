@@ -8,13 +8,14 @@ import json
 import os
 import pathlib
 
-from . import geo, notify, scrub
+from . import geo, notify, scrub, twins
 from .briefing import briefing
 from .classify import classify
 from .fetch import Fetcher
 from .sources import Context, alerts, chairish, craigslist, dealers, ebay, events, floridahighwaymen
 from .store import merge
-from .value import all_values, live_bid, value_of
+from .size import read_size
+from .value import all_values, live_bid, sized, value_of
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
 # richest first: when two lanes report the same listing, the first one's details win
@@ -24,7 +25,7 @@ PUBLIC_FIELDS = ("id", "source", "url", "title", "artist", "group", "flags", "pr
                  "auction_ends", "current_bid", "estimate_low", "estimate_high", "state", "lat", "lon", "geo",
                  "posted", "updated", "event_date",
                  "lanes", "photos", "postal_code", "pin_accuracy",
-                 "value", "deal", "bids", "original_price", "relist_of", "buying")
+                 "value", "deal", "size", "same_as", "bids", "original_price", "relist_of", "buying")
 HISTORY_DAYS = 14
 QUIET_AFTER = 3  # a lane that usually finds this many items and finds none today is "quiet"
 # deal rules (finder/value.py says where the typical price comes from)
@@ -156,22 +157,27 @@ def eligible(listing):
             and "print" not in flags and "event" not in flags)
 
 
-def appraise(listings, today, now, seed=None):
+def appraise(listings, today, now, seed=None, size_rows=None):
     """Give each confirmed, named original its "value" and (against real sales only) its "deal", and
     work out the flags under_market, bargain, underbid, long_listed and markdown. Changes listings in place."""
     known, values = list(listings), {}
     for listing in known:
         listing.pop("value", None)
         listing.pop("deal", None)
+        listing.pop("size", None)
         flags = set(listing.get("flags") or []) - DEAL_FLAGS
         listing["flags"] = sorted(flags)
+        size = read_size(listing.get("title"), listing.get("snippet"))
+        if size and "event" not in flags:
+            listing["size"] = size
         if not eligible(listing):
             continue
         if listing["artist"] not in values:
             values[listing["artist"]] = value_of(listing["artist"], known, seed)
-        value = values[listing["artist"]]
+        value = sized(values[listing["artist"]], listing["artist"], size, size_rows)
         if value:
-            listing["value"] = {key: value[key] for key in ("typical", "basis", "n", "source")}
+            listing["value"] = {key: value[key] for key in ("typical", "basis", "n", "source", "artist_typical",
+                                                            "size", "bucket") if key in value}
         live, auction, price = listing.get("status") == "live", is_auction(listing), listing.get("price")
         sales = value and value["basis"] == "sales" and value["typical"] > 0
         if sales and price and not auction:  # a live auction's bid is not its price yet: see underbid
@@ -243,6 +249,7 @@ def run(today=None, env=os.environ, fetch=None, lanes=None, now=None):
             if "markdown" not in (raw[key].get("flags") or []):
                 listing["flags"] = [flag for flag in listing.get("flags") or [] if flag != "markdown"]
     appraise(merged.values(), today, now)
+    twins.link(merged.values())
     # live first, confirmed first, today's news first, bargains and underbid auctions first,
     # Florida first, then dearest first
     listings = sorted(merged.values(), key=lambda item: (

@@ -316,3 +316,33 @@ def test_new_paintings_keep_the_old_subject_and_list_deals_once():
     message = FakeSmtp.sent[0]
     assert message["Subject"] == "1 new Highwaymen painting in Florida"
     assert message.get_body(("plain",)).get_content().count("Highwaymen Harold Newton") == 1
+
+
+# --- size ---
+
+def test_a_large_painting_is_judged_against_large_ones():
+    from finder.value import sized
+    got = _appraised(_item("ebay:1", "Harold Newton", 6000, title="Harold Newton 24x36 beach"),
+                     _item("ebay:2", "Harold Newton", 6000, title="Harold Newton 12x16 beach"),
+                     _item("ebay:3", "Harold Newton", 6000))
+    big, small, plain = got["ebay:1"], got["ebay:2"], got["ebay:3"]
+    assert big["size"]["bucket"] == "L" and small["size"]["bucket"] == "S" and "size" not in plain
+    assert big["value"]["artist_typical"] == plain["value"]["typical"]
+    assert big["value"]["typical"] > plain["value"]["typical"] > small["value"]["typical"]
+    assert big["value"]["typical"] % 50 == 0 and big["value"]["size"] == "24 x 36 in"
+    assert big["deal"] < 1 < small["deal"]   # the same $6,000 is cheap for a big one, dear for a small one
+    assert "size" not in plain["value"] and "sized by" in big["value"]["source"]
+    assert sized(None, "Harold Newton", big["size"]) is None
+
+
+def test_an_artist_without_his_own_size_row_uses_every_artists_row():
+    from finder.value import size_ratio
+    assert size_ratio("Al Black", "L")[1] == "all artists'"
+    assert size_ratio("Harold Newton", "L")[1] == "Harold Newton"
+    assert size_ratio("Al Black", "S")[0] < 1 < size_ratio("Al Black", "L")[0]
+
+
+def test_asking_price_basis_is_never_sized():
+    from finder.value import sized
+    asking = {"typical": 1000, "basis": "asking", "n": 5, "source": "x"}
+    assert sized(asking, "Nobody", {"bucket": "L", "label": "24 x 36 in"}) is asking

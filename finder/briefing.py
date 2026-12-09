@@ -78,7 +78,8 @@ def deal_lines(live, today, changed=None):
     cheap = sorted((item for item in live if "under_market" in (item.get("flags") or []) and item.get("deal")
                     and item.get("price")), key=lambda item: item["deal"])
     for item in cheap[:DEALS_SHOWN]:
-        lines.append(f"{_sentence(_what(item))} at {_money(item['price'])} — {_share(item['deal'])} "
+        sized = " at this size" if item["value"].get("size") else ""
+        lines.append(f"{_sentence(_what(item))} at {_money(item['price'])} — {_share(item['deal'])}{sized} "
                      f"({_money(item['value']['typical'])}).")
     if len(cheap) > DEALS_SHOWN:
         extra = len(cheap) - DEALS_SHOWN
@@ -94,7 +95,8 @@ def deal_lines(live, today, changed=None):
         else:
             at = f"at {_money(bid)}"
         lines.append(f"{name} auction {f'ends {when} ' if when else 'ends soon '}{at}; "
-                     f"they usually bring {_money(item['value']['typical'])}.")
+                     f"{'one this size usually brings' if item['value'].get('size') else 'they usually bring'} "
+                     f"{_money(item['value']['typical'])}.")
     for item in live:
         flags = item.get("flags") or []
         if "markdown" in flags and news(item, "markdown") and item.get("original_price") and item.get("price"):

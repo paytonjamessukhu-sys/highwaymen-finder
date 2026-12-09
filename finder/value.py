@@ -38,7 +38,62 @@ REVERE_SOURCE = "Revere Auctions: median auction price incl. buyer's premium, {n
 THC_SOURCE = ("The Highwaymen Collector: 2025 average auction hammer price ${avg:,}, "
               "x0.8 to a median and x1.2 for buyer's premium (sale count not published)")
 
+SIZE_ROWS = "size_surface_matrix_hammer"
+SIZE_SOURCE = ("sized by The Highwaymen Collector's 2025 averages for {who} paintings {bucket}: "
+               "{ratio:.2f} x the {who_short} average")
+BUCKET_WORDS = {"S": "16x20 and under", "M": "between 16x20 and 24x36", "L": "24x36 and up"}
+
 _seed_cache = {}
+_size_cache = {}
+
+
+def load_size_rows(path=SEED_FILE):
+    """{row name: {"upson": {S, M, L}, "other": {...}, "avg": n}} from the seed's size table."""
+    path = pathlib.Path(path)
+    if path not in _size_cache:
+        data = json.loads(path.read_text()) if path.exists() else {}
+        _size_cache[path] = {name: row for name, row in (data.get(SIZE_ROWS) or {}).items()
+                             if isinstance(row, dict) and row.get("avg")}
+    return _size_cache[path]
+
+
+def size_ratio(artist, bucket, rows=None):
+    """How a painting of this size bucket sells against the average painting: (ratio, who) or None.
+
+    The artist's own 2025 row when the table has one (only Harold Newton today), else every artist's 2025
+    row. Upson board and other surfaces are averaged, since a listing seldom says which. Both are THC
+    hammer means, so the ratio carries no buyer's premium and no mean-to-median skew of its own.
+    """
+    rows = load_size_rows() if rows is None else rows
+    for name, who in ((f"{artist} 2025", artist), ("All artists 2025", "all artists'")):
+        row = rows.get(name)
+        if not row:
+            continue
+        figures = [row.get(surface, {}).get(bucket) for surface in ("upson", "other")]
+        figures = [figure for figure in figures if figure]
+        if figures:
+            return sum(figures) / len(figures) / row["avg"], who
+    return None
+
+
+def sized(value, artist, size, rows=None):
+    """value (from value_of) scaled to the painting's size, or value unchanged.
+
+    Only a sales figure is scaled; the asking-price fallback mixes every size and is never a deal basis.
+    The artist-wide figure stays in "artist_typical" so the page can show both.
+    """
+    if not value or value.get("basis") != "sales" or not size:
+        return value
+    found = size_ratio(artist, size["bucket"], rows)
+    if not found:
+        return value
+    ratio, who = found
+    short = "his" if who == artist else "overall"
+    return dict(value, typical=_round50(value["typical"] * ratio), artist_typical=value["typical"],
+                size=size["label"], bucket=size["bucket"],
+                source=value["source"] + "; " + SIZE_SOURCE.format(
+                    who=who if who != artist else artist + "'s", bucket=BUCKET_WORDS[size["bucket"]],
+                    ratio=ratio, who_short=short))
 
 
 def load_seed(path=SEED_FILE):

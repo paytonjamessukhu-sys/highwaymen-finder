@@ -8,8 +8,9 @@ import smtplib
 from email.message import EmailMessage
 
 
-DEAL_CAVEAT = ("Deals compare the price with what the artist's paintings usually sell for at auction. That isn't a value "
-               "for the painting itself: size, subject, condition and whether it's genuine all change what it's worth.")
+DEAL_CAVEAT = ("Deals compare the price with what the artist's paintings usually sell for at auction, at the painting's "
+               "size when the listing gives one. That isn't a value for the painting itself: subject, condition and "
+               "whether it's genuine all change what it's worth.")
 
 
 def worth_emailing(new_listings):
