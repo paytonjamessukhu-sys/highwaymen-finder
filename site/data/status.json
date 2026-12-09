@@ -1,39 +1,411 @@
 {
- "swept_at": "2026-12-08T18:46+00:00",
- "today": "2026-12-08",
+ "swept_at": "2026-12-09T01:47+00:00",
+ "today": "2026-12-09",
  "sources": {
-  "craigslist": {
-   "state": "online",
-   "pages_ok": 60,
-   "pages_failed": 0,
-   "regions": 20,
-   "read": 58
-  },
   "ebay": {
    "state": "needs_key",
    "read": 0
+  },
+  "floridahighwaymen": {
+   "read": 166,
+   "page_says": 166,
+   "cards": 166,
+   "duplicate_cards": 0,
+   "other_marketplace_cards": 0,
+   "unreadable_cards": 0,
+   "state": "online"
+  },
+  "dealers": {
+   "sold_skipped": 96,
+   "carried": 0,
+   "state": "online",
+   "read": 117,
+   "dealers": {
+    "artspecialists": "ok",
+    "highwaymengallery": "ok",
+    "highwaymencom": "ok",
+    "flhwartwork": "ok"
+   },
+   "requests": 5
+  },
+  "craigslist": {
+   "read": 67,
+   "dupes": 30,
+   "pages_ok": 3,
+   "pages_failed": 1,
+   "opened": 0,
+   "elsewhere": 2,
+   "series_folded": 24,
+   "state": "online"
+  },
+  "chairish": {
+   "read": 0,
+   "pages_ok": 0,
+   "pages_failed": 0,
+   "matches": 0,
+   "opened": 0,
+   "gone": 0,
+   "not_for_sale": 0,
+   "unreadable": 0,
+   "junk": 0,
+   "fetch_errors": 0,
+   "waiting": 0,
+   "turned_down_before": 0,
+   "state": "failed",
+   "note": "sitemap index: HTTPError"
+  },
+  "events": {
+   "pages_ok": 1,
+   "pages_failed": 0,
+   "past": 1,
+   "elsewhere": 0,
+   "undated": 0,
+   "untitled": 0,
+   "festival": "not_posted",
+   "state": "online",
+   "read": 7,
+   "note": "festival date for the next edition not posted yet"
+  },
+  "alerts": {
+   "state": "needs_key",
+   "read": 0,
+   "note": "set GMAIL_USER and GMAIL_APP_PASSWORD to read the sites' alert emails"
+  }
+ },
+ "history": {
+  "ebay": [
+   {
+    "date": "2026-12-09",
+    "state": "needs_key",
+    "read": 0
+   }
+  ],
+  "floridahighwaymen": [
+   {
+    "date": "2026-12-09",
+    "state": "online",
+    "read": 166
+   }
+  ],
+  "dealers": [
+   {
+    "date": "2026-12-09",
+    "state": "online",
+    "read": 117
+   }
+  ],
+  "craigslist": [
+   {
+    "date": "2026-12-09",
+    "state": "online",
+    "read": 67
+   }
+  ],
+  "chairish": [
+   {
+    "date": "2026-12-09",
+    "state": "failed",
+    "read": 0
+   }
+  ],
+  "events": [
+   {
+    "date": "2026-12-09",
+    "state": "online",
+    "read": 7
+   }
+  ],
+  "alerts": [
+   {
+    "date": "2026-12-09",
+    "state": "needs_key",
+    "read": 0
+   }
+  ]
+ },
+ "lanes_started": {
+  "craigslist": "2026-12-08",
+  "dealers": "2026-12-09",
+  "floridahighwaymen": "2026-12-09",
+  "events": "2026-12-09"
+ },
+ "hosts": {
+  "highwaymen.com": {
+   "requests": 3,
+   "blocked": null
+  },
+  "highwaymenartspecialists.com": {
+   "requests": 2,
+   "blocked": null
+  },
+  "www.chairish.com": {
+   "requests": 2,
+   "blocked": null
+  },
+  "www.cityoffortpierce.com": {
+   "requests": 2,
+   "blocked": null
+  },
+  "www.craigslist.org": {
+   "requests": 5,
+   "blocked": null
+  },
+  "www.floridahighwaymenartwork.com": {
+   "requests": 2,
+   "blocked": null
+  },
+  "www.floridahighwaymenpaintings.com": {
+   "requests": 3,
+   "blocked": null
+  },
+  "www.highwaymengallery.com": {
+   "requests": 2,
+   "blocked": null
+  }
+ },
+ "lane_memory": {
+  "dealers": {
+   "last_ok": {
+    "artspecialists": "2026-12-09",
+    "highwaymengallery": "2026-12-09",
+    "highwaymencom": "2026-12-09",
+    "flhwartwork": "2026-12-09"
+   }
+  },
+  "craigslist": {
+   "tells": {}
+  },
+  "chairish": {
+   "turned_down": {}
   }
  },
  "counts": {
-  "read": 58,
-  "tossed": 45,
-  "kept": 8,
-  "dupes": 5,
-  "confirmed": 8,
-  "named": 7,
-  "maybe": 0,
-  "new_today": 8
+  "read": 357,
+  "tossed": 35,
+  "kept": 292,
+  "dupes": 30,
+  "confirmed": 291,
+  "named": 287,
+  "maybe": 1,
+  "new_today": 0
  },
  "daily": [
   {
    "date": "2026-12-08",
    "new": 8
+  },
+  {
+   "date": "2026-12-09",
+   "new": 0
   }
  ],
- "values": {},
+ "values": {
+  "Al Black": {
+   "typical": 900,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $930, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 900
+  },
+  "Alfred Hair": {
+   "typical": 4500,
+   "basis": "sales",
+   "n": 81,
+   "source": "Revere Auctions: median auction price incl. buyer's premium, 81 sales Jul 2023-Jun 2026",
+   "value": 4500
+  },
+  "Charles Wheeler": {
+   "typical": 1450,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $1,534, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 1450
+  },
+  "Cornell Smith": {
+   "typical": 2250,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $2,367, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 2250
+  },
+  "Curtis Arnett": {
+   "typical": 2550,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $2,635, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 2550
+  },
+  "George Buckner": {
+   "typical": 3800,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $3,979, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 3800
+  },
+  "Harold Newton": {
+   "typical": 6950,
+   "basis": "sales",
+   "n": 345,
+   "source": "Revere Auctions: median auction price incl. buyer's premium, 345 sales Jul 2023-Jun 2026",
+   "value": 6950
+  },
+  "Hezekiah Baker": {
+   "typical": 2450,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $2,528, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 2450
+  },
+  "Isaac Knight": {
+   "typical": 1350,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $1,415, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 1350
+  },
+  "James Gibson": {
+   "typical": 2150,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $2,257, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 2150
+  },
+  "John Maynor": {
+   "typical": 1350,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $1,393, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 1350
+  },
+  "Johnny Daniels": {
+   "typical": 1900,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $1,969, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 1900
+  },
+  "Lemuel Newton": {
+   "typical": 2550,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $2,660, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 2550
+  },
+  "Livingston Roberts": {
+   "typical": 3850,
+   "basis": "sales",
+   "n": 123,
+   "source": "Revere Auctions: median auction price incl. buyer's premium, 123 sales Jul 2023-Jun 2026",
+   "value": 3850
+  },
+  "Mary Ann Carroll": {
+   "typical": 4450,
+   "basis": "sales",
+   "n": 145,
+   "source": "Revere Auctions: median auction price incl. buyer's premium, 145 sales Jul 2023-Jun 2026",
+   "value": 4450
+  },
+  "Robert Butler": {
+   "typical": 4650,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $4,865, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 4650
+  },
+  "Robert Lewis": {
+   "typical": 1100,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $1,133, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 1100
+  },
+  "Rodney Demps": {
+   "typical": 1500,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $1,555, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 1500
+  },
+  "Roy McLendon": {
+   "typical": 3275,
+   "basis": "sales",
+   "n": 102,
+   "source": "Revere Auctions: median auction price incl. buyer's premium, 102 sales Jul 2023-Jun 2026",
+   "value": 3275
+  },
+  "Sam Newton": {
+   "typical": 3475,
+   "basis": "sales",
+   "n": 573,
+   "source": "Revere Auctions: median auction price incl. buyer's premium, 573 sales Jul 2023-Jun 2026",
+   "value": 3475
+  },
+  "Sylvester Wells": {
+   "typical": 2200,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $2,307, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 2200
+  },
+  "Willie Daniels": {
+   "typical": 2275,
+   "basis": "sales",
+   "n": 264,
+   "source": "Revere Auctions: median auction price incl. buyer's premium, 264 sales Jul 2023-Jun 2026",
+   "value": 2275
+  },
+  "Willie Reagan": {
+   "typical": 5000,
+   "basis": "sales",
+   "n": 0,
+   "source": "The Highwaymen Collector: 2025 average auction hammer price $5,194, x0.8 to a median and x1.2 for buyer's premium (sale count not published)",
+   "value": 5000
+  }
+ },
  "briefing": [
-  "8 new today: Sam Newton in Jensen Beach at $5,000; James Gibson in Melbourne at $4,500; Roy McLendon in Jensen Beach at $3,600, and 5 more.",
-  "eBay is waiting for its key."
+  "Harold Newton at $1,100 \u2014 under a third of what they usually sell for ($6,950).",
+  "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
+  "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
+  "9 more are priced well under what they usually sell for.",
+  "No new listings today.",
+  "Started reading The Highwaymen dealers: 111 already for sale there.",
+  "Started reading The Highwaymen events calendar: 6 coming up.",
+  "Started reading floridahighwaymenpaintings.com: 166 already for sale there.",
+  "Chairish could not be reached today.",
+  "eBay and Email alerts are waiting to be set up."
  ],
- "sellers": {}
+ "sellers": {
+  "Antiques & Art Highwaymen Gallery": {
+   "listings": 69,
+   "mark": null
+  },
+  "Highwaymen Art Specialists": {
+   "listings": 19,
+   "mark": null
+  },
+  "Florida Highwaymen Artwork": {
+   "listings": 2,
+   "mark": null
+  },
+  "Highwaymen.com": {
+   "listings": 21,
+   "mark": null
+  },
+  "Manor Auctions": {
+   "listings": 1,
+   "mark": null
+  },
+  "Sunrise Theatre": {
+   "listings": 1,
+   "mark": null
+  },
+  "A.E. Backus Museum & Gallery": {
+   "listings": 3,
+   "mark": null
+  },
+  "OLLI at FAU Boca Raton": {
+   "listings": 1,
+   "mark": null
+  }
+ }
 }
