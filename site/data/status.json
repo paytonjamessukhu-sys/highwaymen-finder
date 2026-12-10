@@ -1,35 +1,35 @@
 {
- "swept_at": "2026-12-09T01:47+00:00",
- "today": "2026-12-09",
+ "swept_at": "2026-12-10T01:09+00:00",
+ "today": "2026-12-10",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 166,
-   "page_says": 166,
-   "cards": 166,
+   "read": 167,
+   "page_says": 167,
+   "cards": 167,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
    "state": "online"
   },
   "dealers": {
-   "sold_skipped": 96,
-   "carried": 0,
+   "sold_skipped": 94,
+   "carried": 21,
    "state": "online",
-   "read": 117,
+   "read": 115,
    "dealers": {
     "artspecialists": "ok",
     "highwaymengallery": "ok",
-    "highwaymencom": "ok",
+    "highwaymencom": "unchanged",
     "flhwartwork": "ok"
    },
-   "requests": 5
+   "requests": 4
   },
   "craigslist": {
-   "read": 67,
+   "read": 66,
    "dupes": 30,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -40,9 +40,9 @@
   },
   "chairish": {
    "read": 0,
-   "pages_ok": 0,
+   "pages_ok": 3,
    "pages_failed": 0,
-   "matches": 0,
+   "matches": 1,
    "opened": 0,
    "gone": 0,
    "not_for_sale": 0,
@@ -51,20 +51,18 @@
    "fetch_errors": 0,
    "waiting": 0,
    "turned_down_before": 0,
-   "state": "failed",
-   "note": "sitemap index: HTTPError"
+   "state": "online"
   },
   "events": {
    "pages_ok": 1,
    "pages_failed": 0,
-   "past": 1,
+   "past": 0,
    "elsewhere": 0,
    "undated": 0,
    "untitled": 0,
-   "festival": "not_posted",
+   "festival": "not_checked_today",
    "state": "online",
-   "read": 7,
-   "note": "festival date for the next edition not posted yet"
+   "read": 7
   },
   "alerts": {
    "state": "needs_key",
@@ -78,6 +76,11 @@
     "date": "2026-12-09",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-10",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -85,6 +88,11 @@
     "date": "2026-12-09",
     "state": "online",
     "read": 166
+   },
+   {
+    "date": "2026-12-10",
+    "state": "online",
+    "read": 167
    }
   ],
   "dealers": [
@@ -92,6 +100,11 @@
     "date": "2026-12-09",
     "state": "online",
     "read": 117
+   },
+   {
+    "date": "2026-12-10",
+    "state": "online",
+    "read": 115
    }
   ],
   "craigslist": [
@@ -99,6 +112,11 @@
     "date": "2026-12-09",
     "state": "online",
     "read": 67
+   },
+   {
+    "date": "2026-12-10",
+    "state": "online",
+    "read": 66
    }
   ],
   "chairish": [
@@ -106,11 +124,21 @@
     "date": "2026-12-09",
     "state": "failed",
     "read": 0
+   },
+   {
+    "date": "2026-12-10",
+    "state": "online",
+    "read": 0
    }
   ],
   "events": [
    {
     "date": "2026-12-09",
+    "state": "online",
+    "read": 7
+   },
+   {
+    "date": "2026-12-10",
     "state": "online",
     "read": 7
    }
@@ -120,6 +148,11 @@
     "date": "2026-12-09",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-10",
+    "state": "needs_key",
+    "read": 0
    }
   ]
  },
@@ -127,11 +160,12 @@
   "craigslist": "2026-12-08",
   "dealers": "2026-12-09",
   "floridahighwaymen": "2026-12-09",
-  "events": "2026-12-09"
+  "events": "2026-12-09",
+  "chairish": "2026-12-10"
  },
  "hosts": {
   "highwaymen.com": {
-   "requests": 3,
+   "requests": 2,
    "blocked": null
   },
   "highwaymenartspecialists.com": {
@@ -139,11 +173,7 @@
    "blocked": null
   },
   "www.chairish.com": {
-   "requests": 2,
-   "blocked": null
-  },
-  "www.cityoffortpierce.com": {
-   "requests": 2,
+   "requests": 5,
    "blocked": null
   },
   "www.craigslist.org": {
@@ -166,10 +196,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-09",
-    "highwaymengallery": "2026-12-09",
-    "highwaymencom": "2026-12-09",
-    "flhwartwork": "2026-12-09"
+    "artspecialists": "2026-12-10",
+    "highwaymengallery": "2026-12-10",
+    "highwaymencom": "2026-12-10",
+    "flhwartwork": "2026-12-10"
    }
   },
   "craigslist": {
@@ -180,14 +210,14 @@
   }
  },
  "counts": {
-  "read": 357,
-  "tossed": 35,
-  "kept": 292,
+  "read": 355,
+  "tossed": 34,
+  "kept": 291,
   "dupes": 30,
-  "confirmed": 291,
-  "named": 287,
+  "confirmed": 290,
+  "named": 286,
   "maybe": 1,
-  "new_today": 0
+  "new_today": 2
  },
  "daily": [
   {
@@ -197,6 +227,10 @@
   {
    "date": "2026-12-09",
    "new": 0
+  },
+  {
+   "date": "2026-12-10",
+   "new": 2
   }
  ],
  "values": {
@@ -367,11 +401,10 @@
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "9 more are priced well under what they usually sell for.",
-  "No new listings today.",
-  "Started reading The Highwaymen dealers: 111 already for sale there.",
-  "Started reading The Highwaymen events calendar: 6 coming up.",
-  "Started reading floridahighwaymenpaintings.com: 166 already for sale there.",
-  "Chairish could not be reached today.",
+  "The Harold Newton that came down earlier is back up for sale at $1,100.",
+  "2 new today: Sam Newton at $5,600; Harold Newton at $1,100.",
+  "3 listings came down today.",
+  "Started reading Chairish: nothing there yet.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
@@ -381,10 +414,6 @@
   },
   "Highwaymen Art Specialists": {
    "listings": 19,
-   "mark": null
-  },
-  "Florida Highwaymen Artwork": {
-   "listings": 2,
    "mark": null
   },
   "Highwaymen.com": {
@@ -405,6 +434,10 @@
   },
   "OLLI at FAU Boca Raton": {
    "listings": 1,
+   "mark": null
+  },
+  "Florida Highwaymen Artwork": {
+   "listings": 2,
    "mark": null
   }
  }
