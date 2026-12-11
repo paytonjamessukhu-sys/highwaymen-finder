@@ -1,25 +1,25 @@
 {
- "swept_at": "2026-12-10T01:09+00:00",
- "today": "2026-12-10",
+ "swept_at": "2026-12-11T03:55+00:00",
+ "today": "2026-12-11",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 167,
-   "page_says": 167,
-   "cards": 167,
+   "read": 166,
+   "page_says": 166,
+   "cards": 166,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
    "state": "online"
   },
   "dealers": {
-   "sold_skipped": 94,
+   "sold_skipped": 95,
    "carried": 21,
    "state": "online",
-   "read": 115,
+   "read": 116,
    "dealers": {
     "artspecialists": "ok",
     "highwaymengallery": "ok",
@@ -29,11 +29,11 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 66,
+   "read": 63,
    "dupes": 30,
    "pages_ok": 3,
    "pages_failed": 1,
-   "opened": 0,
+   "opened": 1,
    "elsewhere": 2,
    "series_folded": 24,
    "state": "online"
@@ -81,6 +81,11 @@
     "date": "2026-12-10",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-11",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -93,6 +98,11 @@
     "date": "2026-12-10",
     "state": "online",
     "read": 167
+   },
+   {
+    "date": "2026-12-11",
+    "state": "online",
+    "read": 166
    }
   ],
   "dealers": [
@@ -105,6 +115,11 @@
     "date": "2026-12-10",
     "state": "online",
     "read": 115
+   },
+   {
+    "date": "2026-12-11",
+    "state": "online",
+    "read": 116
    }
   ],
   "craigslist": [
@@ -117,6 +132,11 @@
     "date": "2026-12-10",
     "state": "online",
     "read": 66
+   },
+   {
+    "date": "2026-12-11",
+    "state": "online",
+    "read": 63
    }
   ],
   "chairish": [
@@ -127,6 +147,11 @@
    },
    {
     "date": "2026-12-10",
+    "state": "online",
+    "read": 0
+   },
+   {
+    "date": "2026-12-11",
     "state": "online",
     "read": 0
    }
@@ -141,6 +166,11 @@
     "date": "2026-12-10",
     "state": "online",
     "read": 7
+   },
+   {
+    "date": "2026-12-11",
+    "state": "online",
+    "read": 7
    }
   ],
   "alerts": [
@@ -151,6 +181,11 @@
    },
    {
     "date": "2026-12-10",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-11",
     "state": "needs_key",
     "read": 0
    }
@@ -177,7 +212,7 @@
    "blocked": null
   },
   "www.craigslist.org": {
-   "requests": 5,
+   "requests": 6,
    "blocked": null
   },
   "www.floridahighwaymenartwork.com": {
@@ -196,10 +231,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-10",
-    "highwaymengallery": "2026-12-10",
-    "highwaymencom": "2026-12-10",
-    "flhwartwork": "2026-12-10"
+    "artspecialists": "2026-12-11",
+    "highwaymengallery": "2026-12-11",
+    "highwaymencom": "2026-12-11",
+    "flhwartwork": "2026-12-11"
    }
   },
   "craigslist": {
@@ -210,12 +245,12 @@
   }
  },
  "counts": {
-  "read": 355,
+  "read": 352,
   "tossed": 34,
-  "kept": 291,
+  "kept": 288,
   "dupes": 30,
-  "confirmed": 290,
-  "named": 286,
+  "confirmed": 287,
+  "named": 282,
   "maybe": 1,
   "new_today": 2
  },
@@ -230,6 +265,10 @@
   },
   {
    "date": "2026-12-10",
+   "new": 2
+  },
+  {
+   "date": "2026-12-11",
    "new": 2
   }
  ],
@@ -401,13 +440,18 @@
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "9 more are priced well under what they usually sell for.",
-  "The Harold Newton that came down earlier is back up for sale at $1,100.",
-  "2 new today: Sam Newton at $5,600; Harold Newton at $1,100.",
-  "3 listings came down today.",
-  "Started reading Chairish: nothing there yet.",
+  "2 new today: James Gibson in Lakeland; unnamed Highwaymen painting in Florida Ridge.",
+  "Rodney Demps dropped $200 to $4,100.",
+  "Mary Ann Carroll dropped $500 to $3,500.",
+  "Al Black dropped $300 to $1,600.",
+  "5 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
+  "Florida Highwaymen Artwork": {
+   "listings": 3,
+   "mark": null
+  },
   "Antiques & Art Highwaymen Gallery": {
    "listings": 69,
    "mark": null
@@ -434,10 +478,6 @@
   },
   "OLLI at FAU Boca Raton": {
    "listings": 1,
-   "mark": null
-  },
-  "Florida Highwaymen Artwork": {
-   "listings": 2,
    "mark": null
   }
  }
