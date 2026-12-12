@@ -1,6 +1,6 @@
 {
- "swept_at": "2026-12-11T03:55+00:00",
- "today": "2026-12-11",
+ "swept_at": "2026-12-12T03:48+00:00",
+ "today": "2026-12-12",
  "sources": {
   "ebay": {
    "state": "needs_key",
@@ -29,7 +29,7 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 63,
+   "read": 62,
    "dupes": 30,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -86,6 +86,11 @@
     "date": "2026-12-11",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-12",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -101,6 +106,11 @@
    },
    {
     "date": "2026-12-11",
+    "state": "online",
+    "read": 166
+   },
+   {
+    "date": "2026-12-12",
     "state": "online",
     "read": 166
    }
@@ -120,6 +130,11 @@
     "date": "2026-12-11",
     "state": "online",
     "read": 116
+   },
+   {
+    "date": "2026-12-12",
+    "state": "online",
+    "read": 116
    }
   ],
   "craigslist": [
@@ -137,6 +152,11 @@
     "date": "2026-12-11",
     "state": "online",
     "read": 63
+   },
+   {
+    "date": "2026-12-12",
+    "state": "online",
+    "read": 62
    }
   ],
   "chairish": [
@@ -152,6 +172,11 @@
    },
    {
     "date": "2026-12-11",
+    "state": "online",
+    "read": 0
+   },
+   {
+    "date": "2026-12-12",
     "state": "online",
     "read": 0
    }
@@ -171,6 +196,11 @@
     "date": "2026-12-11",
     "state": "online",
     "read": 7
+   },
+   {
+    "date": "2026-12-12",
+    "state": "online",
+    "read": 7
    }
   ],
   "alerts": [
@@ -186,6 +216,11 @@
    },
    {
     "date": "2026-12-11",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-12",
     "state": "needs_key",
     "read": 0
    }
@@ -231,10 +266,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-11",
-    "highwaymengallery": "2026-12-11",
-    "highwaymencom": "2026-12-11",
-    "flhwartwork": "2026-12-11"
+    "artspecialists": "2026-12-12",
+    "highwaymengallery": "2026-12-12",
+    "highwaymencom": "2026-12-12",
+    "flhwartwork": "2026-12-12"
    }
   },
   "craigslist": {
@@ -245,14 +280,14 @@
   }
  },
  "counts": {
-  "read": 352,
-  "tossed": 34,
+  "read": 351,
+  "tossed": 33,
   "kept": 288,
   "dupes": 30,
   "confirmed": 287,
   "named": 282,
   "maybe": 1,
-  "new_today": 2
+  "new_today": 1
  },
  "daily": [
   {
@@ -270,6 +305,10 @@
   {
    "date": "2026-12-11",
    "new": 2
+  },
+  {
+   "date": "2026-12-12",
+   "new": 1
   }
  ],
  "values": {
@@ -440,24 +479,26 @@
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "9 more are priced well under what they usually sell for.",
-  "2 new today: James Gibson in Lakeland; unnamed Highwaymen painting in Florida Ridge.",
-  "Rodney Demps dropped $200 to $4,100.",
-  "Mary Ann Carroll dropped $500 to $3,500.",
-  "Al Black dropped $300 to $1,600.",
-  "5 listings came down today.",
+  "The Rodney Demps in Ormond Beach that came down earlier is back up for sale at $395.",
+  "1 new today: Rodney Demps in Ormond Beach at $395.",
+  "James Gibson dropped $250 to $3,749.",
+  "Mary Ann Carroll dropped $100 to $3,400.",
+  "Al Black dropped $225 to $1,875.",
+  "Al Black dropped $270 to $1,645.",
+  "1 listing came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
-  "Florida Highwaymen Artwork": {
-   "listings": 3,
-   "mark": null
-  },
   "Antiques & Art Highwaymen Gallery": {
    "listings": 69,
    "mark": null
   },
   "Highwaymen Art Specialists": {
    "listings": 19,
+   "mark": null
+  },
+  "Florida Highwaymen Artwork": {
+   "listings": 3,
    "mark": null
   },
   "Highwaymen.com": {
