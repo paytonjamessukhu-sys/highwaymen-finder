@@ -1,6 +1,6 @@
 {
- "swept_at": "2026-12-12T03:48+00:00",
- "today": "2026-12-12",
+ "swept_at": "2026-12-13T02:23+00:00",
+ "today": "2026-12-13",
  "sources": {
   "ebay": {
    "state": "needs_key",
@@ -33,7 +33,7 @@
    "dupes": 30,
    "pages_ok": 3,
    "pages_failed": 1,
-   "opened": 1,
+   "opened": 0,
    "elsewhere": 2,
    "series_folded": 24,
    "state": "online"
@@ -56,13 +56,13 @@
   "events": {
    "pages_ok": 1,
    "pages_failed": 0,
-   "past": 0,
+   "past": 1,
    "elsewhere": 0,
    "undated": 0,
    "untitled": 0,
    "festival": "not_checked_today",
    "state": "online",
-   "read": 7
+   "read": 6
   },
   "alerts": {
    "state": "needs_key",
@@ -91,6 +91,11 @@
     "date": "2026-12-12",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-13",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -111,6 +116,11 @@
    },
    {
     "date": "2026-12-12",
+    "state": "online",
+    "read": 166
+   },
+   {
+    "date": "2026-12-13",
     "state": "online",
     "read": 166
    }
@@ -135,6 +145,11 @@
     "date": "2026-12-12",
     "state": "online",
     "read": 116
+   },
+   {
+    "date": "2026-12-13",
+    "state": "online",
+    "read": 116
    }
   ],
   "craigslist": [
@@ -155,6 +170,11 @@
    },
    {
     "date": "2026-12-12",
+    "state": "online",
+    "read": 62
+   },
+   {
+    "date": "2026-12-13",
     "state": "online",
     "read": 62
    }
@@ -179,6 +199,11 @@
     "date": "2026-12-12",
     "state": "online",
     "read": 0
+   },
+   {
+    "date": "2026-12-13",
+    "state": "online",
+    "read": 0
    }
   ],
   "events": [
@@ -201,6 +226,11 @@
     "date": "2026-12-12",
     "state": "online",
     "read": 7
+   },
+   {
+    "date": "2026-12-13",
+    "state": "online",
+    "read": 6
    }
   ],
   "alerts": [
@@ -221,6 +251,11 @@
    },
    {
     "date": "2026-12-12",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-13",
     "state": "needs_key",
     "read": 0
    }
@@ -247,7 +282,7 @@
    "blocked": null
   },
   "www.craigslist.org": {
-   "requests": 6,
+   "requests": 5,
    "blocked": null
   },
   "www.floridahighwaymenartwork.com": {
@@ -266,10 +301,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-12",
-    "highwaymengallery": "2026-12-12",
-    "highwaymencom": "2026-12-12",
-    "flhwartwork": "2026-12-12"
+    "artspecialists": "2026-12-13",
+    "highwaymengallery": "2026-12-13",
+    "highwaymencom": "2026-12-13",
+    "flhwartwork": "2026-12-13"
    }
   },
   "craigslist": {
@@ -280,12 +315,12 @@
   }
  },
  "counts": {
-  "read": 351,
+  "read": 350,
   "tossed": 33,
-  "kept": 288,
+  "kept": 287,
   "dupes": 30,
-  "confirmed": 287,
-  "named": 282,
+  "confirmed": 286,
+  "named": 281,
   "maybe": 1,
   "new_today": 1
  },
@@ -308,6 +343,10 @@
   },
   {
    "date": "2026-12-12",
+   "new": 1
+  },
+  {
+   "date": "2026-12-13",
    "new": 1
   }
  ],
@@ -479,13 +518,8 @@
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "9 more are priced well under what they usually sell for.",
-  "The Rodney Demps in Ormond Beach that came down earlier is back up for sale at $395.",
-  "1 new today: Rodney Demps in Ormond Beach at $395.",
-  "James Gibson dropped $250 to $3,749.",
-  "Mary Ann Carroll dropped $100 to $3,400.",
-  "Al Black dropped $225 to $1,875.",
-  "Al Black dropped $270 to $1,645.",
-  "1 listing came down today.",
+  "1 new today: James Gibson at $3,800.",
+  "2 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
@@ -505,10 +539,6 @@
    "listings": 21,
    "mark": null
   },
-  "Manor Auctions": {
-   "listings": 1,
-   "mark": null
-  },
   "Sunrise Theatre": {
    "listings": 1,
    "mark": null
@@ -518,6 +548,10 @@
    "mark": null
   },
   "OLLI at FAU Boca Raton": {
+   "listings": 1,
+   "mark": null
+  },
+  "Manor Auctions": {
    "listings": 1,
    "mark": null
   }
