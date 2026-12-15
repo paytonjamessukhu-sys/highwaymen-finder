@@ -1,25 +1,25 @@
 {
- "swept_at": "2026-12-14T02:14+00:00",
- "today": "2026-12-14",
+ "swept_at": "2026-12-15T08:00+00:00",
+ "today": "2026-12-15",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 165,
-   "page_says": 165,
-   "cards": 165,
+   "read": 161,
+   "page_says": 161,
+   "cards": 161,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
    "state": "online"
   },
   "dealers": {
-   "sold_skipped": 95,
+   "sold_skipped": 97,
    "carried": 21,
    "state": "online",
-   "read": 116,
+   "read": 115,
    "dealers": {
     "artspecialists": "ok",
     "highwaymengallery": "ok",
@@ -29,7 +29,7 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 60,
+   "read": 61,
    "dupes": 30,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -60,10 +60,9 @@
    "elsewhere": 0,
    "undated": 0,
    "untitled": 0,
-   "festival": "not_posted",
+   "festival": "not_checked_today",
    "state": "online",
-   "read": 6,
-   "note": "festival date for the next edition not posted yet"
+   "read": 8
   },
   "alerts": {
    "state": "needs_key",
@@ -102,6 +101,11 @@
     "date": "2026-12-14",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-15",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -134,6 +138,11 @@
     "date": "2026-12-14",
     "state": "online",
     "read": 165
+   },
+   {
+    "date": "2026-12-15",
+    "state": "online",
+    "read": 161
    }
   ],
   "dealers": [
@@ -166,6 +175,11 @@
     "date": "2026-12-14",
     "state": "online",
     "read": 116
+   },
+   {
+    "date": "2026-12-15",
+    "state": "online",
+    "read": 115
    }
   ],
   "craigslist": [
@@ -198,6 +212,11 @@
     "date": "2026-12-14",
     "state": "online",
     "read": 60
+   },
+   {
+    "date": "2026-12-15",
+    "state": "online",
+    "read": 61
    }
   ],
   "chairish": [
@@ -228,6 +247,11 @@
    },
    {
     "date": "2026-12-14",
+    "state": "online",
+    "read": 0
+   },
+   {
+    "date": "2026-12-15",
     "state": "online",
     "read": 0
    }
@@ -262,6 +286,11 @@
     "date": "2026-12-14",
     "state": "online",
     "read": 6
+   },
+   {
+    "date": "2026-12-15",
+    "state": "online",
+    "read": 8
    }
   ],
   "alerts": [
@@ -294,6 +323,11 @@
     "date": "2026-12-14",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-15",
+    "state": "needs_key",
+    "read": 0
    }
   ]
  },
@@ -317,10 +351,6 @@
    "requests": 5,
    "blocked": null
   },
-  "www.cityoffortpierce.com": {
-   "requests": 2,
-   "blocked": null
-  },
   "www.craigslist.org": {
    "requests": 5,
    "blocked": null
@@ -341,10 +371,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-14",
-    "highwaymengallery": "2026-12-14",
-    "highwaymencom": "2026-12-14",
-    "flhwartwork": "2026-12-14"
+    "artspecialists": "2026-12-15",
+    "highwaymengallery": "2026-12-15",
+    "highwaymencom": "2026-12-15",
+    "flhwartwork": "2026-12-15"
    }
   },
   "craigslist": {
@@ -355,14 +385,14 @@
   }
  },
  "counts": {
-  "read": 347,
-  "tossed": 31,
-  "kept": 286,
+  "read": 345,
+  "tossed": 32,
+  "kept": 283,
   "dupes": 30,
-  "confirmed": 285,
-  "named": 280,
+  "confirmed": 282,
+  "named": 277,
   "maybe": 1,
-  "new_today": 1
+  "new_today": 3
  },
  "daily": [
   {
@@ -392,6 +422,10 @@
   {
    "date": "2026-12-14",
    "new": 1
+  },
+  {
+   "date": "2026-12-15",
+   "new": 3
   }
  ],
  "values": {
@@ -558,21 +592,29 @@
   }
  },
  "briefing": [
-  "Harold Newton at $1,100 \u2014 under a third of what they usually sell for ($6,950).",
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
-  "9 more are priced well under what they usually sell for.",
-  "1 new today: Harold Newton at $9,000.",
-  "2 listings came down today.",
+  "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
+  "8 more are priced well under what they usually sell for.",
+  "3 new today: Harold Newton in Vero Beach at $6,500; Highwaymen auction or sale in Lakeland; Highwaymen auction or sale in Port St. Lucie.",
+  "6 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
-  "Antiques & Art Highwaymen Gallery": {
-   "listings": 69,
+  "Highwaymen Art Specialists": {
+   "listings": 20,
    "mark": null
   },
-  "Highwaymen Art Specialists": {
-   "listings": 19,
+  "Ashley Gibson Barnett Museum of Art": {
+   "listings": 1,
+   "mark": null
+  },
+  "MIDFLORIDA Credit Union Event Center": {
+   "listings": 1,
+   "mark": null
+  },
+  "Antiques & Art Highwaymen Gallery": {
+   "listings": 69,
    "mark": null
   },
   "Florida Highwaymen Artwork": {
