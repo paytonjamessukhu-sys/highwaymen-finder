@@ -1,5 +1,5 @@
 {
- "swept_at": "2026-12-16T04:53+00:00",
+ "swept_at": "2026-12-16T20:04+00:00",
  "today": "2026-12-16",
  "sources": {
   "ebay": {
@@ -7,9 +7,9 @@
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 161,
-   "page_says": 161,
-   "cards": 161,
+   "read": 162,
+   "page_says": 162,
+   "cards": 162,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
@@ -29,8 +29,8 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 59,
-   "dupes": 29,
+   "read": 52,
+   "dupes": 25,
    "pages_ok": 3,
    "pages_failed": 1,
    "opened": 0,
@@ -152,7 +152,7 @@
    {
     "date": "2026-12-16",
     "state": "online",
-    "read": 161
+    "read": 162
    }
   ],
   "dealers": [
@@ -236,7 +236,7 @@
    {
     "date": "2026-12-16",
     "state": "online",
-    "read": 59
+    "read": 52
    }
   ],
   "chairish": [
@@ -420,14 +420,14 @@
   }
  },
  "counts": {
-  "read": 343,
-  "tossed": 31,
-  "kept": 283,
-  "dupes": 29,
-  "confirmed": 282,
-  "named": 277,
+  "read": 337,
+  "tossed": 28,
+  "kept": 284,
+  "dupes": 25,
+  "confirmed": 283,
+  "named": 278,
   "maybe": 1,
-  "new_today": 0
+  "new_today": 2
  },
  "daily": [
   {
@@ -464,7 +464,7 @@
   },
   {
    "date": "2026-12-16",
-   "new": 0
+   "new": 2
   }
  ],
  "values": {
@@ -632,12 +632,11 @@
  },
  "briefing": [
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
+  "Sam Newton at $1,250 \u2014 about a third of what they usually sell for ($3,475).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
-  "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
-  "8 more are priced well under what they usually sell for.",
-  "The Rodney Demps in Ormond Beach that came down earlier is back up for sale at $395.",
-  "No new listings today.",
-  "1 listing came down today.",
+  "9 more are priced well under what they usually sell for.",
+  "2 new today: Alfred Hair at $6,500; Sam Newton at $1,250.",
+  "2 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {

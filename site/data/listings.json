@@ -2,6 +2,73 @@
  "updated": "2026-12-16",
  "listings": [
   {
+   "id": "ebay:198870653302",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/198870653302",
+   "title": "Florida Highwaymen Painting - Sam Newton - Florida Artist",
+   "artist": "Sam Newton",
+   "group": "confirmed",
+   "flags": [
+    "bargain",
+    "under_market"
+   ],
+   "price": 1250,
+   "price_history": [
+    {
+     "date": "2026-12-16",
+     "price": 1250
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/xZQAAeSwvEhrAg-h/s-l500.jpg",
+   "snippet": "Highwaymen artist: Sam Newton",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "status": "live",
+   "posted": "2026-12-15",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 3475,
+    "basis": "sales",
+    "n": 573,
+    "source": "Revere Auctions: median auction price incl. buyer's premium, 573 sales Jul 2023-Jun 2026"
+   },
+   "deal": 0.36
+  },
+  {
+   "id": "ebay:227663636885",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/227663636885",
+   "title": "Florida Highwaymen Alfred Hair On Upson Board",
+   "artist": "Alfred Hair",
+   "group": "confirmed",
+   "flags": [],
+   "price": 6500,
+   "price_history": [
+    {
+     "date": "2026-12-16",
+     "price": 6500
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/s4QAAeSwN01qGaWY/s-l500.jpg",
+   "snippet": "Highwaymen artist: Alfred Hair",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "status": "live",
+   "posted": "2026-12-15",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 4500,
+    "basis": "sales",
+    "n": 81,
+    "source": "Revere Auctions: median auction price incl. buyer's premium, 81 sales Jul 2023-Jun 2026"
+   },
+   "deal": 1.44
+  },
+  {
    "id": "craigslist:esyXh8ErF6VQPzy5Gs1swv",
    "source": "craigslist",
    "url": "https://www.craigslist.org/view/d/ormond-beach-highwaymen-painting/esyXh8ErF6VQPzy5Gs1swv",
@@ -7251,7 +7318,7 @@
    "id": "ebay:186686461648",
    "source": "ebay",
    "url": "https://www.ebay.com/itm/186686461648",
-   "title": "Highwaymen Al Black (B. 1947) Florida Oil On Board Painting. With C.o.a.",
+   "title": "Highwaymen Al Black (1947-2025) Florida Oil On Board Painting. COA",
    "artist": "Al Black",
    "group": "confirmed",
    "flags": [
@@ -7359,40 +7426,6 @@
     "bucket": "L",
     "label": "24 x 36 in"
    }
-  },
-  {
-   "id": "ebay:940149837881",
-   "source": "ebay",
-   "url": "https://www.ebay.com/itm/940149837881",
-   "title": "Charles \"Chico\" Wheeler (American, 1946-2019) Florida Highwaymen Oil On Painting",
-   "artist": "Charles Wheeler",
-   "group": "confirmed",
-   "flags": [
-    "backlog"
-   ],
-   "price": 3000,
-   "price_history": [
-    {
-     "date": "2026-12-09",
-     "price": 3000
-    }
-   ],
-   "image_url": "https://i.ebayimg.com/images/g/SAEAAeSwB1ZrGZvz/s-l500.jpg",
-   "snippet": "Highwaymen artist: Charles Wheeler",
-   "first_seen": "2026-12-09",
-   "last_seen": "2026-12-16",
-   "status": "live",
-   "posted": "2026-12-06",
-   "lanes": [
-    "floridahighwaymen"
-   ],
-   "value": {
-    "typical": 1450,
-    "basis": "sales",
-    "n": 0,
-    "source": "The Highwaymen Collector: 2025 average auction hammer price $1,534, x0.8 to a median and x1.2 for buyer's premium (sale count not published)"
-   },
-   "deal": 2.07
   },
   {
    "id": "ebay:187360398711",
@@ -7864,7 +7897,7 @@
    "id": "ebay:187594849015",
    "source": "ebay",
    "url": "https://www.ebay.com/itm/187594849015",
-   "title": "Al Black Florida Highwaymen, Oil On Board Painting, Sunset Over The Water",
+   "title": "Al Black Florida Highwaymen (1947-2025) Oil On Board Painting",
    "artist": "Al Black",
    "group": "confirmed",
    "flags": [
@@ -8905,7 +8938,7 @@
    "id": "ebay:176576666195",
    "source": "ebay",
    "url": "https://www.ebay.com/itm/176576666195",
-   "title": "Highwaymen Al Black Florida O/masonite Painting 40\" X 33.5\" With COA",
+   "title": "Highwaymen Al Black Florida O/masonite Painting 40\" X 33.5\" COA",
    "artist": "Al Black",
    "group": "confirmed",
    "flags": [
@@ -11364,6 +11397,41 @@
     "bucket": "S",
     "label": "14 x 20 in"
    }
+  },
+  {
+   "id": "ebay:940149837881",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/940149837881",
+   "title": "Charles \"Chico\" Wheeler (American, 1946-2019) Florida Highwaymen Oil On Painting",
+   "artist": "Charles Wheeler",
+   "group": "confirmed",
+   "flags": [
+    "backlog"
+   ],
+   "price": 3000,
+   "price_history": [
+    {
+     "date": "2026-12-09",
+     "price": 3000
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/SAEAAeSwB1ZrGZvz/s-l500.jpg",
+   "snippet": "Highwaymen artist: Charles Wheeler",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
+   "status": "gone",
+   "gone_on": "2026-12-16",
+   "posted": "2026-12-06",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 1450,
+    "basis": "sales",
+    "n": 0,
+    "source": "The Highwaymen Collector: 2025 average auction hammer price $1,534, x0.8 to a median and x1.2 for buyer's premium (sale count not published)"
+   },
+   "deal": 2.07
   },
   {
    "id": "ebay:257514944229",
