@@ -1,15 +1,15 @@
 {
- "swept_at": "2026-12-16T20:04+00:00",
- "today": "2026-12-16",
+ "swept_at": "2026-12-17T16:58+00:00",
+ "today": "2026-12-17",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 162,
-   "page_says": 162,
-   "cards": 162,
+   "read": 161,
+   "page_says": 161,
+   "cards": 161,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
@@ -42,7 +42,7 @@
    "read": 0,
    "pages_ok": 3,
    "pages_failed": 0,
-   "matches": 1,
+   "matches": 0,
    "opened": 0,
    "gone": 0,
    "not_for_sale": 0,
@@ -111,6 +111,11 @@
     "date": "2026-12-16",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-17",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -153,6 +158,11 @@
     "date": "2026-12-16",
     "state": "online",
     "read": 162
+   },
+   {
+    "date": "2026-12-17",
+    "state": "online",
+    "read": 161
    }
   ],
   "dealers": [
@@ -193,6 +203,11 @@
    },
    {
     "date": "2026-12-16",
+    "state": "online",
+    "read": 115
+   },
+   {
+    "date": "2026-12-17",
     "state": "online",
     "read": 115
    }
@@ -237,6 +252,11 @@
     "date": "2026-12-16",
     "state": "online",
     "read": 52
+   },
+   {
+    "date": "2026-12-17",
+    "state": "online",
+    "read": 52
    }
   ],
   "chairish": [
@@ -277,6 +297,11 @@
    },
    {
     "date": "2026-12-16",
+    "state": "online",
+    "read": 0
+   },
+   {
+    "date": "2026-12-17",
     "state": "online",
     "read": 0
    }
@@ -321,6 +346,11 @@
     "date": "2026-12-16",
     "state": "online",
     "read": 8
+   },
+   {
+    "date": "2026-12-17",
+    "state": "online",
+    "read": 8
    }
   ],
   "alerts": [
@@ -361,6 +391,11 @@
    },
    {
     "date": "2026-12-16",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-17",
     "state": "needs_key",
     "read": 0
    }
@@ -406,10 +441,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-16",
-    "highwaymengallery": "2026-12-16",
-    "highwaymencom": "2026-12-16",
-    "flhwartwork": "2026-12-16"
+    "artspecialists": "2026-12-17",
+    "highwaymengallery": "2026-12-17",
+    "highwaymencom": "2026-12-17",
+    "flhwartwork": "2026-12-17"
    }
   },
   "craigslist": {
@@ -420,12 +455,12 @@
   }
  },
  "counts": {
-  "read": 337,
+  "read": 336,
   "tossed": 28,
-  "kept": 284,
+  "kept": 283,
   "dupes": 25,
-  "confirmed": 283,
-  "named": 278,
+  "confirmed": 282,
+  "named": 277,
   "maybe": 1,
   "new_today": 2
  },
@@ -464,6 +499,10 @@
   },
   {
    "date": "2026-12-16",
+   "new": 2
+  },
+  {
+   "date": "2026-12-17",
    "new": 2
   }
  ],
@@ -632,14 +671,20 @@
  },
  "briefing": [
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
-  "Sam Newton at $1,250 \u2014 about a third of what they usually sell for ($3,475).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
-  "9 more are priced well under what they usually sell for.",
-  "2 new today: Alfred Hair at $6,500; Sam Newton at $1,250.",
-  "2 listings came down today.",
+  "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
+  "7 more are priced well under what they usually sell for.",
+  "2 new today: James Gibson at $2,200; Highwaymen auction or sale in Fort Pierce.",
+  "Sylvester Wells dropped $200 to $4,000.",
+  "Rodney Demps dropped $200 to $3,900.",
+  "3 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
+  "Sunrise Theatre": {
+   "listings": 2,
+   "mark": null
+  },
   "Antiques & Art Highwaymen Gallery": {
    "listings": 69,
    "mark": null
@@ -662,10 +707,6 @@
   },
   "Highwaymen.com": {
    "listings": 21,
-   "mark": null
-  },
-  "Sunrise Theatre": {
-   "listings": 1,
    "mark": null
   },
   "A.E. Backus Museum & Gallery": {
