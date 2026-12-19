@@ -1,15 +1,15 @@
 {
- "swept_at": "2026-12-18T16:31+00:00",
- "today": "2026-12-18",
+ "swept_at": "2026-12-19T15:38+00:00",
+ "today": "2026-12-19",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 160,
-   "page_says": 160,
-   "cards": 160,
+   "read": 161,
+   "page_says": 161,
+   "cards": 161,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
@@ -29,7 +29,7 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 51,
+   "read": 52,
    "dupes": 25,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -121,6 +121,11 @@
     "date": "2026-12-18",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-19",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -173,6 +178,11 @@
     "date": "2026-12-18",
     "state": "online",
     "read": 160
+   },
+   {
+    "date": "2026-12-19",
+    "state": "online",
+    "read": 161
    }
   ],
   "dealers": [
@@ -223,6 +233,11 @@
    },
    {
     "date": "2026-12-18",
+    "state": "online",
+    "read": 115
+   },
+   {
+    "date": "2026-12-19",
     "state": "online",
     "read": 115
    }
@@ -277,6 +292,11 @@
     "date": "2026-12-18",
     "state": "online",
     "read": 51
+   },
+   {
+    "date": "2026-12-19",
+    "state": "online",
+    "read": 52
    }
   ],
   "chairish": [
@@ -327,6 +347,11 @@
    },
    {
     "date": "2026-12-18",
+    "state": "online",
+    "read": 0
+   },
+   {
+    "date": "2026-12-19",
     "state": "online",
     "read": 0
    }
@@ -381,6 +406,11 @@
     "date": "2026-12-18",
     "state": "online",
     "read": 8
+   },
+   {
+    "date": "2026-12-19",
+    "state": "online",
+    "read": 8
    }
   ],
   "alerts": [
@@ -433,6 +463,11 @@
     "date": "2026-12-18",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-19",
+    "state": "needs_key",
+    "read": 0
    }
   ]
  },
@@ -476,10 +511,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-18",
-    "highwaymengallery": "2026-12-18",
-    "highwaymencom": "2026-12-18",
-    "flhwartwork": "2026-12-18"
+    "artspecialists": "2026-12-19",
+    "highwaymengallery": "2026-12-19",
+    "highwaymencom": "2026-12-19",
+    "flhwartwork": "2026-12-19"
    }
   },
   "craigslist": {
@@ -490,14 +525,14 @@
   }
  },
  "counts": {
-  "read": 334,
-  "tossed": 27,
-  "kept": 282,
+  "read": 336,
+  "tossed": 28,
+  "kept": 283,
   "dupes": 25,
-  "confirmed": 281,
-  "named": 276,
+  "confirmed": 282,
+  "named": 277,
   "maybe": 1,
-  "new_today": 0
+  "new_today": 1
  },
  "daily": [
   {
@@ -543,6 +578,10 @@
   {
    "date": "2026-12-18",
    "new": 0
+  },
+  {
+   "date": "2026-12-19",
+   "new": 1
   }
  ],
  "values": {
@@ -712,10 +751,8 @@
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
-  "7 more are priced well under what they usually sell for.",
-  "No new listings today.",
-  "James Gibson dropped $400 to $1,800.",
-  "1 listing came down today.",
+  "8 more are priced well under what they usually sell for.",
+  "1 new today: John Maynor at $1,000.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
