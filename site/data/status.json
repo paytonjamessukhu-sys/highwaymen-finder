@@ -1,15 +1,15 @@
 {
- "swept_at": "2026-12-19T15:38+00:00",
- "today": "2026-12-19",
+ "swept_at": "2026-12-20T15:52+00:00",
+ "today": "2026-12-20",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 161,
-   "page_says": 161,
-   "cards": 161,
+   "read": 160,
+   "page_says": 160,
+   "cards": 160,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
@@ -29,7 +29,7 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 52,
+   "read": 49,
    "dupes": 25,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -40,9 +40,9 @@
   },
   "chairish": {
    "read": 0,
-   "pages_ok": 3,
+   "pages_ok": 0,
    "pages_failed": 0,
-   "matches": 1,
+   "matches": 0,
    "opened": 0,
    "gone": 0,
    "not_for_sale": 0,
@@ -51,7 +51,8 @@
    "fetch_errors": 0,
    "waiting": 0,
    "turned_down_before": 0,
-   "state": "online"
+   "state": "failed",
+   "note": "sitemap index: HTTPError"
   },
   "events": {
    "pages_ok": 1,
@@ -126,6 +127,11 @@
     "date": "2026-12-19",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-20",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -183,6 +189,11 @@
     "date": "2026-12-19",
     "state": "online",
     "read": 161
+   },
+   {
+    "date": "2026-12-20",
+    "state": "online",
+    "read": 160
    }
   ],
   "dealers": [
@@ -238,6 +249,11 @@
    },
    {
     "date": "2026-12-19",
+    "state": "online",
+    "read": 115
+   },
+   {
+    "date": "2026-12-20",
     "state": "online",
     "read": 115
    }
@@ -297,6 +313,11 @@
     "date": "2026-12-19",
     "state": "online",
     "read": 52
+   },
+   {
+    "date": "2026-12-20",
+    "state": "online",
+    "read": 49
    }
   ],
   "chairish": [
@@ -354,6 +375,11 @@
     "date": "2026-12-19",
     "state": "online",
     "read": 0
+   },
+   {
+    "date": "2026-12-20",
+    "state": "failed",
+    "read": 0
    }
   ],
   "events": [
@@ -409,6 +435,11 @@
    },
    {
     "date": "2026-12-19",
+    "state": "online",
+    "read": 8
+   },
+   {
+    "date": "2026-12-20",
     "state": "online",
     "read": 8
    }
@@ -468,6 +499,11 @@
     "date": "2026-12-19",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-20",
+    "state": "needs_key",
+    "read": 0
    }
   ]
  },
@@ -488,7 +524,7 @@
    "blocked": null
   },
   "www.chairish.com": {
-   "requests": 5,
+   "requests": 2,
    "blocked": null
   },
   "www.craigslist.org": {
@@ -511,10 +547,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-19",
-    "highwaymengallery": "2026-12-19",
-    "highwaymencom": "2026-12-19",
-    "flhwartwork": "2026-12-19"
+    "artspecialists": "2026-12-20",
+    "highwaymengallery": "2026-12-20",
+    "highwaymencom": "2026-12-20",
+    "flhwartwork": "2026-12-20"
    }
   },
   "craigslist": {
@@ -525,14 +561,14 @@
   }
  },
  "counts": {
-  "read": 336,
-  "tossed": 28,
-  "kept": 283,
+  "read": 332,
+  "tossed": 25,
+  "kept": 282,
   "dupes": 25,
-  "confirmed": 282,
-  "named": 277,
+  "confirmed": 281,
+  "named": 276,
   "maybe": 1,
-  "new_today": 1
+  "new_today": 0
  },
  "daily": [
   {
@@ -582,6 +618,10 @@
   {
    "date": "2026-12-19",
    "new": 1
+  },
+  {
+   "date": "2026-12-20",
+   "new": 0
   }
  ],
  "values": {
@@ -752,7 +792,9 @@
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
   "8 more are priced well under what they usually sell for.",
-  "1 new today: John Maynor at $1,000.",
+  "No new listings today.",
+  "1 listing came down today.",
+  "Chairish could not be reached today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
