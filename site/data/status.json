@@ -1,15 +1,15 @@
 {
- "swept_at": "2026-12-20T15:52+00:00",
- "today": "2026-12-20",
+ "swept_at": "2026-12-21T19:58+00:00",
+ "today": "2026-12-21",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 160,
-   "page_says": 160,
-   "cards": 160,
+   "read": 158,
+   "page_says": 158,
+   "cards": 158,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
@@ -29,7 +29,7 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 49,
+   "read": 51,
    "dupes": 25,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -40,9 +40,9 @@
   },
   "chairish": {
    "read": 0,
-   "pages_ok": 0,
+   "pages_ok": 3,
    "pages_failed": 0,
-   "matches": 0,
+   "matches": 1,
    "opened": 0,
    "gone": 0,
    "not_for_sale": 0,
@@ -51,8 +51,7 @@
    "fetch_errors": 0,
    "waiting": 0,
    "turned_down_before": 0,
-   "state": "failed",
-   "note": "sitemap index: HTTPError"
+   "state": "online"
   },
   "events": {
    "pages_ok": 1,
@@ -61,9 +60,10 @@
    "elsewhere": 0,
    "undated": 0,
    "untitled": 0,
-   "festival": "not_checked_today",
+   "festival": "not_posted",
    "state": "online",
-   "read": 8
+   "read": 8,
+   "note": "festival date for the next edition not posted yet"
   },
   "alerts": {
    "state": "needs_key",
@@ -132,6 +132,11 @@
     "date": "2026-12-20",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-21",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -194,6 +199,11 @@
     "date": "2026-12-20",
     "state": "online",
     "read": 160
+   },
+   {
+    "date": "2026-12-21",
+    "state": "online",
+    "read": 158
    }
   ],
   "dealers": [
@@ -254,6 +264,11 @@
    },
    {
     "date": "2026-12-20",
+    "state": "online",
+    "read": 115
+   },
+   {
+    "date": "2026-12-21",
     "state": "online",
     "read": 115
    }
@@ -318,6 +333,11 @@
     "date": "2026-12-20",
     "state": "online",
     "read": 49
+   },
+   {
+    "date": "2026-12-21",
+    "state": "online",
+    "read": 51
    }
   ],
   "chairish": [
@@ -380,6 +400,11 @@
     "date": "2026-12-20",
     "state": "failed",
     "read": 0
+   },
+   {
+    "date": "2026-12-21",
+    "state": "online",
+    "read": 0
    }
   ],
   "events": [
@@ -440,6 +465,11 @@
    },
    {
     "date": "2026-12-20",
+    "state": "online",
+    "read": 8
+   },
+   {
+    "date": "2026-12-21",
     "state": "online",
     "read": 8
    }
@@ -504,6 +534,11 @@
     "date": "2026-12-20",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-21",
+    "state": "needs_key",
+    "read": 0
    }
   ]
  },
@@ -524,6 +559,10 @@
    "blocked": null
   },
   "www.chairish.com": {
+   "requests": 5,
+   "blocked": null
+  },
+  "www.cityoffortpierce.com": {
    "requests": 2,
    "blocked": null
   },
@@ -547,10 +586,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-20",
-    "highwaymengallery": "2026-12-20",
-    "highwaymencom": "2026-12-20",
-    "flhwartwork": "2026-12-20"
+    "artspecialists": "2026-12-21",
+    "highwaymengallery": "2026-12-21",
+    "highwaymencom": "2026-12-21",
+    "flhwartwork": "2026-12-21"
    }
   },
   "craigslist": {
@@ -562,13 +601,13 @@
  },
  "counts": {
   "read": 332,
-  "tossed": 25,
-  "kept": 282,
+  "tossed": 27,
+  "kept": 280,
   "dupes": 25,
-  "confirmed": 281,
-  "named": 276,
+  "confirmed": 279,
+  "named": 274,
   "maybe": 1,
-  "new_today": 0
+  "new_today": 1
  },
  "daily": [
   {
@@ -622,6 +661,10 @@
   {
    "date": "2026-12-20",
    "new": 0
+  },
+  {
+   "date": "2026-12-21",
+   "new": 1
   }
  ],
  "values": {
@@ -791,10 +834,10 @@
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
-  "8 more are priced well under what they usually sell for.",
-  "No new listings today.",
-  "1 listing came down today.",
-  "Chairish could not be reached today.",
+  "7 more are priced well under what they usually sell for.",
+  "The Sam Newton that came down earlier is back up for sale at $2,800.",
+  "1 new today: Sam Newton at $2,800.",
+  "3 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
