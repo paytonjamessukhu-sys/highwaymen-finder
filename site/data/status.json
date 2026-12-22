@@ -1,6 +1,6 @@
 {
- "swept_at": "2026-12-21T19:58+00:00",
- "today": "2026-12-21",
+ "swept_at": "2026-12-22T17:43+00:00",
+ "today": "2026-12-22",
  "sources": {
   "ebay": {
    "state": "needs_key",
@@ -29,7 +29,7 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 51,
+   "read": 50,
    "dupes": 25,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -39,11 +39,11 @@
    "state": "online"
   },
   "chairish": {
-   "read": 0,
+   "read": 1,
    "pages_ok": 3,
    "pages_failed": 0,
-   "matches": 1,
-   "opened": 0,
+   "matches": 2,
+   "opened": 1,
    "gone": 0,
    "not_for_sale": 0,
    "unreadable": 0,
@@ -60,10 +60,9 @@
    "elsewhere": 0,
    "undated": 0,
    "untitled": 0,
-   "festival": "not_posted",
+   "festival": "not_checked_today",
    "state": "online",
-   "read": 8,
-   "note": "festival date for the next edition not posted yet"
+   "read": 8
   },
   "alerts": {
    "state": "needs_key",
@@ -137,6 +136,11 @@
     "date": "2026-12-21",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-22",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
@@ -202,6 +206,11 @@
    },
    {
     "date": "2026-12-21",
+    "state": "online",
+    "read": 158
+   },
+   {
+    "date": "2026-12-22",
     "state": "online",
     "read": 158
    }
@@ -271,6 +280,11 @@
     "date": "2026-12-21",
     "state": "online",
     "read": 115
+   },
+   {
+    "date": "2026-12-22",
+    "state": "online",
+    "read": 115
    }
   ],
   "craigslist": [
@@ -338,6 +352,11 @@
     "date": "2026-12-21",
     "state": "online",
     "read": 51
+   },
+   {
+    "date": "2026-12-22",
+    "state": "online",
+    "read": 50
    }
   ],
   "chairish": [
@@ -405,6 +424,11 @@
     "date": "2026-12-21",
     "state": "online",
     "read": 0
+   },
+   {
+    "date": "2026-12-22",
+    "state": "online",
+    "read": 1
    }
   ],
   "events": [
@@ -470,6 +494,11 @@
    },
    {
     "date": "2026-12-21",
+    "state": "online",
+    "read": 8
+   },
+   {
+    "date": "2026-12-22",
     "state": "online",
     "read": 8
    }
@@ -539,6 +568,11 @@
     "date": "2026-12-21",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-22",
+    "state": "needs_key",
+    "read": 0
    }
   ]
  },
@@ -559,11 +593,7 @@
    "blocked": null
   },
   "www.chairish.com": {
-   "requests": 5,
-   "blocked": null
-  },
-  "www.cityoffortpierce.com": {
-   "requests": 2,
+   "requests": 6,
    "blocked": null
   },
   "www.craigslist.org": {
@@ -586,10 +616,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-21",
-    "highwaymengallery": "2026-12-21",
-    "highwaymencom": "2026-12-21",
-    "flhwartwork": "2026-12-21"
+    "artspecialists": "2026-12-22",
+    "highwaymengallery": "2026-12-22",
+    "highwaymencom": "2026-12-22",
+    "flhwartwork": "2026-12-22"
    }
   },
   "craigslist": {
@@ -607,13 +637,9 @@
   "confirmed": 279,
   "named": 274,
   "maybe": 1,
-  "new_today": 1
+  "new_today": 2
  },
  "daily": [
-  {
-   "date": "2026-12-08",
-   "new": 8
-  },
   {
    "date": "2026-12-09",
    "new": 0
@@ -665,6 +691,10 @@
   {
    "date": "2026-12-21",
    "new": 1
+  },
+  {
+   "date": "2026-12-22",
+   "new": 2
   }
  ],
  "values": {
@@ -835,12 +865,17 @@
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
   "7 more are priced well under what they usually sell for.",
-  "The Sam Newton that came down earlier is back up for sale at $2,800.",
-  "1 new today: Sam Newton at $2,800.",
-  "3 listings came down today.",
+  "The Robert Lewis that came down earlier is back up for sale at $939.",
+  "2 new today: Robert Lewis in Los Angeles at $1,440; Robert Lewis at $939.",
+  "Sam Newton dropped $211 to $3,850.",
+  "2 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
+  "Sunbeam Vintage": {
+   "listings": 1,
+   "mark": null
+  },
   "Antiques & Art Highwaymen Gallery": {
    "listings": 69,
    "mark": null
