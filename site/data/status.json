@@ -1,35 +1,35 @@
 {
- "swept_at": "2026-12-22T17:43+00:00",
- "today": "2026-12-22",
+ "swept_at": "2026-12-23T17:37+00:00",
+ "today": "2026-12-23",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 158,
-   "page_says": 158,
-   "cards": 158,
+   "read": 156,
+   "page_says": 156,
+   "cards": 156,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
    "state": "online"
   },
   "dealers": {
-   "sold_skipped": 97,
-   "carried": 21,
+   "sold_skipped": 100,
+   "carried": 0,
    "state": "online",
-   "read": 115,
+   "read": 114,
    "dealers": {
     "artspecialists": "ok",
     "highwaymengallery": "ok",
-    "highwaymencom": "unchanged",
+    "highwaymencom": "ok",
     "flhwartwork": "ok"
    },
-   "requests": 4
+   "requests": 5
   },
   "craigslist": {
-   "read": 50,
+   "read": 51,
    "dupes": 25,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -43,7 +43,7 @@
    "pages_ok": 3,
    "pages_failed": 0,
    "matches": 2,
-   "opened": 1,
+   "opened": 0,
    "gone": 0,
    "not_for_sale": 0,
    "unreadable": 0,
@@ -72,11 +72,6 @@
  },
  "history": {
   "ebay": [
-   {
-    "date": "2026-12-09",
-    "state": "needs_key",
-    "read": 0
-   },
    {
     "date": "2026-12-10",
     "state": "needs_key",
@@ -141,14 +136,14 @@
     "date": "2026-12-22",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-23",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
-   {
-    "date": "2026-12-09",
-    "state": "online",
-    "read": 166
-   },
    {
     "date": "2026-12-10",
     "state": "online",
@@ -213,14 +208,14 @@
     "date": "2026-12-22",
     "state": "online",
     "read": 158
+   },
+   {
+    "date": "2026-12-23",
+    "state": "online",
+    "read": 156
    }
   ],
   "dealers": [
-   {
-    "date": "2026-12-09",
-    "state": "online",
-    "read": 117
-   },
    {
     "date": "2026-12-10",
     "state": "online",
@@ -285,14 +280,14 @@
     "date": "2026-12-22",
     "state": "online",
     "read": 115
+   },
+   {
+    "date": "2026-12-23",
+    "state": "online",
+    "read": 114
    }
   ],
   "craigslist": [
-   {
-    "date": "2026-12-09",
-    "state": "online",
-    "read": 67
-   },
    {
     "date": "2026-12-10",
     "state": "online",
@@ -357,14 +352,14 @@
     "date": "2026-12-22",
     "state": "online",
     "read": 50
+   },
+   {
+    "date": "2026-12-23",
+    "state": "online",
+    "read": 51
    }
   ],
   "chairish": [
-   {
-    "date": "2026-12-09",
-    "state": "failed",
-    "read": 0
-   },
    {
     "date": "2026-12-10",
     "state": "online",
@@ -429,14 +424,14 @@
     "date": "2026-12-22",
     "state": "online",
     "read": 1
+   },
+   {
+    "date": "2026-12-23",
+    "state": "online",
+    "read": 1
    }
   ],
   "events": [
-   {
-    "date": "2026-12-09",
-    "state": "online",
-    "read": 7
-   },
    {
     "date": "2026-12-10",
     "state": "online",
@@ -499,17 +494,17 @@
    },
    {
     "date": "2026-12-22",
+    "state": "online",
+    "read": 8
+   },
+   {
+    "date": "2026-12-23",
     "state": "online",
     "read": 8
    }
   ],
   "alerts": [
    {
-    "date": "2026-12-09",
-    "state": "needs_key",
-    "read": 0
-   },
-   {
     "date": "2026-12-10",
     "state": "needs_key",
     "read": 0
@@ -571,6 +566,11 @@
    },
    {
     "date": "2026-12-22",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-23",
     "state": "needs_key",
     "read": 0
    }
@@ -585,7 +585,7 @@
  },
  "hosts": {
   "highwaymen.com": {
-   "requests": 2,
+   "requests": 3,
    "blocked": null
   },
   "highwaymenartspecialists.com": {
@@ -593,7 +593,7 @@
    "blocked": null
   },
   "www.chairish.com": {
-   "requests": 6,
+   "requests": 5,
    "blocked": null
   },
   "www.craigslist.org": {
@@ -616,10 +616,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-22",
-    "highwaymengallery": "2026-12-22",
-    "highwaymencom": "2026-12-22",
-    "flhwartwork": "2026-12-22"
+    "artspecialists": "2026-12-23",
+    "highwaymengallery": "2026-12-23",
+    "highwaymencom": "2026-12-23",
+    "flhwartwork": "2026-12-23"
    }
   },
   "craigslist": {
@@ -630,20 +630,16 @@
   }
  },
  "counts": {
-  "read": 332,
+  "read": 330,
   "tossed": 27,
-  "kept": 280,
+  "kept": 278,
   "dupes": 25,
-  "confirmed": 279,
-  "named": 274,
+  "confirmed": 277,
+  "named": 272,
   "maybe": 1,
-  "new_today": 2
+  "new_today": 0
  },
  "daily": [
-  {
-   "date": "2026-12-09",
-   "new": 0
-  },
   {
    "date": "2026-12-10",
    "new": 2
@@ -695,6 +691,10 @@
   {
    "date": "2026-12-22",
    "new": 2
+  },
+  {
+   "date": "2026-12-23",
+   "new": 0
   }
  ],
  "values": {
@@ -864,18 +864,12 @@
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
-  "7 more are priced well under what they usually sell for.",
-  "The Robert Lewis that came down earlier is back up for sale at $939.",
-  "2 new today: Robert Lewis in Los Angeles at $1,440; Robert Lewis at $939.",
-  "Sam Newton dropped $211 to $3,850.",
-  "2 listings came down today.",
+  "6 more are priced well under what they usually sell for.",
+  "No new listings today.",
+  "3 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
-  "Sunbeam Vintage": {
-   "listings": 1,
-   "mark": null
-  },
   "Antiques & Art Highwaymen Gallery": {
    "listings": 69,
    "mark": null
@@ -909,6 +903,10 @@
    "mark": null
   },
   "OLLI at FAU Boca Raton": {
+   "listings": 1,
+   "mark": null
+  },
+  "Sunbeam Vintage": {
    "listings": 1,
    "mark": null
   },
