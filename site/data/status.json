@@ -1,6 +1,6 @@
 {
- "swept_at": "2026-12-25T17:25+00:00",
- "today": "2026-12-25",
+ "swept_at": "2026-12-26T16:41+00:00",
+ "today": "2026-12-26",
  "sources": {
   "ebay": {
    "state": "needs_key",
@@ -74,11 +74,6 @@
  "history": {
   "ebay": [
    {
-    "date": "2026-12-12",
-    "state": "needs_key",
-    "read": 0
-   },
-   {
     "date": "2026-12-13",
     "state": "needs_key",
     "read": 0
@@ -142,14 +137,14 @@
     "date": "2026-12-25",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-26",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
-   {
-    "date": "2026-12-12",
-    "state": "online",
-    "read": 166
-   },
    {
     "date": "2026-12-13",
     "state": "online",
@@ -214,14 +209,14 @@
     "date": "2026-12-25",
     "state": "online",
     "read": 157
+   },
+   {
+    "date": "2026-12-26",
+    "state": "online",
+    "read": 157
    }
   ],
   "dealers": [
-   {
-    "date": "2026-12-12",
-    "state": "online",
-    "read": 116
-   },
    {
     "date": "2026-12-13",
     "state": "online",
@@ -286,14 +281,14 @@
     "date": "2026-12-25",
     "state": "online",
     "read": 116
+   },
+   {
+    "date": "2026-12-26",
+    "state": "online",
+    "read": 116
    }
   ],
   "craigslist": [
-   {
-    "date": "2026-12-12",
-    "state": "online",
-    "read": 62
-   },
    {
     "date": "2026-12-13",
     "state": "online",
@@ -358,14 +353,14 @@
     "date": "2026-12-25",
     "state": "online",
     "read": 49
+   },
+   {
+    "date": "2026-12-26",
+    "state": "online",
+    "read": 49
    }
   ],
   "chairish": [
-   {
-    "date": "2026-12-12",
-    "state": "online",
-    "read": 0
-   },
    {
     "date": "2026-12-13",
     "state": "online",
@@ -430,14 +425,14 @@
     "date": "2026-12-25",
     "state": "online",
     "read": 1
+   },
+   {
+    "date": "2026-12-26",
+    "state": "online",
+    "read": 1
    }
   ],
   "events": [
-   {
-    "date": "2026-12-12",
-    "state": "online",
-    "read": 7
-   },
    {
     "date": "2026-12-13",
     "state": "online",
@@ -500,17 +495,17 @@
    },
    {
     "date": "2026-12-25",
+    "state": "online",
+    "read": 9
+   },
+   {
+    "date": "2026-12-26",
     "state": "online",
     "read": 9
    }
   ],
   "alerts": [
    {
-    "date": "2026-12-12",
-    "state": "needs_key",
-    "read": 0
-   },
-   {
     "date": "2026-12-13",
     "state": "needs_key",
     "read": 0
@@ -572,6 +567,11 @@
    },
    {
     "date": "2026-12-25",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-26",
     "state": "needs_key",
     "read": 0
    }
@@ -618,9 +618,9 @@
   "dealers": {
    "last_ok": {
     "artspecialists": "2026-12-24",
-    "highwaymengallery": "2026-12-25",
-    "highwaymencom": "2026-12-25",
-    "flhwartwork": "2026-12-25"
+    "highwaymengallery": "2026-12-26",
+    "highwaymencom": "2026-12-26",
+    "flhwartwork": "2026-12-26"
    }
   },
   "craigslist": {
@@ -638,13 +638,9 @@
   "confirmed": 280,
   "named": 274,
   "maybe": 1,
-  "new_today": 2
+  "new_today": 0
  },
  "daily": [
-  {
-   "date": "2026-12-12",
-   "new": 1
-  },
   {
    "date": "2026-12-13",
    "new": 1
@@ -696,6 +692,10 @@
   {
    "date": "2026-12-25",
    "new": 2
+  },
+  {
+   "date": "2026-12-26",
+   "new": 0
   }
  ],
  "values": {
@@ -866,7 +866,9 @@
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
   "7 more are priced well under what they usually sell for.",
-  "2 new today: Alfred Hair at $8,800; Harold Newton at $5,600.",
+  "The Johnny Daniels that came down earlier is back up for sale at $2,600.",
+  "No new listings today.",
+  "James Gibson dropped $1,000 to $3,999.",
   "1 listing came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
