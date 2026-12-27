@@ -1,6 +1,307 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "listings": [
+  {
+   "id": "craigslist:fqeJ5L5dhs5oWLcNKdEyyq",
+   "source": "craigslist",
+   "url": "https://www.craigslist.org/view/d/jensen-beach-highwaymen-original-sam/fqeJ5L5dhs5oWLcNKdEyyq",
+   "title": "Highwaymen Original Sam Newton-Tangerine Treasure 24x48",
+   "artist": "Sam Newton",
+   "group": "confirmed",
+   "flags": [],
+   "price": 4950,
+   "price_history": [
+    {
+     "date": "2026-12-27",
+     "price": 4950
+    }
+   ],
+   "town": "Jensen Beach",
+   "region": "treasure",
+   "snippet": "Highwaymen Original Sam Newton-Tangerine Treasure 24x48 $4,950 Just listed in Jensen Beach \ufeffDoor pickup Details Condition Used - like new Original Highwaymen Sam Newton Sofa Size Painting 24x48, framed to 27x51. Sam Newt",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "state": "fl",
+   "lat": 27.32,
+   "lon": -80.23,
+   "geo": "pin",
+   "posted": "2026-12-27",
+   "lanes": [
+    "craigslist"
+   ],
+   "pin_accuracy": 10,
+   "value": {
+    "typical": 4850,
+    "basis": "sales",
+    "n": 573,
+    "source": "Revere Auctions: median auction price incl. buyer's premium, 573 sales Jul 2023-Jun 2026; sized by The Highwaymen Collector's 2025 averages for all artists' paintings 24x36 and up: 1.40 x the overall average",
+    "artist_typical": 3475,
+    "size": "24 x 48 in",
+    "bucket": "L",
+    "size_basis": "all"
+   },
+   "deal": 1.02,
+   "size": {
+    "w": 24.0,
+    "h": 48.0,
+    "area": 1152,
+    "bucket": "L",
+    "label": "24 x 48 in"
+   }
+  },
+  {
+   "id": "craigslist:egejyvvKNi4C6k46zKX4Bj",
+   "source": "craigslist",
+   "url": "https://www.craigslist.org/view/d/jensen-beach-original-highwaymen-ra/egejyvvKNi4C6k46zKX4Bj",
+   "title": "Original Highwaymen R.A. McLendon 24x36",
+   "artist": "Roy McLendon",
+   "group": "confirmed",
+   "flags": [
+    "relisted"
+   ],
+   "price": 3600,
+   "price_history": [
+    {
+     "date": "2026-12-27",
+     "price": 3600
+    }
+   ],
+   "town": "Jensen Beach",
+   "region": "treasure",
+   "snippet": "Original Highwaymen R.A. McLendon Oil on Upson signed lower right Executed with brush and palette knife. 24x36 framed to 28x40. Price $3600 Authenticity Guaranteed! Shipping available for additional cost",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "state": "fl",
+   "lat": 27.32,
+   "lon": -80.23,
+   "geo": "pin",
+   "posted": "2026-12-27",
+   "lanes": [
+    "craigslist"
+   ],
+   "pin_accuracy": 10,
+   "value": {
+    "typical": 4600,
+    "basis": "sales",
+    "n": 102,
+    "source": "Revere Auctions: median auction price incl. buyer's premium, 102 sales Jul 2023-Jun 2026; sized by The Highwaymen Collector's 2025 averages for all artists' paintings 24x36 and up: 1.40 x the overall average",
+    "artist_typical": 3275,
+    "size": "24 x 36 in",
+    "bucket": "L",
+    "size_basis": "all"
+   },
+   "deal": 0.78,
+   "size": {
+    "w": 24.0,
+    "h": 36.0,
+    "area": 864,
+    "bucket": "L",
+    "label": "24 x 36 in"
+   },
+   "relist_of": "craigslist:7vwbrHtRx2XnVk9iwc9XwS"
+  },
+  {
+   "id": "craigslist:pMWDHneVJAynibgiHhF36K",
+   "source": "craigslist",
+   "url": "https://www.craigslist.org/view/d/jensen-beach-beautiful-original/pMWDHneVJAynibgiHhF36K",
+   "title": "Beautiful Original Highwaymen Al Black 24x36",
+   "artist": "Al Black",
+   "group": "confirmed",
+   "flags": [
+    "relisted"
+   ],
+   "price": 2500,
+   "price_history": [
+    {
+     "date": "2026-12-27",
+     "price": 2500
+    }
+   ],
+   "town": "Jensen Beach",
+   "region": "treasure",
+   "snippet": "Beautiful Original Highwaymen Al Black Signed Board Size 24x36 Framed to 29x41 Oil on Masonite Comes with Photo of Al Black holding the painting, at the time it was purchased. Price $2500",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "state": "fl",
+   "lat": 27.32,
+   "lon": -80.23,
+   "geo": "pin",
+   "posted": "2026-12-27",
+   "lanes": [
+    "craigslist"
+   ],
+   "pin_accuracy": 10,
+   "value": {
+    "typical": 1250,
+    "basis": "sales",
+    "n": 0,
+    "source": "The Highwaymen Collector: 2025 average auction hammer price $930, x0.8 to a median and x1.2 for buyer's premium (sale count not published); sized by The Highwaymen Collector's 2025 averages for all artists' paintings 24x36 and up: 1.40 x the overall average",
+    "artist_typical": 900,
+    "size": "24 x 36 in",
+    "bucket": "L",
+    "size_basis": "all"
+   },
+   "deal": 2.0,
+   "size": {
+    "w": 24.0,
+    "h": 36.0,
+    "area": 864,
+    "bucket": "L",
+    "label": "24 x 36 in"
+   },
+   "relist_of": "craigslist:4UVztrzSSRYCwScSiYhQKk"
+  },
+  {
+   "id": "craigslist:7oBpu9UDwiChrSJGRW2rmn",
+   "source": "craigslist",
+   "url": "https://www.craigslist.org/view/d/jensen-beach-original-highway-al-black/7oBpu9UDwiChrSJGRW2rmn",
+   "title": "Original Highway Al Black 24x30",
+   "artist": "Al Black",
+   "group": "confirmed",
+   "flags": [
+    "relisted"
+   ],
+   "price": 1900,
+   "price_history": [
+    {
+     "date": "2026-12-27",
+     "price": 1900
+    }
+   ],
+   "town": "Jensen Beach",
+   "region": "treasure",
+   "snippet": "Original Highwaymen Al Black 24x30 Framed to 35x29 Oil on Masonite Signed Lower right $1900",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "state": "fl",
+   "lat": 27.32,
+   "lon": -80.23,
+   "geo": "pin",
+   "posted": "2026-12-27",
+   "lanes": [
+    "craigslist"
+   ],
+   "pin_accuracy": 10,
+   "value": {
+    "typical": 850,
+    "basis": "sales",
+    "n": 0,
+    "source": "The Highwaymen Collector: 2025 average auction hammer price $930, x0.8 to a median and x1.2 for buyer's premium (sale count not published); sized by The Highwaymen Collector's 2025 averages for all artists' paintings between 16x20 and 24x36: 0.94 x the overall average",
+    "artist_typical": 900,
+    "size": "24 x 30 in",
+    "bucket": "M",
+    "size_basis": "all"
+   },
+   "deal": 2.24,
+   "size": {
+    "w": 24.0,
+    "h": 30.0,
+    "area": 720,
+    "bucket": "M",
+    "label": "24 x 30 in"
+   },
+   "relist_of": "craigslist:s22ggA3YJmuUUm2tJfawt4"
+  },
+  {
+   "id": "ebay:801086678332",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/801086678332",
+   "title": "Alfred Hair \"Florida Everglades\" | Original Framed Painting | Florida Highwaymen",
+   "artist": "Alfred Hair",
+   "group": "confirmed",
+   "flags": [],
+   "price": 12000,
+   "price_history": [
+    {
+     "date": "2026-12-27",
+     "price": 12000
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/hy4AAeSw-UNq4S~e/s-l500.jpg",
+   "snippet": "Highwaymen artist: Alfred Hair",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "posted": "2026-12-26",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 4500,
+    "basis": "sales",
+    "n": 81,
+    "source": "Revere Auctions: median auction price incl. buyer's premium, 81 sales Jul 2023-Jun 2026"
+   },
+   "deal": 2.67
+  },
+  {
+   "id": "ebay:801086775431",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/801086775431",
+   "title": "Charles \"Chico\" Wheeler Loxahatchee Sunset Original Painting Florida Highwaymen",
+   "artist": "Charles Wheeler",
+   "group": "confirmed",
+   "flags": [],
+   "price": 4000,
+   "price_history": [
+    {
+     "date": "2026-12-27",
+     "price": 4000
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/E1AAAeSwWhNrMFtQ/s-l500.jpg",
+   "snippet": "Highwaymen artist: Charles Wheeler",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "posted": "2026-12-27",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 1450,
+    "basis": "sales",
+    "n": 0,
+    "source": "The Highwaymen Collector: 2025 average auction hammer price $1,534, x0.8 to a median and x1.2 for buyer's premium (sale count not published)"
+   },
+   "deal": 2.76
+  },
+  {
+   "id": "ebay:206793079400",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/206793079400",
+   "title": "James Gibson \"Saint Lucie River\" | Original Framed Painting | Florida Highwaymen",
+   "artist": "James Gibson",
+   "group": "confirmed",
+   "flags": [],
+   "price": 4000,
+   "price_history": [
+    {
+     "date": "2026-12-27",
+     "price": 4000
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/H0cAAeSwMt1rMFTw/s-l500.jpg",
+   "snippet": "Highwaymen artist: James Gibson",
+   "first_seen": "2026-12-27",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "posted": "2026-12-27",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 2150,
+    "basis": "sales",
+    "n": 0,
+    "source": "The Highwaymen Collector: 2025 average auction hammer price $2,257, x0.8 to a median and x1.2 for buyer's premium (sale count not published)"
+   },
+   "deal": 1.86
+  },
   {
    "id": "craigslist:esyXh8ErF6VQPzy5Gs1swv",
    "source": "craigslist",
@@ -25,7 +326,7 @@
    "image_url": "https://images.craigslist.org/00w0w_67ZVPyfucs3_0iM0p1_600x450.jpg",
    "snippet": "Original vintage Rodney Demps Highwaymen painting. You don't see many portraits from the group of painters. Painted on board and in original frame. A great painting to add to your collection. 395.00",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.2832999497659,
@@ -50,6 +351,58 @@
    "deal": 0.26
   },
   {
+   "id": "ebay:128193115014",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/128193115014",
+   "title": "R.a. \"Roy\" Mclendon Florida Highwaymen Seascape Painting On Upson (36\"X23\")",
+   "artist": "Roy McLendon",
+   "group": "confirmed",
+   "flags": [
+    "backlog",
+    "bargain",
+    "long_listed",
+    "under_market"
+   ],
+   "price": 1999,
+   "price_history": [
+    {
+     "date": "2026-12-09",
+     "price": 2700
+    },
+    {
+     "date": "2026-12-27",
+     "price": 1999
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/iboAAeSwTJNq935F/s-l500.jpg",
+   "snippet": "Highwaymen artist: Roy McLendon",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "posted": "2026-11-13",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 4600,
+    "basis": "sales",
+    "n": 102,
+    "source": "Revere Auctions: median auction price incl. buyer's premium, 102 sales Jul 2023-Jun 2026; sized by The Highwaymen Collector's 2025 averages for all artists' paintings 24x36 and up: 1.40 x the overall average",
+    "artist_typical": 3275,
+    "size": "23 x 36 in",
+    "bucket": "L",
+    "size_basis": "all"
+   },
+   "deal": 0.43,
+   "size": {
+    "w": 23.0,
+    "h": 36.0,
+    "area": 828,
+    "bucket": "L",
+    "label": "23 x 36 in"
+   }
+  },
+  {
    "id": "ebay:178122335420",
    "source": "ebay",
    "url": "https://www.ebay.com/itm/178122335420",
@@ -72,7 +425,7 @@
    "image_url": "https://i.ebayimg.com/images/g/t8sAAeSw5M9p5rKH/s-l500.jpg",
    "snippet": "Highwaymen artist: Robert Butler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-05-10",
    "lanes": [
@@ -119,7 +472,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton. H. Newton 24x36.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -170,7 +523,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton. 24x36 on Masonite. Stock No. 10.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -219,7 +572,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton. 24x30 on Masonite. Stock No. 329.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -270,7 +623,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton. 24x30 on Masonite. Stock No. 323.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -321,7 +674,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. Sold as a set, $9000 set.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -359,7 +712,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 24x36 on Upson. Stock No. 453.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -408,7 +761,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton. 18x24 on Masonite. Stock No. 452.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -459,7 +812,7 @@
    "snippet": "Florida Highwaymen original by Alfred Hair. 24x36 on Upson. Stock No. 420.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -510,7 +863,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 24x36 on Upson. Stock No. 455.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -561,7 +914,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -601,7 +954,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -641,7 +994,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -681,7 +1034,7 @@
    "snippet": "Florida Highwaymen original by Alfred Hair. 24x36 on Upson. Stock No. 413.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -732,7 +1085,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 24x36 on Upson. Stock No. 401.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -783,7 +1136,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon. 24x36 on Upson. Stock No. 410.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -834,7 +1187,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 24x36 on Masonite. Stock No. 383.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -885,7 +1238,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 16x20 on Masonite. Stock No. 428.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -936,7 +1289,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 20x29 on Masonite. Stock No. 403.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -987,7 +1340,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. Sam Newton 16x20.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1038,7 +1391,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 16x20 on Masonite. Stock No. 406.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -1089,7 +1442,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 16x20 on Masonite. Stock No. 360.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -1140,7 +1493,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 16x20 on Masonite. Stock No. 962.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -1189,7 +1542,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. 24x30 on Upson. Stock No. 434.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -1240,7 +1593,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. 18x24 Canvas board. Stock No. 426.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -1292,7 +1645,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton. H. Newton 24x30.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1348,7 +1701,7 @@
    "snippet": "Florida Highwaymen original by Willie Daniels. 16x20 on Canvas. Stock No. 442.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -1399,7 +1752,7 @@
    "snippet": "Florida Highwaymen original by Willie Daniels. 16x20 on Canvas. Stock No. 415.",
    "seller": "Highwaymen Art Specialists",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.6472,
@@ -1450,7 +1803,7 @@
    "snippet": "Florida Highwaymen original by Isaac Knight. I. Knight 8x10.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1502,7 +1855,7 @@
    "image_url": "https://images.craigslist.org/00o0o_ge0NJdgkUo3_0mM0t2_600x450.jpg",
    "snippet": "Florida Highwayman Lithograph by Robert Butler entitled \u201cMallards in the Fakahatchee\u201d Lithograph Double-signed with signature in the print as well as being printed with pencil on the lower right corner Size: 31.25 inches",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.321499334837,
@@ -1534,7 +1887,7 @@
    "snippet": "Event. Jan. 16, 2027. Boynton Beach Arts & Cultural Center, Boynton Beach, FL. The Boynton Beach Historical Society\u2019s January show and sale of Highwaymen art, part of its 2026\u201327 program season.",
    "seller": "Boynton Beach Arts & Cultural Center",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 26.5283,
@@ -1561,7 +1914,7 @@
    "snippet": "Event. Dec. 27, 2026, 7 p.m.; art show in the lobby from 4 p.m. Sunrise Theatre, Fort Pierce, FL. A free screening of a new documentary on the Highwaymen and Fort Pierce\u2019s Avenue D and Lincoln Park, with the filmmakers t",
    "seller": "Sunrise Theatre",
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -1588,7 +1941,7 @@
    "snippet": "Exhibition. Sept. 19, 2026 to Dec. 31, 2027. Ashley Gibson Barnett Museum of Art, Ledger/Murray Gallery, Lakeland, FL. The third installation of Highwaymen paintings on long-term loan from the Woodsby family collection, ",
    "seller": "Ashley Gibson Barnett Museum of Art",
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 28.0555,
@@ -1615,7 +1968,7 @@
    "snippet": "Event. Jan. 23, 2027, 10 a.m. to 8:30 p.m. MIDFLORIDA Credit Union Event Center, Port St. Lucie, FL. A free one-day show and sale with second-generation Highwaymen artists Kelvin Hair, Ray McClendon, Tracy Newton and Ste",
    "seller": "MIDFLORIDA Credit Union Event Center",
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.2806,
@@ -1641,7 +1994,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. \"Coconut Palm\" by James Gibson - 24x36 on Masonite Board.",
    "seller": "Florida Highwaymen Artwork",
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 28.0555,
@@ -1688,7 +2041,7 @@
    "region": "treasure",
    "snippet": "INCREDIBLE HANDMADE TURQUIOSE JEWELRY, UNUSUAL KNIVES,ODD PIECES OF ART ,!! 1970 ROCK ALBUMS,BEANIE BABIES LOTS TO CHECKOUT!!!!",
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.58,
@@ -1718,7 +2071,7 @@
    "image_url": "https://images.craigslist.org/00c0c_60NgzFu58fY_0a20du_600x450.jpg",
    "snippet": "A large selection of original Highwaymen and Backus-related paintings for sale at auction on Saturday 9/26 at 1pm. Bidding will be available live at the Fort Pierce Yacht Club, as well as (s",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.449,
@@ -1745,7 +2098,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1779,7 +2132,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1813,7 +2166,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1847,7 +2200,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1881,7 +2234,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1915,7 +2268,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1949,7 +2302,7 @@
    "snippet": "Florida Highwaymen original by Alfred Hair.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -1983,7 +2336,7 @@
    "snippet": "Florida Highwaymen original by Alfred Hair.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2017,7 +2370,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2051,7 +2404,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2085,7 +2438,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2119,7 +2472,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2153,7 +2506,7 @@
    "snippet": "Florida Highwaymen original by James Gibson.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2187,7 +2540,7 @@
    "snippet": "Florida Highwaymen original by Robert Lewis.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2221,7 +2574,7 @@
    "snippet": "Florida Highwaymen original by Sylvester Wells.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2255,7 +2608,7 @@
    "snippet": "Florida Highwaymen original by Hezekiah Baker.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2289,7 +2642,7 @@
    "snippet": "Florida Highwaymen original by Hezekiah Baker.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2323,7 +2676,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2357,7 +2710,7 @@
    "snippet": "Florida Highwaymen original by Willie Daniels.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2391,7 +2744,7 @@
    "snippet": "Florida Highwaymen original by Livingston Roberts.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2425,7 +2778,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2459,7 +2812,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2493,7 +2846,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2527,7 +2880,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2561,7 +2914,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2595,7 +2948,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2629,7 +2982,7 @@
    "snippet": "Florida Highwaymen original by Alfred Hair.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2663,7 +3016,7 @@
    "snippet": "Florida Highwaymen original by James Gibson.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2697,7 +3050,7 @@
    "snippet": "Florida Highwaymen original by Mary Ann Carroll.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2731,7 +3084,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2765,7 +3118,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2799,7 +3152,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2833,7 +3186,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2867,7 +3220,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2901,7 +3254,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2935,7 +3288,7 @@
    "snippet": "Florida Highwaymen original by Livingston Roberts.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -2969,7 +3322,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3003,7 +3356,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3037,7 +3390,7 @@
    "snippet": "Florida Highwaymen original by Robert Lewis.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3071,7 +3424,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3105,7 +3458,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3139,7 +3492,7 @@
    "snippet": "Florida Highwaymen original by Robert Lewis.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3173,7 +3526,7 @@
    "snippet": "Florida Highwaymen original by Charles Wheeler.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3207,7 +3560,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3241,7 +3594,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3275,7 +3628,7 @@
    "snippet": "Florida Highwaymen original by Willie Daniels.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3309,7 +3662,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3343,7 +3696,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3377,7 +3730,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3411,7 +3764,7 @@
    "snippet": "Florida Highwaymen original by Hezekiah Baker.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3445,7 +3798,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3479,7 +3832,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3513,7 +3866,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3547,7 +3900,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3581,7 +3934,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3615,7 +3968,7 @@
    "snippet": "Florida Highwaymen original by Mary Ann Carroll.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3649,7 +4002,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3683,7 +4036,7 @@
    "snippet": "Florida Highwaymen original by Ellis Buckner.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3711,7 +4064,7 @@
    "snippet": "Florida Highwaymen original by Al Black.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3745,7 +4098,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3779,7 +4132,7 @@
    "snippet": "Florida Highwaymen original by Charles Wheeler.",
    "seller": "Antiques & Art Highwaymen Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 29.0294,
@@ -3813,7 +4166,7 @@
    "snippet": "Florida Highwaymen original by Charles Wheeler. 24x24 Masonite. Stock #101, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -3859,7 +4212,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon. 20x30 Upson Board. Stock #102, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -3905,7 +4258,7 @@
    "snippet": "Florida Highwaymen original by Livingston Roberts. 24x36 Stetched Canvas. Stock #105, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -3951,7 +4304,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. 14x18 Stretched Canvas. Stock #106, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -3997,7 +4350,7 @@
    "snippet": "Florida Highwaymen original by Al Black. 24x36 Masonite. Stock #107, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4043,7 +4396,7 @@
    "snippet": "Florida Highwaymen original by Alfred Hair. 24x36 Upson. Stock #108, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4089,7 +4442,7 @@
    "snippet": "Florida Highwaymen original by Roy McLendon. 20x24 Stretched Canvas. Stock #109, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4135,7 +4488,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. 18x24 Stretched Canvas. Stock #110, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4181,7 +4534,7 @@
    "snippet": "Florida Highwaymen original by Ellis Buckner. 24x30 Upson Board. Stock #111, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4217,7 +4570,7 @@
    "snippet": "Florida Highwaymen original by Al Black. 24x36 Old Canvas Painting. Stock #112, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4263,7 +4616,7 @@
    "snippet": "Florida Highwaymen original by Lemuel Newton. 24x30 Masonite. Stock #114, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4309,7 +4662,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 18x24 Masonite Board. Stock #115, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4355,7 +4708,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. 24x36 Stretched Canvas. Stock #116, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4401,7 +4754,7 @@
    "snippet": "Florida Highwaymen original by Alfred Hair. 18x24 Upson Board. Stock #117, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4447,7 +4800,7 @@
    "snippet": "Florida Highwaymen original by Al Black. 24x48 Masonite. Stock #118, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4493,7 +4846,7 @@
    "snippet": "Florida Highwaymen original by Sam Newton. 16x20 Upson Board. Stock #119, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4539,7 +4892,7 @@
    "snippet": "Florida Highwaymen original by Mary Ann Carroll. 24x36 Old Upson. Scratched in signature. Stock #120, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4585,7 +4938,7 @@
    "snippet": "Florida Highwaymen original by Livingston Roberts. 30x36 Stretched Canvas. Stock #121, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4631,7 +4984,7 @@
    "snippet": "Florida Highwaymen original by James Gibson. 12x20 Upson. Stock #122, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4677,7 +5030,7 @@
    "snippet": "Florida Highwaymen original by Harold Newton. 24x48 Masonite. Stock #123, price on request.",
    "seller": "Highwaymen.com",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4722,7 +5075,7 @@
    "town": "Sarasota",
    "snippet": "Exhibition. On view through August 2027, Mon. to Fri., 8 a.m. to 5 p.m. City of Sarasota One Stop Shop, second floor, Sarasota, FL. More than 20 paintings from the \"From the Street Corner to the Smithsonian\" collection, ",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.3383,
@@ -4750,7 +5103,7 @@
    "snippet": "Exhibition. Jan. 8 to Feb. 28, 2027, Wed. to Sat., 10 a.m. to 4 p.m.; Sun., noon to 4 p.m. A.E. Backus Museum & Gallery, Fort Pierce, FL. The Backus Museum's annual Highwaymen exhibition: paintings from private collectio",
    "seller": "A.E. Backus Museum & Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4778,7 +5131,7 @@
    "snippet": "Event. Feb. 12 to Feb. 14, 2027, Regular museum hours. A.E. Backus Museum & Gallery, Fort Pierce, FL. Free admission and programming, vintage Highwaymen paintings for sale from private dealers, and a raffle drawing for a",
    "seller": "A.E. Backus Museum & Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -4806,7 +5159,7 @@
    "snippet": "Talk. March 9, 2027, 3 to 4:30 p.m. OLLI at FAU Boca Raton, Barry & Florence Friedberg Auditorium, Boca Raton, FL. The same talk by historian Evan Bennett at FAU's Boca Raton campus. $45, or $36 for OLLI members.",
    "seller": "OLLI at FAU Boca Raton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 26.3727,
@@ -4837,7 +5190,7 @@
    "image_url": "https://i.ebayimg.com/images/g/-RQAAeSwLHlq5P7B/s-l500.jpg",
    "snippet": "Highwaymen artist: Mary Ann Carroll",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -4871,7 +5224,7 @@
    "image_url": "https://i.ebayimg.com/images/g/o6QAAeSwRZlqBLlr/s-l500.jpg",
    "snippet": "Highwaymen artist: Alfred Hair",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-06-02",
    "lanes": [
@@ -4916,7 +5269,7 @@
    "image_url": "https://i.ebayimg.com/images/g/zUcAAeSwA~xoWXtx/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-06-23",
    "lanes": [
@@ -4961,7 +5314,7 @@
    "image_url": "https://i.ebayimg.com/images/g/5N0AAOSwjdhn~A6A/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-04-13",
    "lanes": [
@@ -4995,7 +5348,7 @@
    "image_url": "https://i.ebayimg.com/images/g/jSEAAeSwj7ZquCGD/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-12",
    "lanes": [
@@ -5029,7 +5382,7 @@
    "image_url": "https://i.ebayimg.com/images/g/cDYAAeSw76lq5Pqz/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -5063,7 +5416,7 @@
    "image_url": "https://i.ebayimg.com/images/g/tNkAAeSwFRdq5OoF/s-l500.jpg",
    "snippet": "Highwaymen artist: Mary Ann Carroll",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -5076,40 +5429,6 @@
     "source": "Revere Auctions: median auction price incl. buyer's premium, 145 sales Jul 2023-Jun 2026"
    },
    "deal": 2.81
-  },
-  {
-   "id": "ebay:407320867157",
-   "source": "ebay",
-   "url": "https://www.ebay.com/itm/407320867157",
-   "title": "Alfred Hair \"Florida Everglades\" | Original Painting On Canvas | 28x40\" Framed",
-   "artist": "Alfred Hair",
-   "group": "confirmed",
-   "flags": [
-    "backlog"
-   ],
-   "price": 12000,
-   "price_history": [
-    {
-     "date": "2026-12-09",
-     "price": 12000
-    }
-   ],
-   "image_url": "https://i.ebayimg.com/images/g/hy4AAeSw-UNq4S~e/s-l500.jpg",
-   "snippet": "Highwaymen artist: Alfred Hair",
-   "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
-   "status": "live",
-   "posted": "2026-10-27",
-   "lanes": [
-    "floridahighwaymen"
-   ],
-   "value": {
-    "typical": 4500,
-    "basis": "sales",
-    "n": 81,
-    "source": "Revere Auctions: median auction price incl. buyer's premium, 81 sales Jul 2023-Jun 2026"
-   },
-   "deal": 2.67
   },
   {
    "id": "ebay:840068878136",
@@ -5131,7 +5450,7 @@
    "image_url": "https://i.ebayimg.com/images/g/XV8AAeSwAD5q4hQp/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-28",
    "lanes": [
@@ -5174,7 +5493,7 @@
    "image_url": "https://i.ebayimg.com/images/g/tVQAAeSwNpxrHtF~/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-13",
    "lanes": [
@@ -5206,7 +5525,7 @@
    "image_url": "https://i.ebayimg.com/images/g/wXUAAeSwRBFrLWL-/s-l500.jpg",
    "snippet": "Highwaymen artist: Alfred Hair",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-24",
    "lanes": [
@@ -5240,7 +5559,7 @@
    "image_url": "https://i.ebayimg.com/images/g/SwEAAeSw98NrAL4E/s-l500.jpg",
    "snippet": "Highwaymen artist: Mary Ann Carroll",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-20",
    "lanes": [
@@ -5274,7 +5593,7 @@
    "image_url": "https://i.ebayimg.com/images/g/fbUAAeSwQzhq0CbM/s-l500.jpg",
    "snippet": "Highwaymen artist: Ellis Buckner",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-18",
    "lanes": [
@@ -5308,7 +5627,7 @@
    "image_url": "https://i.ebayimg.com/images/g/G4EAAeSwEF9rAgjk/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-21",
    "lanes": [
@@ -5342,7 +5661,7 @@
    "image_url": "https://i.ebayimg.com/images/g/aEAAAeSwwHZqSu~D/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-07-06",
    "lanes": [
@@ -5376,7 +5695,7 @@
    "image_url": "https://i.ebayimg.com/images/g/FNwAAeSw2lxq5P0h/s-l500.jpg",
    "snippet": "Highwaymen artist: Ellis Buckner",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -5403,7 +5722,7 @@
    "image_url": "https://i.ebayimg.com/images/g/PmUAAeSw6PNrALy5/s-l500.jpg",
    "snippet": "Highwaymen artist: Alfred Hair",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-20",
    "lanes": [
@@ -5437,7 +5756,7 @@
    "image_url": "https://i.ebayimg.com/images/g/BgcAAeSwCgBrALxI/s-l500.jpg",
    "snippet": "Highwaymen artist: Roy McLendon",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-20",
    "lanes": [
@@ -5469,7 +5788,7 @@
    "image_url": "https://i.ebayimg.com/images/g/s4QAAeSwN01qGaWY/s-l500.jpg",
    "snippet": "Highwaymen artist: Alfred Hair",
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-15",
    "lanes": [
@@ -5504,7 +5823,7 @@
    "image_url": "https://i.ebayimg.com/images/g/4a4AAeSw591pwEzE/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-06-25",
    "lanes": [
@@ -5538,7 +5857,7 @@
    "image_url": "https://i.ebayimg.com/images/g/opcAAOSw2TBlouce/s-l500.jpg",
    "snippet": "Highwaymen artist: Ellis Buckner",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-01-13",
    "lanes": [
@@ -5566,7 +5885,7 @@
    "image_url": "https://i.ebayimg.com/images/g/EvkAAeSwNt5qSu6Q/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-07-05",
    "lanes": [
@@ -5600,7 +5919,7 @@
    "image_url": "https://i.ebayimg.com/images/g/1UUAAeSwZHxrBN7m/s-l500.jpg",
    "snippet": "Highwaymen artist: Alfred Hair",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-24",
    "lanes": [
@@ -5634,7 +5953,7 @@
    "image_url": "https://i.ebayimg.com/images/g/lH0AAeSwxPNqspLC/s-l500.jpg",
    "snippet": "Highwaymen artist: Johnny Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-09-22",
    "lanes": [
@@ -5679,7 +5998,7 @@
    "image_url": "https://i.ebayimg.com/images/g/eO4AAeSwxl9qso6k/s-l500.jpg",
    "snippet": "Highwaymen artist: Lemuel Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-09-22",
    "lanes": [
@@ -5713,7 +6032,7 @@
    "image_url": "https://i.ebayimg.com/images/g/T98AAeSw8Rpq7LIT/s-l500.jpg",
    "snippet": "Highwaymen artist: Robert Butler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-05",
    "lanes": [
@@ -5745,7 +6064,7 @@
    "image_url": "https://i.ebayimg.com/images/g/tAEAAeSwkAlqlHIB/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-24",
    "lanes": [
@@ -5779,7 +6098,7 @@
    "image_url": "https://i.ebayimg.com/images/g/sRcAAeSwsO1rEY-S/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-03",
    "lanes": [
@@ -5813,7 +6132,7 @@
    "image_url": "https://i.ebayimg.com/images/g/u38AAeSwPN5qCPDv/s-l500.jpg",
    "snippet": "Highwaymen artist: Alfred Hair",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-05-16",
    "lanes": [
@@ -5847,7 +6166,7 @@
    "image_url": "https://i.ebayimg.com/images/g/Sg0AAeSwewprBJUO/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-23",
    "lanes": [
@@ -5894,7 +6213,7 @@
    "image_url": "https://i.ebayimg.com/images/g/rEYAAeSwmb9rAN3S/s-l500.jpg",
    "snippet": "Highwaymen artist: Harold Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-20",
    "lanes": [
@@ -5928,7 +6247,7 @@
    "image_url": "https://i.ebayimg.com/images/g/8TcAAeSwS8ZoWaxc/s-l500.jpg",
    "snippet": "Highwaymen artist: Sylvester Wells",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-06-23",
    "lanes": [
@@ -5973,7 +6292,7 @@
    "image_url": "https://i.ebayimg.com/images/g/CU8AAeSwPXVq65xN/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-04",
    "lanes": [
@@ -6007,7 +6326,7 @@
    "image_url": "https://i.ebayimg.com/images/g/hXYAAeSwpzNq62mq/s-l500.jpg",
    "snippet": "Highwaymen artist: R.L. Lewis",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-04",
    "lanes": [
@@ -6052,7 +6371,7 @@
    "image_url": "https://i.ebayimg.com/images/g/E1MAAeSw9uxq6jQ7/s-l500.jpg",
    "snippet": "Highwaymen artist: Curtis Arnett",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-03",
    "lanes": [
@@ -6097,7 +6416,7 @@
    "image_url": "https://i.ebayimg.com/images/g/pA8AAOSwyWlmbJkw/s-l500.jpg",
    "snippet": "Highwaymen artist: Livingston Roberts",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-06-14",
    "lanes": [
@@ -6142,7 +6461,7 @@
    "image_url": "https://i.ebayimg.com/images/g/gKUAAOSwByVnotia/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-02-05",
    "lanes": [
@@ -6176,7 +6495,7 @@
    "image_url": "https://i.ebayimg.com/images/g/uXYAAOSw3Ytk1nD3/s-l500.jpg",
    "snippet": "Highwaymen artist: Lemuel Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-08-11",
    "lanes": [
@@ -6210,7 +6529,7 @@
    "image_url": "https://i.ebayimg.com/images/g/DzMAAeSwGERq5PlH/s-l500.jpg",
    "snippet": "Highwaymen artist: Hezekiah Baker",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -6244,7 +6563,7 @@
    "image_url": "https://i.ebayimg.com/images/g/PP8AAOSw6OVmPkQ8/s-l500.jpg",
    "snippet": "Highwaymen artist: Hezekiah Baker",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-05-10",
    "lanes": [
@@ -6278,7 +6597,7 @@
    "image_url": "https://i.ebayimg.com/images/g/XOQAAeSwzRVq2Red/s-l500.jpg",
    "snippet": "Highwaymen artist: Roy McLendon",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-21",
    "lanes": [
@@ -6323,7 +6642,7 @@
    "image_url": "https://i.ebayimg.com/images/g/pz4AAeSw0eJq188E/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-20",
    "lanes": [
@@ -6357,7 +6676,7 @@
    "image_url": "https://i.ebayimg.com/images/g/1EgAAeSwKsRq1U2q/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-26",
    "lanes": [
@@ -6391,7 +6710,7 @@
    "image_url": "https://i.ebayimg.com/images/g/y98AAOSw4hJmIEc2/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-04-17",
    "lanes": [
@@ -6429,7 +6748,7 @@
    "image_url": "https://i.ebayimg.com/images/g/LK0AAeSw1rBrDETu/s-l500.jpg",
    "snippet": "Highwaymen artist: Sylvester Wells",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-29",
    "lanes": [
@@ -6463,7 +6782,7 @@
    "image_url": "https://i.ebayimg.com/images/g/IkMAAOSwTElmY05a/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-06-07",
    "lanes": [
@@ -6524,7 +6843,7 @@
    "image_url": "https://i.ebayimg.com/images/g/AawAAOSwMNxXXLtw/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-07-25",
    "lanes": [
@@ -6569,7 +6888,7 @@
    "image_url": "https://i.ebayimg.com/images/g/-WMAAeSwvjpq3nRg/s-l500.jpg",
    "snippet": "Highwaymen artist: Roy McLendon",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-09",
    "lanes": [
@@ -6603,7 +6922,7 @@
    "image_url": "https://i.ebayimg.com/images/g/PAIAAeSwdZxq6N28/s-l500.jpg",
    "snippet": "Highwaymen artist: Roy McLendon",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-02",
    "lanes": [
@@ -6648,7 +6967,7 @@
    "image_url": "https://i.ebayimg.com/images/g/1msAAeSw9mZrCBTv/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-26",
    "lanes": [
@@ -6690,7 +7009,7 @@
    "image_url": "https://i.ebayimg.com/images/g/lIEAAeSw13Jq6~gE/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-05",
    "lanes": [
@@ -6735,7 +7054,7 @@
    "image_url": "https://i.ebayimg.com/images/g/MwUAAeSwN-9rALu3/s-l500.jpg",
    "snippet": "Highwaymen artist: Lemuel Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-20",
    "lanes": [
@@ -6769,7 +7088,7 @@
    "image_url": "https://i.ebayimg.com/images/g/EIIAAeSwQ~xq7NK4/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-05",
    "lanes": [
@@ -6803,7 +7122,7 @@
    "image_url": "https://i.ebayimg.com/images/g/-8QAAeSwRSJq62Kj/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-04",
    "lanes": [
@@ -6848,7 +7167,7 @@
    "image_url": "https://i.ebayimg.com/images/g/NWgAAeSw-k9q6irw/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-03",
    "lanes": [
@@ -6893,7 +7212,7 @@
    "image_url": "https://i.ebayimg.com/images/g/gY4AAeSwhcZq6OOd/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-02",
    "lanes": [
@@ -6938,7 +7257,7 @@
    "image_url": "https://i.ebayimg.com/images/g/BZ4AAeSw2OVq7iF-/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -6981,7 +7300,7 @@
    "image_url": "https://i.ebayimg.com/images/g/uJkAAeSw3t1rHE3r/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-11",
    "lanes": [
@@ -7015,7 +7334,7 @@
    "image_url": "https://i.ebayimg.com/images/g/O4wAAeSwj-Vqe9uY/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-12",
    "lanes": [
@@ -7049,7 +7368,7 @@
    "image_url": "https://i.ebayimg.com/images/g/8pYAAeSwpVZq7NRA/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-05",
    "lanes": [
@@ -7094,7 +7413,7 @@
    "image_url": "https://i.ebayimg.com/images/g/ZLsAAeSwGcNpdlzj/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-01-25",
    "lanes": [
@@ -7128,7 +7447,7 @@
    "image_url": "https://i.ebayimg.com/images/g/9GkAAeSwezJq5OvV/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -7162,7 +7481,7 @@
    "image_url": "https://i.ebayimg.com/images/g/AvMAAeSw65tpXoC9/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-01-07",
    "lanes": [
@@ -7196,7 +7515,7 @@
    "image_url": "https://i.ebayimg.com/images/g/zokAAOSwEyZlfiZv/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-12-16",
    "lanes": [
@@ -7241,7 +7560,7 @@
    "image_url": "https://i.ebayimg.com/images/g/I3sAAeSwqhNoWaG4/s-l500.jpg",
    "snippet": "Highwaymen artist: Lemuel Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-06-23",
    "lanes": [
@@ -7286,7 +7605,7 @@
    "image_url": "https://i.ebayimg.com/images/g/NbYAAOSwJExnUygz/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-09-14",
    "lanes": [
@@ -7320,7 +7639,7 @@
    "image_url": "https://i.ebayimg.com/images/g/C~0AAOSwNhxn8nmG/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-04-06",
    "lanes": [
@@ -7354,7 +7673,7 @@
    "image_url": "https://i.ebayimg.com/images/g/ulgAAOSwcBBmacVX/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-06-12",
    "lanes": [
@@ -7399,7 +7718,7 @@
    "image_url": "https://i.ebayimg.com/images/g/fm4AAeSw8floWbLM/s-l500.jpg",
    "snippet": "Highwaymen artist: Isaac Knight",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-06-23",
    "lanes": [
@@ -7444,7 +7763,7 @@
    "image_url": "https://i.ebayimg.com/images/g/VPQAAeSwxiFn5WvA/s-l500.jpg",
    "snippet": "Highwaymen artist: Lemuel Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-03-27",
    "lanes": [
@@ -7478,7 +7797,7 @@
    "image_url": "https://i.ebayimg.com/images/g/L~QAAOSwirpiuaPn/s-l500.jpg",
    "snippet": "Highwaymen artist: Johnny Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2022-06-27",
    "lanes": [
@@ -7512,7 +7831,7 @@
    "image_url": "https://i.ebayimg.com/images/g/nKgAAeSwepNqSuuz/s-l500.jpg",
    "snippet": "Highwaymen artist: Sam Newton",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-20",
    "lanes": [
@@ -7547,7 +7866,7 @@
    "image_url": "https://i.ebayimg.com/images/g/Da0AAeSwTglorOKm/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-08-25",
    "lanes": [
@@ -7585,7 +7904,7 @@
    "image_url": "https://i.ebayimg.com/images/g/NWAAAeSwknlon7IO/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-08-15",
    "lanes": [
@@ -7619,7 +7938,7 @@
    "image_url": "https://i.ebayimg.com/images/g/PbMAAOSwRVBmAeyC/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-03-25",
    "lanes": [
@@ -7653,7 +7972,7 @@
    "image_url": "https://i.ebayimg.com/images/g/Q80AAOSwxrpkemcP/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-02-13",
    "lanes": [
@@ -7687,7 +8006,7 @@
    "image_url": "https://i.ebayimg.com/images/g/53gAAeSwM9xpwq9r/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-03-24",
    "lanes": [
@@ -7700,53 +8019,6 @@
     "source": "Revere Auctions: median auction price incl. buyer's premium, 264 sales Jul 2023-Jun 2026"
    },
    "deal": 1.23
-  },
-  {
-   "id": "ebay:128193115014",
-   "source": "ebay",
-   "url": "https://www.ebay.com/itm/128193115014",
-   "title": "R.a. \"Roy\" Mclendon Florida Highwaymen Seascape Painting On Upson (36\"X23\")",
-   "artist": "Roy McLendon",
-   "group": "confirmed",
-   "flags": [
-    "backlog",
-    "long_listed",
-    "under_market"
-   ],
-   "price": 2700,
-   "price_history": [
-    {
-     "date": "2026-12-09",
-     "price": 2700
-    }
-   ],
-   "image_url": "https://i.ebayimg.com/images/g/iboAAeSwTJNq935F/s-l500.jpg",
-   "snippet": "Highwaymen artist: Roy McLendon",
-   "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
-   "status": "live",
-   "posted": "2026-11-13",
-   "lanes": [
-    "floridahighwaymen"
-   ],
-   "value": {
-    "typical": 4600,
-    "basis": "sales",
-    "n": 102,
-    "source": "Revere Auctions: median auction price incl. buyer's premium, 102 sales Jul 2023-Jun 2026; sized by The Highwaymen Collector's 2025 averages for all artists' paintings 24x36 and up: 1.40 x the overall average",
-    "artist_typical": 3275,
-    "size": "23 x 36 in",
-    "bucket": "L",
-    "size_basis": "all"
-   },
-   "deal": 0.59,
-   "size": {
-    "w": 23.0,
-    "h": 36.0,
-    "area": 828,
-    "bucket": "L",
-    "label": "23 x 36 in"
-   }
   },
   {
    "id": "ebay:155719371720",
@@ -7768,7 +8040,7 @@
    "image_url": "https://i.ebayimg.com/images/g/pCoAAOSwV9Vk2nhe/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-08-14",
    "lanes": [
@@ -7802,7 +8074,7 @@
    "image_url": "https://i.ebayimg.com/images/g/SW4AAOSwmIlk2nY0/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-08-14",
    "lanes": [
@@ -7836,7 +8108,7 @@
    "image_url": "https://i.ebayimg.com/images/g/JRcAAeSwgZNpwrqR/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-03-24",
    "lanes": [
@@ -7870,7 +8142,7 @@
    "image_url": "https://i.ebayimg.com/images/g/aNUAAeSwBY1o1XIS/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-25",
    "lanes": [
@@ -7904,7 +8176,7 @@
    "image_url": "https://i.ebayimg.com/images/g/0m8AAeSwRMJo1Gpr/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -7938,7 +8210,7 @@
    "image_url": "https://i.ebayimg.com/images/g/dj8AAeSwN4lon8CK/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-08-15",
    "lanes": [
@@ -7972,7 +8244,7 @@
    "image_url": "https://i.ebayimg.com/images/g/DnEAAeSwKtpoZa2I/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-07-02",
    "lanes": [
@@ -8017,7 +8289,7 @@
    "image_url": "https://i.ebayimg.com/images/g/nhgAAOSwbKJn5Ij2/s-l500.jpg",
    "snippet": "Highwaymen artist: Johnny Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-03-26",
    "lanes": [
@@ -8052,7 +8324,7 @@
    "image_url": "https://i.ebayimg.com/images/g/RR4AAeSwxVVrAxdK/s-l500.jpg",
    "snippet": "Highwaymen artist: Johnny Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-25",
    "lanes": [
@@ -8086,7 +8358,7 @@
    "image_url": "https://i.ebayimg.com/images/g/7PQAAeSwQOlqe9Xm/s-l500.jpg",
    "snippet": "Highwaymen artist: Isaac Knight",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-12",
    "lanes": [
@@ -8120,7 +8392,7 @@
    "image_url": "https://i.ebayimg.com/images/g/XDgAAeSwdDpqGPIb/s-l500.jpg",
    "snippet": "Highwaymen artist: Johnny Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-05-29",
    "lanes": [
@@ -8154,7 +8426,7 @@
    "image_url": "https://i.ebayimg.com/images/g/MYAAAeSw~F1qEYo5/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-05-23",
    "lanes": [
@@ -8199,7 +8471,7 @@
    "image_url": "https://i.ebayimg.com/images/g/PisAAOSw6a5n~DoH/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-04-13",
    "lanes": [
@@ -8233,7 +8505,7 @@
    "image_url": "https://i.ebayimg.com/images/g/o9QAAOSww4tlfiQo/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-12-16",
    "lanes": [
@@ -8278,7 +8550,7 @@
    "image_url": "https://i.ebayimg.com/images/g/3cQAAOSwXWhiGm8W/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2022-02-26",
    "lanes": [
@@ -8312,7 +8584,7 @@
    "image_url": "https://i.ebayimg.com/images/g/skIAAeSwomRpCnMr/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-11-04",
    "lanes": [
@@ -8346,7 +8618,7 @@
    "image_url": "https://i.ebayimg.com/images/g/zXYAAOSwvlVgT5wh/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2021-12-04",
    "lanes": [
@@ -8380,7 +8652,7 @@
    "image_url": "https://i.ebayimg.com/images/g/2TsAAeSwIURo1G~Z/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -8414,7 +8686,7 @@
    "image_url": "https://i.ebayimg.com/images/g/tbIAAeSw2lZo1GcD/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -8448,7 +8720,7 @@
    "image_url": "https://i.ebayimg.com/images/g/rPEAAeSwJm1qjvbu/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-26",
    "lanes": [
@@ -8482,7 +8754,7 @@
    "image_url": "https://i.ebayimg.com/images/g/LnoAAeSw76dq6jFZ/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-03",
    "lanes": [
@@ -8527,7 +8799,7 @@
    "image_url": "https://i.ebayimg.com/images/g/k1cAAeSwQ1Bq6iwm/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-03",
    "lanes": [
@@ -8561,7 +8833,7 @@
    "image_url": "https://i.ebayimg.com/images/g/L6oAAeSwKJZq6kg5/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -8606,7 +8878,7 @@
    "image_url": "https://i.ebayimg.com/images/g/wwcAAeSwHCho1GjN/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -8640,7 +8912,7 @@
    "image_url": "https://i.ebayimg.com/images/g/lbIAAeSwZHVot2pb/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-02",
    "lanes": [
@@ -8674,7 +8946,7 @@
    "image_url": "https://i.ebayimg.com/images/g/mGoAAeSwws5qa6g2/s-l500.jpg",
    "snippet": "Highwaymen artist: R.L. Lewis",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-07-30",
    "lanes": [
@@ -8708,7 +8980,7 @@
    "image_url": "https://i.ebayimg.com/images/g/kUkAAeSwl4do1FyS/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -8742,7 +9014,7 @@
    "image_url": "https://i.ebayimg.com/images/g/dosAAeSwDN5o1Ft-/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -8776,7 +9048,7 @@
    "image_url": "https://i.ebayimg.com/images/g/j2UAAeSwIqRo1FVV/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -8810,7 +9082,7 @@
    "image_url": "https://i.ebayimg.com/images/g/IJQAAeSweO1o1FPJ/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -8844,7 +9116,7 @@
    "image_url": "https://i.ebayimg.com/images/g/zc4AAeSw1epn2tr1/s-l500.jpg",
    "snippet": "Highwaymen artist: R.L. Lewis",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-03-19",
    "lanes": [
@@ -8878,7 +9150,7 @@
    "image_url": "https://i.ebayimg.com/images/g/-eUAAeSwd8Zn2tbm/s-l500.jpg",
    "snippet": "Highwaymen artist: R.L. Lewis",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-03-19",
    "lanes": [
@@ -8912,7 +9184,7 @@
    "image_url": "https://i.ebayimg.com/images/g/W78AAOSwUyxnUynk/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-09-14",
    "lanes": [
@@ -8957,7 +9229,7 @@
    "image_url": "https://i.ebayimg.com/images/g/R~UAAeSws~RpCmT7/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-11-04",
    "lanes": [
@@ -8991,7 +9263,7 @@
    "image_url": "https://i.ebayimg.com/images/g/RWsAAOSwnN1m0L~J/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-08-29",
    "lanes": [
@@ -9025,7 +9297,7 @@
    "image_url": "https://i.ebayimg.com/images/g/TsEAAOSwt~VlAfv6/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-09-13",
    "lanes": [
@@ -9059,7 +9331,7 @@
    "image_url": "https://i.ebayimg.com/images/g/3csAAOSwYbln8VN3/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-04-05",
    "lanes": [
@@ -9093,7 +9365,7 @@
    "image_url": "https://i.ebayimg.com/images/g/KfEAAeSwdpxoZauI/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-07-02",
    "lanes": [
@@ -9138,7 +9410,7 @@
    "image_url": "https://i.ebayimg.com/images/g/ffEAAeSw5Tlqe83B/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-12",
    "lanes": [
@@ -9172,7 +9444,7 @@
    "image_url": "https://i.ebayimg.com/images/g/YQIAAeSwgyhpwvGz/s-l500.jpg",
    "snippet": "Highwaymen artist: Isaac Knight",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-03-24",
    "lanes": [
@@ -9206,7 +9478,7 @@
    "image_url": "https://i.ebayimg.com/images/g/HscAAeSwjSppwrfZ/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-03-24",
    "lanes": [
@@ -9219,6 +9491,54 @@
     "source": "The Highwaymen Collector: 2025 average auction hammer price $1,534, x0.8 to a median and x1.2 for buyer's premium (sale count not published)"
    },
    "deal": 1.48
+  },
+  {
+   "id": "ebay:117415993592",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/117415993592",
+   "title": "Hezekiah Baker (1940-2007) Original Seascape, Member Florida Highwaymen 36\"X24\"",
+   "artist": "Hezekiah Baker",
+   "group": "confirmed",
+   "flags": [
+    "backlog",
+    "long_listed",
+    "relisted",
+    "under_market"
+   ],
+   "price": 2121,
+   "price_history": [
+    {
+     "date": "2026-12-09",
+     "price": 2121
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/0P4AAeSwGN5qLvwY/s-l500.jpg",
+   "snippet": "Highwaymen artist: Hezekiah Baker",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-27",
+   "status": "live",
+   "posted": "2026-09-16",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 3450,
+    "basis": "sales",
+    "n": 0,
+    "source": "The Highwaymen Collector: 2025 average auction hammer price $2,528, x0.8 to a median and x1.2 for buyer's premium (sale count not published); sized by The Highwaymen Collector's 2025 averages for all artists' paintings 24x36 and up: 1.40 x the overall average",
+    "artist_typical": 2450,
+    "size": "24 x 36 in",
+    "bucket": "L",
+    "size_basis": "all"
+   },
+   "deal": 0.61,
+   "size": {
+    "w": 24.0,
+    "h": 36.0,
+    "area": 864,
+    "bucket": "L",
+    "label": "24 x 36 in"
+   }
   },
   {
    "id": "ebay:187594883901",
@@ -9240,7 +9560,7 @@
    "image_url": "https://i.ebayimg.com/images/g/yuQAAeSw6PJo1G16/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -9274,7 +9594,7 @@
    "image_url": "https://i.ebayimg.com/images/g/lgUAAeSwbHZo1GvY/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -9308,7 +9628,7 @@
    "image_url": "https://i.ebayimg.com/images/g/KRsAAeSwJs5qptQ3/s-l500.jpg",
    "snippet": "Highwaymen artist: R.L. Lewis",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-09-13",
    "lanes": [
@@ -9343,7 +9663,7 @@
    "image_url": "https://i.ebayimg.com/images/g/578AAeSwZl5qWSdH/s-l500.jpg",
    "snippet": "Highwaymen artist: Willie Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-07-19",
    "lanes": [
@@ -9377,7 +9697,7 @@
    "image_url": "https://i.ebayimg.com/images/g/3ycAAOSwzZVoHSE9/s-l500.jpg",
    "snippet": "Highwaymen artist: John Maynor",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-05-08",
    "lanes": [
@@ -9411,7 +9731,7 @@
    "image_url": "https://i.ebayimg.com/images/g/UWgAAOSwlfFlfhbq/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-12-16",
    "lanes": [
@@ -9456,7 +9776,7 @@
    "image_url": "https://i.ebayimg.com/images/g/dtEAAeSw-sxrF6vN/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-08",
    "lanes": [
@@ -9490,7 +9810,7 @@
    "image_url": "https://i.ebayimg.com/images/g/eOcAAeSwJm1qjsfl/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-26",
    "lanes": [
@@ -9524,7 +9844,7 @@
    "image_url": "https://i.ebayimg.com/images/g/B7wAAOSwpeplyoEF/s-l500.jpg",
    "snippet": "Highwaymen artist: John Maynor",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-02-12",
    "lanes": [
@@ -9558,7 +9878,7 @@
    "image_url": "https://i.ebayimg.com/images/g/TfwAAeSwJAxo1FJg/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -9593,7 +9913,7 @@
    "image_url": "https://i.ebayimg.com/images/g/G8MAAeSwSKxqe90i/s-l500.jpg",
    "snippet": "Highwaymen artist: Sylvester Wells",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-12",
    "lanes": [
@@ -9628,7 +9948,7 @@
    "image_url": "https://i.ebayimg.com/images/g/j70AAeSwyLhoYs6R/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-05-22",
    "lanes": [
@@ -9662,7 +9982,7 @@
    "image_url": "https://i.ebayimg.com/images/g/yecAAeSwqK1o1Gzi/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-09-24",
    "lanes": [
@@ -9696,7 +10016,7 @@
    "image_url": "https://i.ebayimg.com/images/g/9sUAAOSwey5m3HHQ/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2024-09-07",
    "lanes": [
@@ -9730,7 +10050,7 @@
    "image_url": "https://i.ebayimg.com/images/g/vKsAAOSwgr5jLLxG/s-l500.jpg",
    "snippet": "Highwaymen artist: Isaac Knight",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2022-09-22",
    "lanes": [
@@ -9764,7 +10084,7 @@
    "image_url": "https://i.ebayimg.com/images/g/X84AAeSwiX1qjrvU/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-26",
    "lanes": [
@@ -9798,7 +10118,7 @@
    "image_url": "https://i.ebayimg.com/images/g/CDcAAeSwmxNq7AV7/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-18",
    "lanes": [
@@ -9843,7 +10163,7 @@
    "image_url": "https://i.ebayimg.com/images/g/tQ4AAOSwc0JoDqgA/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-04-27",
    "lanes": [
@@ -9878,7 +10198,7 @@
    "image_url": "https://i.ebayimg.com/images/g/cE4AAeSwJaBq7gG9/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-06",
    "lanes": [
@@ -9916,7 +10236,7 @@
    "image_url": "https://i.ebayimg.com/images/g/hZAAAeSwVxNq5rD4/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-01",
    "lanes": [
@@ -9954,7 +10274,7 @@
    "image_url": "https://i.ebayimg.com/images/g/Yq8AAeSwRZJq0COO/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-18",
    "lanes": [
@@ -9999,7 +10319,7 @@
    "image_url": "https://i.ebayimg.com/images/g/M7YAAeSwrKRq5QEV/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -10034,7 +10354,7 @@
    "image_url": "https://i.ebayimg.com/images/g/MTEAAeSwtgxq5QIA/s-l500.jpg",
    "snippet": "Highwaymen artist: Johnny Daniels",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-10-30",
    "lanes": [
@@ -10069,7 +10389,7 @@
    "image_url": "https://i.ebayimg.com/images/g/JugAAOSwarZkWvIr/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2023-05-10",
    "lanes": [
@@ -10104,7 +10424,7 @@
    "image_url": "https://i.ebayimg.com/images/g/rGsAAeSwumhpCmGg/s-l500.jpg",
    "snippet": "Highwaymen artist: Rodney Demps",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-11-04",
    "lanes": [
@@ -10140,7 +10460,7 @@
    "image_url": "https://i.ebayimg.com/images/g/SgYAAOSw0~Nn8VlK/s-l500.jpg",
    "snippet": "Highwaymen artist: Sylvester Wells",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2025-04-05",
    "lanes": [
@@ -10212,7 +10532,7 @@
    "image_url": "https://i.ebayimg.com/images/g/5TsAAeSwL8lqe9js/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-12",
    "lanes": [
@@ -10254,7 +10574,7 @@
    "image_url": "https://i.ebayimg.com/images/g/P6cAAeSwSwxrIs-e/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-16",
    "lanes": [
@@ -10288,7 +10608,7 @@
    "image_url": "https://i.ebayimg.com/images/g/IgcAAeSwWihqkeJS/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-28",
    "lanes": [
@@ -10333,7 +10653,7 @@
    "image_url": "https://i.ebayimg.com/images/g/iAYAAeSwGatqjsqI/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-26",
    "lanes": [
@@ -10368,7 +10688,7 @@
    "image_url": "https://i.ebayimg.com/images/g/ZroAAeSwlH9rECJn/s-l500.jpg",
    "snippet": "Highwaymen artist: James Gibson",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-11-13",
    "lanes": [
@@ -10413,7 +10733,7 @@
    "image_url": "https://i.ebayimg.com/images/g/gGcAAeSw3C1qe-GK/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-08-12",
    "lanes": [
@@ -10447,7 +10767,7 @@
    "image_url": "https://i.ebayimg.com/images/g/t84AAeSwWo1rJWMv/s-l500.jpg",
    "snippet": "Highwaymen artist: John Maynor",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-18",
    "lanes": [
@@ -10481,7 +10801,7 @@
    "image_url": "https://i.ebayimg.com/images/g/NTIAAeSwQ81rCFEQ/s-l500.jpg",
    "snippet": "Highwaymen artist: R.L. Lewis",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-12-22",
    "lanes": [
@@ -10528,7 +10848,7 @@
    "image_url": "https://i.ebayimg.com/images/g/3P8AAeSwoNppi4OR/s-l500.jpg",
    "snippet": "Highwaymen artist: Al Black",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-02-10",
    "lanes": [
@@ -10564,7 +10884,7 @@
    "image_url": "https://i.ebayimg.com/images/g/v8IAAOSwTh1f-K~r/s-l500.jpg",
    "snippet": "Highwaymen artist: Charles Wheeler",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2021-01-08",
    "lanes": [
@@ -10600,7 +10920,7 @@
    "image_url": "https://i.ebayimg.com/images/g/f5AAAeSwr7Zo9po6/s-l500.jpg",
    "snippet": "Highwaymen artist: Lemuel Newton",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "posted": "2026-06-25",
    "lanes": [
@@ -10642,7 +10962,7 @@
    "snippet": "Event. Jan. 15, 2027, 6 to 8 p.m. A.E. Backus Museum & Gallery, Fort Pierce, FL. Opening reception for the Highwaymen exhibition, with remarks at 6:30 p.m. Free for members, $20 for others.",
    "seller": "A.E. Backus Museum & Gallery",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "status": "live",
    "state": "fl",
    "lat": 27.4261,
@@ -11339,6 +11659,41 @@
    ]
   },
   {
+   "id": "ebay:407320867157",
+   "source": "ebay",
+   "url": "https://www.ebay.com/itm/407320867157",
+   "title": "Alfred Hair \"Florida Everglades\" | Original Painting On Canvas | 28x40\" Framed",
+   "artist": "Alfred Hair",
+   "group": "confirmed",
+   "flags": [
+    "backlog"
+   ],
+   "price": 12000,
+   "price_history": [
+    {
+     "date": "2026-12-09",
+     "price": 12000
+    }
+   ],
+   "image_url": "https://i.ebayimg.com/images/g/hy4AAeSw-UNq4S~e/s-l500.jpg",
+   "snippet": "Highwaymen artist: Alfred Hair",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-26",
+   "status": "gone",
+   "gone_on": "2026-12-27",
+   "posted": "2026-10-27",
+   "lanes": [
+    "floridahighwaymen"
+   ],
+   "value": {
+    "typical": 4500,
+    "basis": "sales",
+    "n": 81,
+    "source": "Revere Auctions: median auction price incl. buyer's premium, 81 sales Jul 2023-Jun 2026"
+   },
+   "deal": 2.67
+  },
+  {
    "id": "ebay:206396448845",
    "source": "ebay",
    "url": "https://www.ebay.com/itm/206396448845",
@@ -11706,52 +12061,6 @@
     "source": "The Highwaymen Collector: 2025 average auction hammer price $1,415, x0.8 to a median and x1.2 for buyer's premium (sale count not published)"
    },
    "deal": 1.7
-  },
-  {
-   "id": "ebay:117415993592",
-   "source": "ebay",
-   "url": "https://www.ebay.com/itm/117415993592",
-   "title": "Hezekiah Baker (1940-2007) Original Seascape, Member Florida Highwaymen 36\"X24\"",
-   "artist": "Hezekiah Baker",
-   "group": "confirmed",
-   "flags": [
-    "backlog"
-   ],
-   "price": 2121,
-   "price_history": [
-    {
-     "date": "2026-12-09",
-     "price": 2121
-    }
-   ],
-   "image_url": "https://i.ebayimg.com/images/g/0P4AAeSwGN5qLvwY/s-l500.jpg",
-   "snippet": "Highwaymen artist: Hezekiah Baker",
-   "first_seen": "2026-12-09",
-   "last_seen": "2026-12-22",
-   "status": "gone",
-   "gone_on": "2026-12-23",
-   "posted": "2026-09-16",
-   "lanes": [
-    "floridahighwaymen"
-   ],
-   "value": {
-    "typical": 3450,
-    "basis": "sales",
-    "n": 0,
-    "source": "The Highwaymen Collector: 2025 average auction hammer price $2,528, x0.8 to a median and x1.2 for buyer's premium (sale count not published); sized by The Highwaymen Collector's 2025 averages for all artists' paintings 24x36 and up: 1.40 x the overall average",
-    "artist_typical": 2450,
-    "size": "24 x 36 in",
-    "bucket": "L",
-    "size_basis": "all"
-   },
-   "deal": 0.61,
-   "size": {
-    "w": 24.0,
-    "h": 36.0,
-    "area": 864,
-    "bucket": "L",
-    "label": "24 x 36 in"
-   }
   },
   {
    "id": "ebay:206396432571",

@@ -1,15 +1,15 @@
 {
- "swept_at": "2026-12-26T16:41+00:00",
- "today": "2026-12-26",
+ "swept_at": "2026-12-27T17:08+00:00",
+ "today": "2026-12-27",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 157,
-   "page_says": 157,
-   "cards": 157,
+   "read": 160,
+   "page_says": 160,
+   "cards": 160,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
@@ -17,33 +17,32 @@
   },
   "dealers": {
    "sold_skipped": 95,
-   "carried": 40,
+   "carried": 20,
    "state": "online",
    "read": 116,
    "dealers": {
-    "artspecialists": "layout_changed",
+    "artspecialists": "ok",
     "highwaymengallery": "ok",
     "highwaymencom": "unchanged",
     "flhwartwork": "ok"
    },
-   "requests": 4,
-   "note": "Highwaymen Art Specialists: the for-sale page no longer has its grid of painting cards"
+   "requests": 4
   },
   "craigslist": {
-   "read": 49,
+   "read": 53,
    "dupes": 25,
    "pages_ok": 3,
    "pages_failed": 1,
-   "opened": 0,
+   "opened": 4,
    "elsewhere": 2,
    "series_folded": 24,
    "state": "online"
   },
   "chairish": {
-   "read": 1,
-   "pages_ok": 3,
+   "read": 0,
+   "pages_ok": 0,
    "pages_failed": 0,
-   "matches": 2,
+   "matches": 0,
    "opened": 0,
    "gone": 0,
    "not_for_sale": 0,
@@ -52,7 +51,8 @@
    "fetch_errors": 0,
    "waiting": 0,
    "turned_down_before": 0,
-   "state": "online"
+   "state": "failed",
+   "note": "sitemap index: HTTPError"
   },
   "events": {
    "pages_ok": 1,
@@ -73,11 +73,6 @@
  },
  "history": {
   "ebay": [
-   {
-    "date": "2026-12-13",
-    "state": "needs_key",
-    "read": 0
-   },
    {
     "date": "2026-12-14",
     "state": "needs_key",
@@ -142,14 +137,14 @@
     "date": "2026-12-26",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-27",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
-   {
-    "date": "2026-12-13",
-    "state": "online",
-    "read": 166
-   },
    {
     "date": "2026-12-14",
     "state": "online",
@@ -214,14 +209,14 @@
     "date": "2026-12-26",
     "state": "online",
     "read": 157
+   },
+   {
+    "date": "2026-12-27",
+    "state": "online",
+    "read": 160
    }
   ],
   "dealers": [
-   {
-    "date": "2026-12-13",
-    "state": "online",
-    "read": 116
-   },
    {
     "date": "2026-12-14",
     "state": "online",
@@ -286,14 +281,14 @@
     "date": "2026-12-26",
     "state": "online",
     "read": 116
+   },
+   {
+    "date": "2026-12-27",
+    "state": "online",
+    "read": 116
    }
   ],
   "craigslist": [
-   {
-    "date": "2026-12-13",
-    "state": "online",
-    "read": 62
-   },
    {
     "date": "2026-12-14",
     "state": "online",
@@ -358,14 +353,14 @@
     "date": "2026-12-26",
     "state": "online",
     "read": 49
+   },
+   {
+    "date": "2026-12-27",
+    "state": "online",
+    "read": 53
    }
   ],
   "chairish": [
-   {
-    "date": "2026-12-13",
-    "state": "online",
-    "read": 0
-   },
    {
     "date": "2026-12-14",
     "state": "online",
@@ -430,14 +425,14 @@
     "date": "2026-12-26",
     "state": "online",
     "read": 1
+   },
+   {
+    "date": "2026-12-27",
+    "state": "failed",
+    "read": 0
    }
   ],
   "events": [
-   {
-    "date": "2026-12-13",
-    "state": "online",
-    "read": 6
-   },
    {
     "date": "2026-12-14",
     "state": "online",
@@ -500,17 +495,17 @@
    },
    {
     "date": "2026-12-26",
+    "state": "online",
+    "read": 9
+   },
+   {
+    "date": "2026-12-27",
     "state": "online",
     "read": 9
    }
   ],
   "alerts": [
    {
-    "date": "2026-12-13",
-    "state": "needs_key",
-    "read": 0
-   },
-   {
     "date": "2026-12-14",
     "state": "needs_key",
     "read": 0
@@ -572,6 +567,11 @@
    },
    {
     "date": "2026-12-26",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-27",
     "state": "needs_key",
     "read": 0
    }
@@ -594,11 +594,11 @@
    "blocked": null
   },
   "www.chairish.com": {
-   "requests": 5,
+   "requests": 2,
    "blocked": null
   },
   "www.craigslist.org": {
-   "requests": 5,
+   "requests": 9,
    "blocked": null
   },
   "www.floridahighwaymenartwork.com": {
@@ -617,34 +617,35 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-24",
-    "highwaymengallery": "2026-12-26",
-    "highwaymencom": "2026-12-26",
-    "flhwartwork": "2026-12-26"
+    "artspecialists": "2026-12-27",
+    "highwaymengallery": "2026-12-27",
+    "highwaymencom": "2026-12-27",
+    "flhwartwork": "2026-12-27"
    }
   },
   "craigslist": {
-   "tells": {}
+   "tells": {
+    "craigslist:fqeJ5L5dhs5oWLcNKdEyyq": "Upson, Palette knife",
+    "craigslist:pMWDHneVJAynibgiHhF36K": "Masonite",
+    "craigslist:egejyvvKNi4C6k46zKX4Bj": "Upson, palette knife",
+    "craigslist:7oBpu9UDwiChrSJGRW2rmn": "Masonite"
+   }
   },
   "chairish": {
    "turned_down": {}
   }
  },
  "counts": {
-  "read": 332,
+  "read": 338,
   "tossed": 26,
-  "kept": 281,
+  "kept": 287,
   "dupes": 25,
-  "confirmed": 280,
-  "named": 274,
+  "confirmed": 287,
+  "named": 281,
   "maybe": 1,
-  "new_today": 0
+  "new_today": 7
  },
  "daily": [
-  {
-   "date": "2026-12-13",
-   "new": 1
-  },
   {
    "date": "2026-12-14",
    "new": 1
@@ -696,6 +697,10 @@
   {
    "date": "2026-12-26",
    "new": 0
+  },
+  {
+   "date": "2026-12-27",
+   "new": 7
   }
  ],
  "values": {
@@ -864,12 +869,16 @@
  "briefing": [
   "Rodney Demps in Ormond Beach at $395 \u2014 under a third of what they usually sell for ($1,500).",
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
-  "Lemuel Newton at $775 \u2014 about half what they usually sell for at this size ($1,500).",
-  "7 more are priced well under what they usually sell for.",
-  "The Johnny Daniels that came down earlier is back up for sale at $2,600.",
-  "No new listings today.",
-  "James Gibson dropped $1,000 to $3,999.",
+  "Roy McLendon at $1,999 \u2014 about half what they usually sell for at this size ($4,600).",
+  "8 more are priced well under what they usually sell for.",
+  "The Roy McLendon in Jensen Beach that came down earlier is back up for sale at $3,600.",
+  "The Al Black in Jensen Beach that came down earlier is back up for sale at $2,500.",
+  "The Al Black in Jensen Beach that came down earlier is back up for sale at $1,900.",
+  "The Hezekiah Baker that came down earlier is back up for sale at $2,121.",
+  "7 new today: Alfred Hair at $12,000; Sam Newton in Jensen Beach at $4,950; Charles Wheeler at $4,000, and 4 more.",
+  "Roy McLendon dropped $701 to $1,999.",
   "1 listing came down today.",
+  "Chairish could not be reached today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
