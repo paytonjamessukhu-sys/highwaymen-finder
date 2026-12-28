@@ -1,6 +1,6 @@
 {
- "swept_at": "2026-12-27T17:08+00:00",
- "today": "2026-12-27",
+ "swept_at": "2026-12-28T21:12+00:00",
+ "today": "2026-12-28",
  "sources": {
   "ebay": {
    "state": "needs_key",
@@ -29,20 +29,20 @@
    "requests": 4
   },
   "craigslist": {
-   "read": 53,
-   "dupes": 25,
+   "read": 55,
+   "dupes": 26,
    "pages_ok": 3,
    "pages_failed": 1,
-   "opened": 4,
+   "opened": 0,
    "elsewhere": 2,
    "series_folded": 24,
    "state": "online"
   },
   "chairish": {
-   "read": 0,
-   "pages_ok": 0,
+   "read": 1,
+   "pages_ok": 3,
    "pages_failed": 0,
-   "matches": 0,
+   "matches": 2,
    "opened": 0,
    "gone": 0,
    "not_for_sale": 0,
@@ -51,8 +51,7 @@
    "fetch_errors": 0,
    "waiting": 0,
    "turned_down_before": 0,
-   "state": "failed",
-   "note": "sitemap index: HTTPError"
+   "state": "online"
   },
   "events": {
    "pages_ok": 1,
@@ -61,9 +60,10 @@
    "elsewhere": 0,
    "undated": 0,
    "untitled": 0,
-   "festival": "not_checked_today",
+   "festival": "not_posted",
    "state": "online",
-   "read": 9
+   "read": 8,
+   "note": "festival date for the next edition not posted yet"
   },
   "alerts": {
    "state": "needs_key",
@@ -73,11 +73,6 @@
  },
  "history": {
   "ebay": [
-   {
-    "date": "2026-12-14",
-    "state": "needs_key",
-    "read": 0
-   },
    {
     "date": "2026-12-15",
     "state": "needs_key",
@@ -142,14 +137,14 @@
     "date": "2026-12-27",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-28",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
-   {
-    "date": "2026-12-14",
-    "state": "online",
-    "read": 165
-   },
    {
     "date": "2026-12-15",
     "state": "online",
@@ -214,14 +209,14 @@
     "date": "2026-12-27",
     "state": "online",
     "read": 160
+   },
+   {
+    "date": "2026-12-28",
+    "state": "online",
+    "read": 160
    }
   ],
   "dealers": [
-   {
-    "date": "2026-12-14",
-    "state": "online",
-    "read": 116
-   },
    {
     "date": "2026-12-15",
     "state": "online",
@@ -286,14 +281,14 @@
     "date": "2026-12-27",
     "state": "online",
     "read": 116
+   },
+   {
+    "date": "2026-12-28",
+    "state": "online",
+    "read": 116
    }
   ],
   "craigslist": [
-   {
-    "date": "2026-12-14",
-    "state": "online",
-    "read": 60
-   },
    {
     "date": "2026-12-15",
     "state": "online",
@@ -358,15 +353,15 @@
     "date": "2026-12-27",
     "state": "online",
     "read": 53
+   },
+   {
+    "date": "2026-12-28",
+    "state": "online",
+    "read": 55
    }
   ],
   "chairish": [
    {
-    "date": "2026-12-14",
-    "state": "online",
-    "read": 0
-   },
-   {
     "date": "2026-12-15",
     "state": "online",
     "read": 0
@@ -430,15 +425,15 @@
     "date": "2026-12-27",
     "state": "failed",
     "read": 0
+   },
+   {
+    "date": "2026-12-28",
+    "state": "online",
+    "read": 1
    }
   ],
   "events": [
    {
-    "date": "2026-12-14",
-    "state": "online",
-    "read": 6
-   },
-   {
     "date": "2026-12-15",
     "state": "online",
     "read": 8
@@ -502,15 +497,15 @@
     "date": "2026-12-27",
     "state": "online",
     "read": 9
+   },
+   {
+    "date": "2026-12-28",
+    "state": "online",
+    "read": 8
    }
   ],
   "alerts": [
    {
-    "date": "2026-12-14",
-    "state": "needs_key",
-    "read": 0
-   },
-   {
     "date": "2026-12-15",
     "state": "needs_key",
     "read": 0
@@ -572,6 +567,11 @@
    },
    {
     "date": "2026-12-27",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-28",
     "state": "needs_key",
     "read": 0
    }
@@ -594,11 +594,15 @@
    "blocked": null
   },
   "www.chairish.com": {
+   "requests": 5,
+   "blocked": null
+  },
+  "www.cityoffortpierce.com": {
    "requests": 2,
    "blocked": null
   },
   "www.craigslist.org": {
-   "requests": 9,
+   "requests": 5,
    "blocked": null
   },
   "www.floridahighwaymenartwork.com": {
@@ -617,10 +621,10 @@
  "lane_memory": {
   "dealers": {
    "last_ok": {
-    "artspecialists": "2026-12-27",
-    "highwaymengallery": "2026-12-27",
-    "highwaymencom": "2026-12-27",
-    "flhwartwork": "2026-12-27"
+    "artspecialists": "2026-12-28",
+    "highwaymengallery": "2026-12-28",
+    "highwaymencom": "2026-12-28",
+    "flhwartwork": "2026-12-28"
    }
   },
   "craigslist": {
@@ -636,20 +640,16 @@
   }
  },
  "counts": {
-  "read": 338,
-  "tossed": 26,
+  "read": 340,
+  "tossed": 27,
   "kept": 287,
-  "dupes": 25,
-  "confirmed": 287,
+  "dupes": 26,
+  "confirmed": 286,
   "named": 281,
   "maybe": 1,
-  "new_today": 7
+  "new_today": 0
  },
  "daily": [
-  {
-   "date": "2026-12-14",
-   "new": 1
-  },
   {
    "date": "2026-12-15",
    "new": 3
@@ -701,6 +701,10 @@
   {
    "date": "2026-12-27",
    "new": 7
+  },
+  {
+   "date": "2026-12-28",
+   "new": 0
   }
  ],
  "values": {
@@ -871,14 +875,8 @@
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Roy McLendon at $1,999 \u2014 about half what they usually sell for at this size ($4,600).",
   "8 more are priced well under what they usually sell for.",
-  "The Roy McLendon in Jensen Beach that came down earlier is back up for sale at $3,600.",
-  "The Al Black in Jensen Beach that came down earlier is back up for sale at $2,500.",
-  "The Al Black in Jensen Beach that came down earlier is back up for sale at $1,900.",
-  "The Hezekiah Baker that came down earlier is back up for sale at $2,121.",
-  "7 new today: Alfred Hair at $12,000; Sam Newton in Jensen Beach at $4,950; Charles Wheeler at $4,000, and 4 more.",
-  "Roy McLendon dropped $701 to $1,999.",
+  "No new listings today.",
   "1 listing came down today.",
-  "Chairish could not be reached today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
@@ -892,10 +890,6 @@
   },
   "Boynton Beach Arts & Cultural Center": {
    "listings": 1,
-   "mark": null
-  },
-  "Sunrise Theatre": {
-   "listings": 2,
    "mark": null
   },
   "Ashley Gibson Barnett Museum of Art": {
@@ -924,6 +918,10 @@
   },
   "Sunbeam Vintage": {
    "listings": 1,
+   "mark": null
+  },
+  "Sunrise Theatre": {
+   "listings": 2,
    "mark": null
   },
   "Manor Auctions": {
