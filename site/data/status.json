@@ -1,15 +1,15 @@
 {
- "swept_at": "2026-12-30T18:06+00:00",
- "today": "2026-12-30",
+ "swept_at": "2026-12-31T18:16+00:00",
+ "today": "2026-12-31",
  "sources": {
   "ebay": {
    "state": "needs_key",
    "read": 0
   },
   "floridahighwaymen": {
-   "read": 160,
-   "page_says": 160,
-   "cards": 160,
+   "read": 159,
+   "page_says": 159,
+   "cards": 159,
    "duplicate_cards": 0,
    "other_marketplace_cards": 0,
    "unreadable_cards": 0,
@@ -17,19 +17,20 @@
   },
   "dealers": {
    "sold_skipped": 95,
-   "carried": 20,
+   "carried": 40,
    "state": "online",
-   "read": 121,
+   "read": 119,
    "dealers": {
-    "artspecialists": "ok",
+    "artspecialists": "layout_changed",
     "highwaymengallery": "ok",
     "highwaymencom": "unchanged",
     "flhwartwork": "ok"
    },
-   "requests": 4
+   "requests": 4,
+   "note": "Highwaymen Art Specialists: the for-sale page no longer has its grid of painting cards"
   },
   "craigslist": {
-   "read": 54,
+   "read": 55,
    "dupes": 26,
    "pages_ok": 3,
    "pages_failed": 1,
@@ -62,7 +63,7 @@
    "untitled": 0,
    "festival": "not_checked_today",
    "state": "online",
-   "read": 8
+   "read": 11
   },
   "alerts": {
    "state": "needs_key",
@@ -72,11 +73,6 @@
  },
  "history": {
   "ebay": [
-   {
-    "date": "2026-12-17",
-    "state": "needs_key",
-    "read": 0
-   },
    {
     "date": "2026-12-18",
     "state": "needs_key",
@@ -141,14 +137,14 @@
     "date": "2026-12-30",
     "state": "needs_key",
     "read": 0
+   },
+   {
+    "date": "2026-12-31",
+    "state": "needs_key",
+    "read": 0
    }
   ],
   "floridahighwaymen": [
-   {
-    "date": "2026-12-17",
-    "state": "online",
-    "read": 161
-   },
    {
     "date": "2026-12-18",
     "state": "online",
@@ -213,14 +209,14 @@
     "date": "2026-12-30",
     "state": "online",
     "read": 160
+   },
+   {
+    "date": "2026-12-31",
+    "state": "online",
+    "read": 159
    }
   ],
   "dealers": [
-   {
-    "date": "2026-12-17",
-    "state": "online",
-    "read": 115
-   },
    {
     "date": "2026-12-18",
     "state": "online",
@@ -285,14 +281,14 @@
     "date": "2026-12-30",
     "state": "online",
     "read": 121
+   },
+   {
+    "date": "2026-12-31",
+    "state": "online",
+    "read": 119
    }
   ],
   "craigslist": [
-   {
-    "date": "2026-12-17",
-    "state": "online",
-    "read": 52
-   },
    {
     "date": "2026-12-18",
     "state": "online",
@@ -357,14 +353,14 @@
     "date": "2026-12-30",
     "state": "online",
     "read": 54
+   },
+   {
+    "date": "2026-12-31",
+    "state": "online",
+    "read": 55
    }
   ],
   "chairish": [
-   {
-    "date": "2026-12-17",
-    "state": "online",
-    "read": 0
-   },
    {
     "date": "2026-12-18",
     "state": "online",
@@ -427,17 +423,17 @@
    },
    {
     "date": "2026-12-30",
+    "state": "online",
+    "read": 1
+   },
+   {
+    "date": "2026-12-31",
     "state": "online",
     "read": 1
    }
   ],
   "events": [
    {
-    "date": "2026-12-17",
-    "state": "online",
-    "read": 8
-   },
-   {
     "date": "2026-12-18",
     "state": "online",
     "read": 8
@@ -501,15 +497,15 @@
     "date": "2026-12-30",
     "state": "online",
     "read": 8
+   },
+   {
+    "date": "2026-12-31",
+    "state": "online",
+    "read": 11
    }
   ],
   "alerts": [
    {
-    "date": "2026-12-17",
-    "state": "needs_key",
-    "read": 0
-   },
-   {
     "date": "2026-12-18",
     "state": "needs_key",
     "read": 0
@@ -571,6 +567,11 @@
    },
    {
     "date": "2026-12-30",
+    "state": "needs_key",
+    "read": 0
+   },
+   {
+    "date": "2026-12-31",
     "state": "needs_key",
     "read": 0
    }
@@ -617,9 +618,9 @@
   "dealers": {
    "last_ok": {
     "artspecialists": "2026-12-30",
-    "highwaymengallery": "2026-12-30",
-    "highwaymencom": "2026-12-30",
-    "flhwartwork": "2026-12-30"
+    "highwaymengallery": "2026-12-31",
+    "highwaymencom": "2026-12-31",
+    "flhwartwork": "2026-12-31"
    }
   },
   "craigslist": {
@@ -635,20 +636,16 @@
   }
  },
  "counts": {
-  "read": 344,
-  "tossed": 26,
+  "read": 345,
+  "tossed": 27,
   "kept": 292,
   "dupes": 26,
-  "confirmed": 291,
-  "named": 286,
-  "maybe": 1,
-  "new_today": 6
+  "confirmed": 290,
+  "named": 284,
+  "maybe": 2,
+  "new_today": 3
  },
  "daily": [
-  {
-   "date": "2026-12-17",
-   "new": 2
-  },
   {
    "date": "2026-12-18",
    "new": 0
@@ -700,6 +697,10 @@
   {
    "date": "2026-12-30",
    "new": 6
+  },
+  {
+   "date": "2026-12-31",
+   "new": 3
   }
  ],
  "values": {
@@ -870,14 +871,15 @@
   "Robert Butler at $1,700 \u2014 about a third of what they usually sell for at this size ($4,400).",
   "Roy McLendon at $1,999 \u2014 about half what they usually sell for at this size ($4,600).",
   "9 more are priced well under what they usually sell for.",
-  "The Al Black in Lakeland that came down earlier is back up for sale at $995.",
-  "6 new today: Roy McLendon in Lakeland at $3,250; Mary Ann Carroll at $2,950; Mary Ann Carroll in Lakeland at $2,650, and 3 more.",
-  "1 listing came down today.",
+  "3 new today: Al Black at $2,000; Highwaymen auction or sale in Orlando; Highwaymen auction or sale in Orlando.",
+  "Harold Newton dropped $1,000 to $8,000.",
+  "John Maynor dropped $200 to $800.",
+  "4 listings came down today.",
   "eBay and Email alerts are waiting to be set up."
  ],
  "sellers": {
-  "Florida Highwaymen Artwork": {
-   "listings": 7,
+  "Orlando Museum of Art": {
+   "listings": 3,
    "mark": null
   },
   "Antiques & Art Highwaymen Gallery": {
@@ -886,6 +888,10 @@
   },
   "Highwaymen Art Specialists": {
    "listings": 23,
+   "mark": null
+  },
+  "Florida Highwaymen Artwork": {
+   "listings": 7,
    "mark": null
   },
   "Boynton Beach Arts & Cultural Center": {
